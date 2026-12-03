@@ -55,7 +55,7 @@
       '<button type="button" class="a-btn p" id="lcTake">' + L('Übernehmen', 'Enter') + '</button><button type="button" class="a-btn" id="lcPrev">' + L('Zurück', 'Back') + '</button><button type="button" class="a-btn" id="lcSkip">' + L('Überspringen', 'Skip') + '</button></div>' +
       '<p class="lc-mono lc-last" id="lcLast"></p><div class="lc-bar"><i id="lcProg"></i></div><p class="lc-small" id="lcProgTxt"></p></div>' +
     '</section><section class="lc-card"><h3>' + L('Leinenbild am Flügel', 'Line map on the wing') + '</h3>' +
-      '<p class="lc-small">' + L('Draufsicht, Eintrittskante oben. Links und rechts wie vom Piloten aus gesehen, Nummer 1 in der Mitte. Jedes Feld ist ein Aufhängepunkt mit seiner Gesamtleinenlänge, die Zahl ist die Abweichung in mm. Feld antippen, um diese Leine zu messen.', 'Top view, leading edge at the top. Left and right as seen by the pilot, number 1 in the centre. Each cell is an attachment point with its total line length, the figure is the deviation in mm. Tap a cell to measure that line.') + '</p>' +
+      '<p class="lc-small">' + L('Draufsicht, Eintrittskante oben. Links und rechts wie vom Piloten aus gesehen, Nummer 1 in der Mitte. Jedes Feld ist ein Aufhängepunkt: grau mit der Leinennummer, nach dem Messen mit der Abweichung in mm. Ebenen mit weniger Leinen sind über die ganze Spannweite verteilt. Feld antippen, um diese Leine zu messen.', 'Top view, leading edge at the top. Left and right as seen by the pilot, number 1 in the centre. Each cell is an attachment point: grey with the line number, after measuring with the deviation in mm. Rows with fewer lines are spread across the whole span. Tap a cell to measure that line.') + '</p>' +
       '<div class="lc-scroll"><div class="lc-wing" id="lcWing"></div></div>' +
       '<div class="lc-legend"><span>' + sw('lc-k') + L('nicht gemessen', 'not measured') + '</span><span>' + sw('lc-k ok') + L('in Toleranz', 'within tolerance') + '</span><span>' + sw('lc-k lo') + L('zu lang', 'too long') + '</span><span>' + sw('lc-k sh') + L('zu kurz', 'too short') + '</span><span>' + sw('lc-k cur') + L('aktuelle Leine', 'current line') + '</span></div>' +
     '</section></div>' +
@@ -170,15 +170,13 @@
       b.unshift(xx.toFixed(1) + ',' + (le(t) + 2 + (cy(t, E - 1) + 12 - le(t) - 2) * (0.25 + 0.75 * f)).toFixed(1));
     }
     svg += '<polygon class="lc-wshape" points="' + a.concat(b).join(' ') + '"/>';
-    var every = cw < 16 ? 2 : 1;
-    p.rows.forEach(function (r, k) {
-      if ((k + 1) % every && k !== n - 1) return;
-      ['L', 'R'].forEach(function (s) { svg += '<text class="lc-ax" x="' + cx(s, k).toFixed(1) + '" y="' + (le(tAt(k)) - 6).toFixed(1) + '" text-anchor="middle">' + esc(r[0]) + '</text>'; });
-    });
+    svg += '<text class="lc-ax" x="' + mid + '" y="' + (top - 10) + '" text-anchor="middle">' + L('Eintrittskante', 'Leading edge') + '</text>';
     p.ebenen.forEach(function (e, i) {
       svg += '<text class="lc-rl" x="' + mid + '" y="' + (cy(0, i) + 4).toFixed(1) + '" text-anchor="middle">' + esc(isBrake(e) ? 'Br' : e) + '</text>';
-      p.rows.forEach(function (r, k) {
-        var v = num(r[i + 1]); if (!v) return;
+      // Jede Ebene verteilt ihre Punkte über die ganze Spannweite, auch wenn sie weniger Leinen hat
+      var have = p.rows.filter(function (r) { return num(r[i + 1]); }), ni = have.length;
+      have.forEach(function (r, j) {
+        var v = num(r[i + 1]), k = (j + 0.5) * n / ni - 0.5;
         ['L', 'R'].forEach(function (s) {
           var key = s + '|' + e + '|' + r[0], m = S.mess[key], d = m != null ? m - v : null;
           var cls = d == null ? '' : Math.abs(d) <= S.tol ? ' ok' : d > 0 ? ' lo' : ' sh';
@@ -186,7 +184,7 @@
           var x0 = cx(s, k), y0 = cy(tAt(k), i), w = Math.min(cw * 0.86, 30);
           svg += '<g class="lc-c' + cls + '"' + (idx[key] != null ? ' data-i="' + idx[key] + '"' : '') + '><title>' + s + ' ' + esc((isBrake(e) ? 'Br' : e) + r[0]) + ': ' + L('Soll ', 'target ') + v + (m != null ? ', ' + L('Ist ', 'actual ') + m + ', ' + sgn(d) + ' mm' : '') + '</title>' +
             '<rect x="' + (x0 - w / 2).toFixed(1) + '" y="' + (y0 - 8).toFixed(1) + '" width="' + w.toFixed(1) + '" height="16" rx="3"/>' +
-            (d != null && w >= 15 ? '<text x="' + x0.toFixed(1) + '" y="' + (y0 + 3.5).toFixed(1) + '">' + sgn(d) + '</text>' : '') + '</g>';
+            (w >= 15 ? '<text' + (d == null ? ' class="nr"' : '') + ' x="' + x0.toFixed(1) + '" y="' + (y0 + 3.5).toFixed(1) + '">' + (d == null ? esc(r[0]) : sgn(d)) + '</text>' : '') + '</g>';
         });
       });
     });
@@ -200,7 +198,7 @@
     var pts = {}, maxAbs = Math.max(S.tol * 2, 10);
     out.forEach(function (o) {
       var m = S.mess[o.k]; if (m == null) return;
-      var d = m - o.soll, idx = p.rows.findIndex(function (r) { return r[0] === o.nr; });
+      var have = p.rows.filter(function (r) { return num(r[o.ei + 1]); }), j = have.findIndex(function (r) { return r[0] === o.nr; }), idx = (j + 0.5) * n / have.length - 0.5, d = m - o.soll;
       var slot = o.s === 'L' ? n - 1 - idx : n + idx;
       (pts[o.e] = pts[o.e] || { L: [], R: [] })[o.s].push({ slot: slot, d: d });
       maxAbs = Math.max(maxAbs, Math.abs(d));

@@ -1063,3 +1063,4 @@ line.lc-gl.z { stroke: var(--muted); }
 #lcRes .linkish { font-family: var(--a-mono); color: inherit; text-decoration: none; }
 #lcRes .linkish:hover, #lcRes .linkish:focus-visible { text-decoration: underline; color: var(--accent); }
 @media print { .lc-now, .lc-top-a, .lc-imp, details.lc-card, .lc-row, .lc-legend:has(.lc-k) { display: none !important; } .lc-grid { display: block; } .lc-res { max-height: none; } .lc-card { break-inside: avoid; } }
+.lc-c text.nr { fill: var(--muted); font-weight: 400; }
