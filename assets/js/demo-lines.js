@@ -91,7 +91,10 @@
     var h = lines.shift() || '';
     var sep = h.indexOf('\t') >= 0 ? '\t' : h.indexOf(';') >= 0 ? ';' : h.indexOf(',') >= 0 ? ',' : /\s+/;
     function cells(l) { return l.split(sep).map(function (s) { return s.trim(); }); }
-    return { name: name, hint: hint, ebenen: cells(h).slice(1).filter(Boolean), rows: lines.map(cells) };
+    var eb = cells(h).slice(1), rows = lines.map(cells);
+    // Nur Ebenen behalten, die im Plan wirklich Längen haben (A, B, C und je nach Schirm D, E, Bremse)
+    var keep = eb.map(function (e, i) { return e && rows.some(function (r) { return num(r[i + 1]); }) ? i : -1; }).filter(function (i) { return i >= 0; });
+    return { name: name, hint: hint, ebenen: keep.map(function (i) { return eb[i]; }), rows: rows.map(function (r) { return [r[0]].concat(keep.map(function (i) { return r[i + 1] || ''; })); }) };
   }
   function num(s) { var v = parseFloat(String(s || '').replace(',', '.')); return v > 0 ? v : 0; }
   function isBrake(e) { return /^(br|brems|brake)/i.test(e); }
@@ -295,8 +298,8 @@
     return letters.length >= 2 && h.length >= l.w.length * 0.6 ? h : null;
   }
   function cleanTitle(s) {
-    return s.replace(/\b(gesamt|total)?\s*leinenl[äa]ngen?\b|\bleinenplan\b|\b(total|overall)?\s*line\s*(lengths?|plan)\b|\bl[äa]ngen\b/gi, ' ')
-      .replace(/(gesamt|total)leinenl[äa]ngen?/gi, ' ').replace(/[_\s]+/g, ' ').replace(/^[\s\-:,·]+|[\s\-:,·]+$/g, '');
+    return s.replace(/\b(gesamt|total)?\s*leinenl(?:ä|ae|a)ngen?\b|\bleinenplan\b|\b(total|overall)?\s*line\s*(lengths?|plan)\b|\bl[äa]ngen\b/gi, ' ')
+      .replace(/(gesamt|total)leinenl(?:ä|ae|a)ngen?/gi, ' ').replace(/[_\s]+/g, ' ').replace(/^[\s\-:,·]+|[\s\-:,·]+$/g, '');
   }
   var BRANDS = [['Advance', /\badvance\b/i], ['Ozone', /\bozone\b/i], ['Gin', /\b(Gin|GIN)\b/], ['Nova', /\b(Nova|NOVA)\b/], ['Skywalk', /\bskywalk\b/i], ['Niviuk', /\bniviuk\b/i], ['Phi', /\b(Phi|PHI)\b/], ['Supair', /\bsupair\b/i], ['Swing', /\b(Swing|SWING)\b/], ['U-Turn', /\bu-?turn\b/i], ['Mac Para', /\bmac\s?para\b/i], ['Gradient', /\bgradient\b/i], ['Dudek', /\bdudek\b/i], ['Sky Paragliders', /\bsky paragliders\b/i], ['Airdesign', /\bair\s?design\b/i], ['BGD', /\bBGD\b/], ['Icaro', /\bicaro\b/i], ['Triple Seven', /\btriple seven\b/i], ['Nervures', /\bnervures\b/i]];
   var MODELS = { Advance: 'alpha|bibeta|pi|epsilon|iota|sigma|omega|xi', Ozone: 'rush|swift|buzz|mojo|zeno|enzo|alpina|ultralite|photon|moxie', Gin: 'bolero|carrera|explorer|puma|leopard|yeti|evora|camino|bonanza', Nova: 'mentor|prion|triton|sector|phantom|aonic', Skywalk: 'chili|mescal|tequila|cayenne|arak', Niviuk: 'artik|ikuma|koyot|klimber|kode|takoo', Phi: 'maestro|tenor|symphonia|allegro|sonata' };
@@ -334,6 +337,9 @@
         });
         var above = [];
         for (var k = i - 1; k >= 0 && above.length < 2; k--) if (/[a-zäöü]{3,}/i.test(lines[k].text) && !isHeader(lines[k])) above.unshift(lines[k].text);
+        var used = cols.map(function (c, k) { return grid.some(function (r) { return r[k + 1]; }) ? k : -1; }).filter(function (k) { return k >= 0; });
+        grid = grid.map(function (r) { return [r[0]].concat(used.map(function (k) { return r[k + 1]; })); });
+        cols = used.map(function (k) { return cols[k]; });
         tables.push({ page: lines[i].page, ebenen: cols.map(function (c) { return c.e; }), rows: grid, unit: f === 1000 ? 'm' : f === 10 ? 'cm' : 'mm', title: above });
       }
     });
