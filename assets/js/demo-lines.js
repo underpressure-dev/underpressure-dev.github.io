@@ -11,14 +11,12 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   var DEF = [
-    'Name: Advance BiBeta 6 41, ' + L('Gesamtleinenlänge Standard', 'total line length standard'),
-    L('Hinweis: 1 = Schirmmitte, 16 = Flügelende. Messung unter 50 N Zug.', 'Note: 1 = centre, 16 = wing tip. Measured under 50 N tension.'),
-    'Nr;A;B;C;D;E;' + L('Bremse', 'Brake'),
-    '1;9315;9256;9296;9366;9522;9788', '2;9265;9203;9246;9306;9466;9527', '3;9208;9153;9192;9254;9405;9358',
-    '4;9227;9172;9215;9283;9428;9317', '5;9127;9078;9109;9162;9300;9128', '6;9078;9027;9061;9102;9239;8955',
-    '7;8990;8941;8985;9005;9120;8856', '8;8998;8955;8998;9019;9122;8856', '9;8798;8779;8794;8832;;8734',
-    '10;8713;8687;8722;8735;;8588', '11;8713;8681;8725;8739;;8482', '12;8523;8507;8524;8538;;8506',
-    '13;8464;8441;8475;8475;;', '14;8451;8429;8483;8485;;', '15;8145;8170;8209;8304;;', '16;8095;8214;8209;8345;;'].join('\n');
+    'Name: Advance Pi 3 16, ' + L('Gesamtleinenlänge Standard', 'total line length standard'),
+    L('Hinweis: 1 = Schirmmitte, 12 = Flügelende. Messung unter 50 N Zug.', 'Note: 1 = centre, 12 = wing tip. Measured under 50 N tension.'),
+    'Nr;A;B;C;D;' + L('Bremse', 'Brake'),
+    '1;5431;5332;5428;5515;5554', '2;5400;5303;5407;5494;5423', '3;5407;5311;5383;5466;5350', '4;5386;5292;5378;5457;5338',
+    '5;5361;5271;5337;;5287', '6;5375;5285;5314;;5215', '7;5333;5266;5257;;5179', '8;5307;5249;5265;;5192',
+    '9;5246;5202;5069;;5125', '10;5256;5216;;;5056', '11;5120;5086;;;5015', '12;4965;4996;;;4969'].join('\n');
   var COLORS = ['#3b6ea8', '#2f8a6b', '#b07a1f', '#8a4fa3', '#a8473b', '#6b7380', '#2b8a99', '#7a6a2b'];
 
   var st = UP.store('lines', function () { return { plan: DEF, korr: 0, tol: 10, seiten: 'LR', folge: 'ebene', mess: {}, pos: 0 }; });
@@ -29,7 +27,7 @@
   root.innerHTML =
     '<section class="lc-card lc-top"><div class="lc-top-t"><p class="lc-kicker">' + L('Leinenplan', 'Line plan') + '</p><p class="lc-pname" id="lcPlan"></p><p class="lc-small" id="lcPlanInfo"></p></div>' +
       '<div class="lc-top-a"><input type="file" id="lcFile" class="lc-file" accept=".pdf,.csv,.txt,.tsv,application/pdf,text/csv,text/plain"><label class="a-btn p" for="lcFile">' + L('Leinenplan laden (PDF, CSV)', 'Load line plan (PDF, CSV)') + '</label>' +
-      '<button type="button" class="a-btn" id="lcDef">' + L('Beispiel BiBeta 6 41', 'Example BiBeta 6 41') + '</button>' +
+      '<button type="button" class="a-btn" id="lcDef">' + L('Beispiel Pi 3 16', 'Example Pi 3 16') + '</button>' +
       '<p class="lc-small lc-drop">' + L('Oder die Datei auf die Demo ziehen.', 'Or drop the file onto the demo.') + '</p></div>' +
       '<p class="lc-small lc-msg" id="lcMsg" role="status"></p></section>' +
 
@@ -285,7 +283,7 @@
       .replace(/(gesamt|total)leinenl[äa]ngen?/gi, ' ').replace(/[_\s]+/g, ' ').replace(/^[\s\-:,·]+|[\s\-:,·]+$/g, '');
   }
   var BRANDS = [['Advance', /\badvance\b/i], ['Ozone', /\bozone\b/i], ['Gin', /\b(Gin|GIN)\b/], ['Nova', /\b(Nova|NOVA)\b/], ['Skywalk', /\bskywalk\b/i], ['Niviuk', /\bniviuk\b/i], ['Phi', /\b(Phi|PHI)\b/], ['Supair', /\bsupair\b/i], ['Swing', /\b(Swing|SWING)\b/], ['U-Turn', /\bu-?turn\b/i], ['Mac Para', /\bmac\s?para\b/i], ['Gradient', /\bgradient\b/i], ['Dudek', /\bdudek\b/i], ['Sky Paragliders', /\bsky paragliders\b/i], ['Airdesign', /\bair\s?design\b/i], ['BGD', /\bBGD\b/], ['Icaro', /\bicaro\b/i], ['Triple Seven', /\btriple seven\b/i], ['Nervures', /\bnervures\b/i]];
-  var MODELS = { Advance: 'alpha|bibeta|epsilon|iota|sigma|omega|xi', Ozone: 'rush|swift|buzz|mojo|zeno|enzo|alpina|ultralite|photon|moxie', Gin: 'bolero|carrera|explorer|puma|leopard|yeti|evora|camino|bonanza', Nova: 'mentor|prion|triton|sector|phantom|aonic', Skywalk: 'chili|mescal|tequila|cayenne|arak', Niviuk: 'artik|ikuma|koyot|klimber|kode|takoo', Phi: 'maestro|tenor|symphonia|allegro|sonata' };
+  var MODELS = { Advance: 'alpha|bibeta|pi|epsilon|iota|sigma|omega|xi', Ozone: 'rush|swift|buzz|mojo|zeno|enzo|alpina|ultralite|photon|moxie', Gin: 'bolero|carrera|explorer|puma|leopard|yeti|evora|camino|bonanza', Nova: 'mentor|prion|triton|sector|phantom|aonic', Skywalk: 'chili|mescal|tequila|cayenne|arak', Niviuk: 'artik|ikuma|koyot|klimber|kode|takoo', Phi: 'maestro|tenor|symphonia|allegro|sonata' };
 
   function detect(pages, fname) {
     var tables = [], all = [];
