@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Line check (live demo) | Under Pressure</title>
+<meta name="description" content="A measuring assistant for a hand-held laser: it says which line is next, compares with the line plan and shows how the wing is out of trim.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b0e12">
+<link rel="canonical" href="https://underpressure.ch/en/demos/line-check.html">
+<link rel="alternate" hreflang="en" href="https://underpressure.ch/en/demos/line-check.html">
+<link rel="alternate" hreflang="de" href="https://underpressure.ch/demos/leinencheck.html">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Line check (live demo) | Under Pressure">
+<meta property="og:description" content="A measuring assistant for a hand-held laser: it says which line is next, compares with the line plan and shows how the wing is out of trim.">
+<meta property="og:url" content="https://underpressure.ch/en/demos/line-check.html">
+<meta property="og:image" content="https://underpressure.ch/assets/img/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/css/style.css?v=fd58236c">
+<link rel="stylesheet" href="/assets/css/demo.css?v=8faadadd">
+<script src="/assets/js/main.js?v=78a8e4cc" defer></script>
+<script src="/assets/js/demo-common.js?v=a6336182" defer></script>
+<script src="/assets/js/demo-lines.js?v=95c7bde6" defer></script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/en/" aria-label="Under Pressure, Home">Under Pressure</a>
+<nav class="nav-desktop" aria-label="Main navigation">
+<ul><li><a href="/en/">Home</a></li><li><a href="/en/products.html">Products</a></li><li><a href="/en/software.html">Software</a></li><li><a href="/en/pentesting.html">Pentesting</a></li><li><a href="/en/demos/" aria-current="page">Demos</a></li><li><a href="/en/fpv.html">Drones</a></li><li><a href="/en/aerospace.html">Aerospace</a></li><li><a href="/en/k705.html">Submarines</a></li><li><a href="/en/about.html">Company</a></li><li><a href="/en/contact.html">Contact</a></li><li><a class="login" href="/intern/" title="Protected client area">Login</a></li><li><a class="lang" href="/demos/leinencheck.html" hreflang="de" lang="de" title="Deutsche Version">DE</a></li></ul>
+</nav>
+<details class="nav-mobile">
+<summary>Menu</summary>
+<nav aria-label="Main navigation"><ul><li><a href="/en/">Home</a></li><li><a href="/en/products.html">Products</a></li><li><a href="/en/software.html">Software</a></li><li><a href="/en/pentesting.html">Pentesting</a></li><li><a href="/en/demos/" aria-current="page">Demos</a></li><li><a href="/en/fpv.html">Drones</a></li><li><a href="/en/aerospace.html">Aerospace</a></li><li><a href="/en/k705.html">Submarines</a></li><li><a href="/en/about.html">Company</a></li><li><a href="/en/contact.html">Contact</a></li><li><a href="/intern/">Client login</a></li><li><a href="/demos/leinencheck.html" hreflang="de" lang="de">Deutsche Version</a></li></ul></nav>
+</details>
+</div>
+</header>
+<main id="main">
+<div class="page-head demo-head"><div class="wrap"><p class="eyebrow">Live demo &middot; <a href="/en/demos/">All demos</a></p><h1>Line check</h1><p class="lead">A measuring assistant for a hand-held laser: it says which line is next, compares with the line plan and shows how the wing is out of trim.</p></div></div>
+<div class="demo-wrap">
+<div class="wrap demo-bar">
+<div class="tabs" role="tablist" aria-label="Demo or manual">
+<button role="tab" id="tab-demo" aria-controls="panel-demo" aria-selected="true" type="button">Demo</button>
+<button role="tab" id="tab-man" aria-controls="panel-man" aria-selected="false" type="button" tabindex="-1">Manual</button>
+</div>
+<p class="demo-note"><span>Measurements and line plans stay in your browser. Files are only read locally.</span> <button type="button" class="linkish" id="demo-reset">Reset demo</button></p>
+</div>
+<div role="tabpanel" id="panel-demo" aria-labelledby="tab-demo" class="panel"><div class="wrap wide"><div id="app" class="appframe t-tool" data-lang="en"><div class="sc-bar-top"><b>Line check</b></div><div class="tool" id="lcRoot"><p class="noscript">The demo requires JavaScript.</p></div></div></div></div>
+<div role="tabpanel" id="panel-man" aria-labelledby="tab-man" class="panel" hidden><div class="wrap"><div class="prose manual"><h2>Manual: Line check</h2><h3>Purpose</h3><p>The line check guides you through measuring all lines of a paraglider with a hand-held laser. It says which line is next, compares with the manufacturer&#x27;s line plan and finally shows how the wing is out of trim. The plan of the Advance BiBeta 6 41 is preset as an example.</p><h3>Set-up</h3><p>The riser hangs by its maillon on a door handle, the lines run freely into the room.</p><ul class="ticks"><li>Tension the line as the manufacturer requires (BiBeta: 50 N, about 5.1 kg on a luggage scale).</li><li>Place the laser&#x27;s rear edge at the line&#x27;s reference point on the wing, set the device reference to rear and aim at the door.</li><li>Measure the distance from the door surface to the inside of the maillon once with a tape and enter it as a negative correction.</li><li>Enter the reading (mm or m) and press Enter. The assistant moves to the next line.</li></ul><h3>Trim</h3><p>The chart shows each line&#x27;s deviation across the span, one line per row. The table below compares left with right and each row with the A row. From this you read symmetry and trim.</p><h3>Own line plans</h3><p>Under &quot;Load or edit line plan&quot; you paste a plan as text or load a CSV or text file. Tables copied from Excel work directly. A table from a PDF is best copied into Excel first and from there to here.</p><h3>Important</h3><p>The manufacturer&#x27;s measuring instructions and tolerances apply. The assistant does not replace a check by a qualified person.</p></div></div></div>
+</div>
+</main>
+<section class="cta-band" aria-labelledby="h-cta">
+<div class="wrap">
+<p class="eyebrow">Next step</p>
+<h2 id="h-cta">Should something like this run at your company?</h2>
+<p>Tell us in a few sentences what it is about. You get an honest assessment and a quote, with no follow-up costs.</p>
+<div class="cta"><a class="btn primary" href="/en/contact.html">Request a project</a><a class="btn" href="tel:+41779217136">+41 77 921 71 36</a></div>
+</div>
+</section>
+<footer class="site-footer">
+<div class="wrap foot-grid">
+<div>
+<p class="foot-brand">Under Pressure</p>
+<p>Software for companies in Switzerland: the products ARGUS and KAIROS, websites, web apps and business software. Based in Lucerne.</p>
+</div>
+<div><p class="foot-h">Pages</p><ul><li><a href="/en/">Home</a></li><li><a href="/en/products.html">Products</a></li><li><a href="/en/software.html">Software</a></li><li><a href="/en/pentesting.html">Pentesting</a></li><li><a href="/en/demos/">Demos</a></li><li><a href="/en/fpv.html">Drones</a></li><li><a href="/en/aerospace.html">Aerospace</a></li><li><a href="/en/k705.html">Submarines</a></li><li><a href="/en/about.html">Company</a></li><li><a href="/en/contact.html">Contact</a></li></ul></div>
+<div><p class="foot-h">Contact</p><ul><li><a href="tel:+41779217136">+41 77 921 71 36</a></li><li><a href="mailto:info@underpressure.ch">info@underpressure.ch</a></li><li>Lucerne, Switzerland</li><li><a href="/intern/">Client login</a></li></ul></div>
+</div>
+<div class="wrap foot-base">
+<span>&copy; 2026 Under Pressure</span>
+<span><a href="/en/imprint.html">Imprint</a> &middot; <a href="/en/privacy.html">Privacy</a></span>
+</div>
+</footer>
+<div class="alt-readout" aria-hidden="true">Alt <b id="alt-value">0</b> m</div>
+</body>
+</html>

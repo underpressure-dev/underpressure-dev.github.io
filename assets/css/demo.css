@@ -987,3 +987,46 @@ html.shot .app-shell { min-height: 100vh; }
 .dw-exnote { margin: 0 0 12px; padding: .5rem .8rem; border-radius: 8px; background: var(--alt); color: var(--muted); font-size: .88rem; }
 .dw-shot { margin: 0 0 16px; }
 .dw-shot img { max-width: min(100%, 440px); border: 1px solid var(--line); border-radius: 8px; background: #fff; display: block; }
+
+/* Leinencheck */
+.lc-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
+@media (max-width: 760px) { .lc-grid { grid-template-columns: 1fr; } }
+.lc-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(14px, 2.5vw, 22px); margin-bottom: 16px; }
+.lc-grid .lc-card { margin-bottom: 0; }
+.lc-grid { margin-bottom: 16px; }
+.lc-card h3 { margin: 0 0 8px; font-size: 1rem; }
+.lc-card summary { cursor: pointer; font-weight: 600; }
+.lc-big { font: 700 clamp(3rem, 11vw, 5.5rem)/1 var(--a-font); color: var(--accent); letter-spacing: -.01em; margin: 4px 0 8px; }
+.lc-small { font-size: .82rem; color: var(--muted); margin: 6px 0; }
+.lc-mono { font-family: var(--a-mono); }
+.lc-soll { font-size: 1.3rem; }
+.lc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 10px 0; }
+.lc-row label { display: block; font-size: .78rem; color: var(--muted); }
+.appframe .lc-row input, .appframe .lc-row select, .appframe .lc-card textarea { font: inherit; color: var(--a-text); background: var(--alt); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; min-height: 34px; }
+.appframe input.lc-ist { font: 600 1.5rem var(--a-mono); width: 11ch; }
+.lc-num { width: 8ch; }
+.appframe .lc-card textarea { width: 100%; min-height: 240px; font: .8rem/1.4 var(--a-mono); }
+.lc-last { min-height: 1.5em; font-size: .86rem; }
+.lc-bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.lc-bar i { display: block; height: 100%; background: var(--accent); }
+.lc-ok { color: var(--a-pos); }
+.lc-bad { color: var(--a-neg); font-weight: 600; }
+.lc-scroll { overflow-x: auto; }
+.lc-res { max-height: 420px; overflow-y: auto; }
+.lc-t { width: 100%; border-collapse: collapse; font: .84rem var(--a-mono); }
+.lc-t th, .lc-t td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.lc-t th:first-child, .lc-t td:first-child { text-align: left; }
+.lc-t th { font-family: var(--a-font); font-weight: 600; color: var(--muted); position: sticky; top: 0; background: var(--surface); }
+#lcRes tr { cursor: pointer; }
+#lcRes tr.cur { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.lc-chart svg { width: 100%; height: auto; display: block; }
+.lc-tolband { fill: var(--line); opacity: .55; }
+.lc-grid line, line.lc-grid { stroke: var(--line); stroke-width: 1; }
+line.lc-grid.z { stroke: var(--muted); }
+.lc-mid { stroke: var(--muted); stroke-dasharray: 4 4; }
+.lc-ax { fill: var(--muted); font: 11px var(--a-mono); }
+.lc-out { stroke: var(--a-neg); stroke-width: 2; }
+.lc-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .82rem; margin: 6px 0 10px; }
+.lc-legend svg { margin-right: 6px; vertical-align: middle; }
+.lc-sum { margin: 0 0 12px; padding-left: 20px; }
+@media print { .lc-now, .lc-grid > .lc-card:last-child, details.lc-card, .lc-row { display: none !important; } .lc-grid { display: block; } .lc-res { max-height: none; } }
