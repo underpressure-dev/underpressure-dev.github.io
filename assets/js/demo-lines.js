@@ -1,9 +1,10 @@
 /* Demo "Leinencheck": Gleitschirmleinen mit Handlaser gegen eine Türe messen.
-   Plan als Text (Semikolon, Tabulator, Komma oder Leerzeichen), Werte in mm. Alles bleibt im Browser. */
+   Leinenplan aus PDF (pdf.js, lokal), CSV oder Text. Werte in mm. Alles bleibt im Browser. */
 (function () {
   'use strict';
   var UP = window.UP, frame = document.getElementById('app'), root = document.getElementById('lcRoot');
   if (!UP || !frame || !root) return;
+  var VENDOR = ((document.currentScript && document.currentScript.src) || '').replace(/js\/demo-lines\.js.*$/, 'vendor/pdfjs/');
   var de = UP.lang === 'de';
   function L(a, b) { return de ? a : b; }
   function $(id) { return document.getElementById(id); }
@@ -23,33 +24,56 @@
   var st = UP.store('lines', function () { return { plan: DEF, korr: 0, tol: 10, seiten: 'LR', folge: 'ebene', mess: {}, pos: 0 }; });
   var S = st.data;
 
+  function sw(cls) { return '<svg width="16" height="12" aria-hidden="true"><rect class="' + cls + '" x="1" y="1" width="14" height="10" rx="2"/></svg>'; }
+
   root.innerHTML =
-    '<div class="lc-grid"><section class="lc-card lc-now" aria-live="polite">' +
-      '<p class="lc-small" id="lcPlan"></p><div class="lc-big" id="lcBig"></div><p id="lcDesc"></p>' +
-      '<p>' + L('Soll', 'Target') + ' <b class="lc-mono lc-soll" id="lcSoll"></b> mm</p>' +
-      '<div class="lc-row"><div><label for="lcIst">' + L('Laserwert (mm oder m)', 'Laser reading (mm or m)') + '</label><input id="lcIst" class="lc-ist" inputmode="decimal" autocomplete="off"></div>' +
+    '<section class="lc-card lc-top"><div class="lc-top-t"><p class="lc-kicker">' + L('Leinenplan', 'Line plan') + '</p><p class="lc-pname" id="lcPlan"></p><p class="lc-small" id="lcPlanInfo"></p></div>' +
+      '<div class="lc-top-a"><input type="file" id="lcFile" class="lc-file" accept=".pdf,.csv,.txt,.tsv,application/pdf,text/csv,text/plain"><label class="a-btn p" for="lcFile">' + L('Leinenplan laden (PDF, CSV)', 'Load line plan (PDF, CSV)') + '</label>' +
+      '<button type="button" class="a-btn" id="lcDef">' + L('Beispiel BiBeta 6 41', 'Example BiBeta 6 41') + '</button>' +
+      '<p class="lc-small lc-drop">' + L('Oder die Datei auf die Demo ziehen.', 'Or drop the file onto the demo.') + '</p></div>' +
+      '<p class="lc-small lc-msg" id="lcMsg" role="status"></p></section>' +
+
+    '<section class="lc-card lc-imp" id="lcImp" hidden><h3>' + L('Leinenplan erkannt, bitte prüfen', 'Line plan detected, please check') + '</h3>' +
+      '<ul class="lc-sum" id="lcImpSum"></ul>' +
+      '<div class="lc-row"><div class="lc-grow"><label for="lcImpName">' + L('Schirm', 'Glider') + '</label><input id="lcImpName" class="lc-name" autocomplete="off"></div>' +
+      '<div id="lcImpSelW"><label for="lcImpSel">' + L('Tabelle im PDF', 'Table in PDF') + '</label><select id="lcImpSel"></select></div></div>' +
+      '<p class="lc-small">' + L('Vergleichen Sie die Werte mit dem PDF, bevor Sie messen. Die Erkennung liest den Text der Datei und kann sich bei ungewohnten Layouts irren.', 'Compare the values with the PDF before measuring. Detection reads the text of the file and can be wrong with unusual layouts.') + '</p>' +
+      '<div class="lc-scroll"><table class="lc-t" id="lcImpPrev"></table></div>' +
+      '<div class="lc-row"><button type="button" class="a-btn p" id="lcImpOk">' + L('Plan übernehmen', 'Use plan') + '</button><button type="button" class="a-btn" id="lcImpNo">' + L('Verwerfen', 'Discard') + '</button></div></section>' +
+
+    '<div class="lc-grid"><section class="lc-card lc-now" aria-live="polite"><div><p class="lc-kicker">' + L('Jetzt messen', 'Measure now') + '</p>' +
+      '<div class="lc-big" id="lcBig"></div><p id="lcDesc"></p>' +
+      '<p>' + L('Soll', 'Target') + ' <b class="lc-mono lc-soll" id="lcSoll"></b> mm</p></div>' +
+      '<div><div class="lc-row"><div><label for="lcIst">' + L('Laserwert (mm oder m)', 'Laser reading (mm or m)') + '</label><input id="lcIst" class="lc-ist" inputmode="decimal" autocomplete="off"></div>' +
       '<button type="button" class="a-btn p" id="lcTake">' + L('Übernehmen', 'Enter') + '</button><button type="button" class="a-btn" id="lcPrev">' + L('Zurück', 'Back') + '</button><button type="button" class="a-btn" id="lcSkip">' + L('Überspringen', 'Skip') + '</button></div>' +
-      '<p class="lc-mono lc-last" id="lcLast"></p><div class="lc-bar"><i id="lcProg"></i></div><p class="lc-small" id="lcProgTxt"></p>' +
-    '</section><section class="lc-card"><h3>' + L('Einstellungen', 'Settings') + '</h3>' +
-      '<div class="lc-row"><div><label for="lcKorr">' + L('Korrektur (mm)', 'Correction (mm)') + '</label><input id="lcKorr" class="lc-num" inputmode="numeric"></div>' +
-      '<div><label for="lcTol">' + L('Toleranz ± (mm)', 'Tolerance ± (mm)') + '</label><input id="lcTol" class="lc-num" inputmode="numeric"></div></div>' +
-      '<div class="lc-row"><div><label for="lcSeiten">' + L('Seiten', 'Sides') + '</label><select id="lcSeiten"><option value="LR">' + L('Links, dann rechts', 'Left, then right') + '</option><option value="L">' + L('Nur links', 'Left only') + '</option><option value="R">' + L('Nur rechts', 'Right only') + '</option></select></div>' +
-      '<div><label for="lcFolge">' + L('Reihenfolge', 'Order') + '</label><select id="lcFolge"><option value="ebene">' + L('Ebene für Ebene (A1, A2 …)', 'Row by row (A1, A2 …)') + '</option><option value="nr">' + L('Nummer für Nummer (A1, B1 …)', 'Number by number (A1, B1 …)') + '</option></select></div></div>' +
-      '<p class="lc-small">' + L('Korrektur: Abstand Türblatt bis Innenseite Leinenschloss mit dem Massband messen und negativ eintragen. Toleranz laut Messanleitung des Herstellers.', 'Correction: measure the distance from the door surface to the inside of the maillon with a tape and enter it as a negative value. Tolerance as per the manufacturer\'s measuring instructions.') + '</p>' +
+      '<p class="lc-mono lc-last" id="lcLast"></p><div class="lc-bar"><i id="lcProg"></i></div><p class="lc-small" id="lcProgTxt"></p></div>' +
+    '</section><section class="lc-card"><h3>' + L('Leinenbild am Flügel', 'Line map on the wing') + '</h3>' +
+      '<p class="lc-small">' + L('Draufsicht, Eintrittskante oben. Links und rechts wie vom Piloten aus gesehen, Nummer 1 in der Mitte. Jedes Feld ist ein Aufhängepunkt mit seiner Gesamtleinenlänge, die Zahl ist die Abweichung in mm. Feld antippen, um diese Leine zu messen.', 'Top view, leading edge at the top. Left and right as seen by the pilot, number 1 in the centre. Each cell is an attachment point with its total line length, the figure is the deviation in mm. Tap a cell to measure that line.') + '</p>' +
+      '<div class="lc-scroll"><div class="lc-wing" id="lcWing"></div></div>' +
+      '<div class="lc-legend"><span>' + sw('lc-k') + L('nicht gemessen', 'not measured') + '</span><span>' + sw('lc-k ok') + L('in Toleranz', 'within tolerance') + '</span><span>' + sw('lc-k lo') + L('zu lang', 'too long') + '</span><span>' + sw('lc-k sh') + L('zu kurz', 'too short') + '</span><span>' + sw('lc-k cur') + L('aktuelle Leine', 'current line') + '</span></div>' +
     '</section></div>' +
-    '<section class="lc-card"><h3>' + L('So ist der Schirm verzogen', 'How the wing is out of trim') + '</h3><p class="lc-small">' +
-      L('Abweichung vom Soll über die Spannweite, von Flügelende links über die Mitte bis Flügelende rechts. Das graue Band ist die Toleranz. Über null: Leine zu lang, unter null: zu kurz.', 'Deviation from target across the span, from left wing tip through the centre to right wing tip. The grey band is the tolerance. Above zero: line too long, below zero: too short.') +
-      '</p><div class="lc-chart" id="lcChart"></div><div class="lc-legend" id="lcLegend"></div><ul class="lc-sum" id="lcSum"></ul>' +
+
+    '<section class="lc-card"><h3>' + L('So ist der Schirm verzogen', 'How the wing is out of trim') + '</h3><ul class="lc-sum" id="lcSum"></ul>' +
+      '<p class="lc-small">' + L('Abweichung vom Soll über die Spannweite, je Ebene eine Linie. Das graue Band ist die Toleranz. Über null: Leine zu lang, unter null: zu kurz.', 'Deviation from target across the span, one line per row. The grey band is the tolerance. Above zero: line too long, below zero: too short.') + '</p>' +
+      '<div class="lc-scroll"><div class="lc-chart" id="lcChart"></div></div><div class="lc-legend" id="lcLegend"></div>' +
       '<div class="lc-scroll"><table class="lc-t"><thead><tr><th>' + L('Ebene', 'Row') + '</th><th>' + L('Mittel links', 'Mean left') + '</th><th>' + L('Mittel rechts', 'Mean right') + '</th><th>' + L('Links − rechts', 'Left − right') + '</th><th>' + L('Gegenüber A', 'Relative to A') + '</th></tr></thead><tbody id="lcTrim"></tbody></table></div>' +
     '</section>' +
+
     '<section class="lc-card"><h3>' + L('Messwerte', 'Measurements') + '</h3><div class="lc-scroll lc-res"><table class="lc-t"><thead><tr><th>' + L('Leine', 'Line') + '</th><th>' + L('Soll', 'Target') + '</th><th>' + L('Ist', 'Actual') + '</th><th>' + L('Abweichung', 'Deviation') + '</th></tr></thead><tbody id="lcRes"></tbody></table></div>' +
       '<div class="lc-row"><button type="button" class="a-btn" id="lcCsv">' + L('CSV speichern', 'Save CSV') + '</button><button type="button" class="a-btn" id="lcPrint">' + L('Drucken', 'Print') + '</button><button type="button" class="a-btn d" id="lcClear">' + L('Messwerte löschen', 'Clear measurements') + '</button></div></section>' +
-    '<details class="lc-card"><summary>' + L('Leinenplan laden oder bearbeiten', 'Load or edit line plan') + '</summary>' +
+
+    '<details class="lc-card"><summary>' + L('Einstellungen', 'Settings') + '</summary>' +
+      '<div class="lc-row"><div><label for="lcKorr">' + L('Korrektur (mm)', 'Correction (mm)') + '</label><input id="lcKorr" class="lc-num" inputmode="numeric"></div>' +
+      '<div><label for="lcTol">' + L('Toleranz ± (mm)', 'Tolerance ± (mm)') + '</label><input id="lcTol" class="lc-num" inputmode="numeric"></div>' +
+      '<div><label for="lcSeiten">' + L('Seiten', 'Sides') + '</label><select id="lcSeiten"><option value="LR">' + L('Links, dann rechts', 'Left, then right') + '</option><option value="L">' + L('Nur links', 'Left only') + '</option><option value="R">' + L('Nur rechts', 'Right only') + '</option></select></div>' +
+      '<div><label for="lcFolge">' + L('Reihenfolge', 'Order') + '</label><select id="lcFolge"><option value="ebene">' + L('Ebene für Ebene (A1, A2 …)', 'Row by row (A1, A2 …)') + '</option><option value="nr">' + L('Nummer für Nummer (A1, B1 …)', 'Number by number (A1, B1 …)') + '</option></select></div></div>' +
+      '<p class="lc-small">' + L('Korrektur: Abstand Türblatt bis Innenseite Leinenschloss mit dem Massband messen und negativ eintragen. Toleranz laut Messanleitung des Herstellers. Steht sie im PDF, wird sie beim Laden übernommen.', 'Correction: measure the distance from the door surface to the inside of the maillon with a tape and enter it as a negative value. Tolerance as per the manufacturer\'s measuring instructions. If it is in the PDF, it is taken over on loading.') + '</p>' +
+    '</details>' +
+    '<details class="lc-card"><summary>' + L('Leinenplan als Text bearbeiten', 'Edit line plan as text') + '</summary>' +
       '<p class="lc-small">' + L('Erste Zeile optional «Name: …», zweite optional «Hinweis: …». Dann eine Kopfzeile mit den Ebenen und je Zeile Nummer und Längen in mm. Trennzeichen: Semikolon, Tabulator (aus Excel kopiert), Komma oder Leerzeichen. Leere Felder bei Leerzeichen mit «-» füllen.',
         'First line optional "Name: …", second optional "Note: …". Then a header row with the line rows and one line per number with lengths in mm. Separators: semicolon, tab (copied from Excel), comma or spaces. With spaces, fill empty cells with "-".') + '</p>' +
-      '<div class="lc-row"><label class="a-btn" for="lcFile">' + L('Datei laden (CSV, TXT)', 'Load file (CSV, TXT)') + '</label><input type="file" id="lcFile" accept=".csv,.txt,.tsv,text/csv,text/plain" hidden><button type="button" class="a-btn" id="lcDef">' + L('Beispiel BiBeta 6 41', 'Example BiBeta 6 41') + '</button></div>' +
       '<textarea id="lcPlanTxt" spellcheck="false" aria-label="' + L('Leinenplan', 'Line plan') + '"></textarea>' +
-      '<div class="lc-row"><button type="button" class="a-btn p" id="lcApply">' + L('Plan übernehmen', 'Use plan') + '</button><span class="lc-small" id="lcPlanMsg"></span></div>' +
+      '<div class="lc-row"><button type="button" class="a-btn p" id="lcApply">' + L('Plan übernehmen', 'Use plan') + '</button></div>' +
     '</details>';
 
   function parse(t) {
@@ -64,6 +88,7 @@
   }
   function num(s) { var v = parseFloat(String(s || '').replace(',', '.')); return v > 0 ? v : 0; }
   function isBrake(e) { return /^(br|brems|brake)/i.test(e); }
+  function eName(e) { return isBrake(e) ? L('Bremse', 'Brake') : e; }
   function liste() {
     var p = parse(S.plan), out = [];
     S.seiten.split('').forEach(function (s) {
@@ -74,7 +99,7 @@
     return { p: p, out: out };
   }
   function short(o) { return (isBrake(o.e) ? 'Br' : o.e) + o.nr; }
-  function sgn(d) { return (d > 0 ? '+' : '') + d; }
+  function sgn(d) { return (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d); }
   function devHtml(d) {
     var ok = Math.abs(d) <= S.tol;
     return '<span class="' + (ok ? 'lc-ok' : 'lc-bad') + '">' + sgn(d) + ' mm' + (d === 0 ? '' : d > 0 ? L(' zu lang', ' too long') : L(' zu kurz', ' too short')) + (ok ? '' : L(' (ausserhalb)', ' (out of tolerance)')) + '</span>';
@@ -85,13 +110,14 @@
     var r = liste(), p = r.p, out = r.out;
     if (S.pos >= out.length) S.pos = Math.max(0, out.length - 1);
     var c = out[S.pos];
-    $('lcPlan').textContent = (p.name || L('Eigener Plan', 'Own plan')) + (p.hint ? ' · ' + p.hint : '');
+    $('lcPlan').textContent = p.name || L('Eigener Plan', 'Own plan');
+    $('lcPlanInfo').textContent = [p.ebenen.map(eName).join(', '), p.rows.length + L(' Nummern je Seite', ' numbers per side'), out.length + L(' Leinen zu messen', ' lines to measure'), p.hint].filter(Boolean).join(' · ');
     if (c) {
       var count = p.rows.filter(function (x) { return num(x[c.ei + 1]); }).length;
       $('lcBig').textContent = c.s + ' ' + short(c);
       $('lcDesc').textContent = (c.s === 'L' ? L('Linke Seite', 'Left side') : L('Rechte Seite', 'Right side')) + '. ' +
         (isBrake(c.e) ? L('Bremsleine, an der Austrittskante', 'Brake line, at the trailing edge') : c.ei === 0 ? L('Ebene ' + c.e + ', vorderste Leinen an der Eintrittskante', 'Row ' + c.e + ', front lines at the leading edge') : L('Ebene ' + c.e + ', ' + (c.ei + 1) + '. Ebene von vorne', 'Row ' + c.e + ', row ' + (c.ei + 1) + ' from the front')) +
-        '. ' + L('Leine Nr. ', 'Line no. ') + c.nr + L(' von ', ' of ') + count + '.';
+        '. ' + L('Leine Nr. ', 'Line no. ') + c.nr + L(' von ', ' of ') + count + (c.nr === '1' ? L(', in der Mitte', ', in the centre') : +c.nr === count ? L(', am Flügelende', ', at the wing tip') : '') + '.';
       $('lcSoll').textContent = c.soll;
     } else { $('lcBig').textContent = '–'; $('lcDesc').textContent = L('Der Plan enthält keine Leinen.', 'The plan contains no lines.'); $('lcSoll').textContent = ''; }
     var done = out.filter(function (o) { return S.mess[o.k] != null; });
@@ -100,11 +126,56 @@
     $('lcProgTxt').textContent = done.length + L(' von ', ' of ') + out.length + L(' Leinen gemessen, ', ' lines measured, ') + bad.length + L(' ausserhalb Toleranz', ' out of tolerance');
     $('lcRes').innerHTML = out.map(function (o, i) {
       var m = S.mess[o.k];
-      return '<tr data-i="' + i + '"' + (i === S.pos ? ' class="cur"' : '') + '><td>' + o.s + ' ' + esc(short(o)) + '</td><td>' + o.soll + '</td><td>' + (m != null ? m : '') + '</td><td>' + (m != null ? devHtml(m - o.soll) : '') + '</td></tr>';
+      return '<tr' + (i === S.pos ? ' class="cur"' : '') + '><td><button type="button" class="linkish" data-i="' + i + '">' + o.s + ' ' + esc(short(o)) + '</button></td><td>' + o.soll + '</td><td>' + (m != null ? m : '') + '</td><td>' + (m != null ? devHtml(m - o.soll) : '') + '</td></tr>';
     }).join('');
     $('lcKorr').value = S.korr; $('lcTol').value = S.tol; $('lcSeiten').value = S.seiten; $('lcFolge').value = S.folge;
+    wing(p, out, c);
     trim(p, out);
     st.save();
+  }
+
+  // Leinenbild: Draufsicht des Flügels, je Aufhängepunkt ein Feld
+  function wing(p, out, cur) {
+    var n = p.rows.length, E = p.ebenen.length;
+    if (!n || !E) { $('lcWing').innerHTML = ''; return; }
+    var W = 760, gap = 30, side = 8, cw = (W - 2 * side - gap) / (2 * n), mid = W / 2, rowH = 26, top = 30, sweep = 26;
+    var idx = {}; out.forEach(function (o, i) { idx[o.k] = i; });
+    function le(t) { return top + sweep * t * t; }
+    function cy(t, i) { return le(t) + 17 + i * rowH * (1 - 0.4 * t * t); }
+    function tAt(k) { return (k + 0.5) / n; }
+    function cx(s, k) { return s === 'L' ? mid - gap / 2 - (k + 0.5) * cw : mid + gap / 2 + (k + 0.5) * cw; }
+    var H = Math.ceil(cy(0, E - 1) + 34);
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + L('Leinenbild: Aufhängepunkte am Flügel mit Abweichung', 'Line map: attachment points on the wing with deviation') + '">';
+    var a = [], b = [], span = n * cw + gap / 2;
+    for (var j = 0; j <= 80; j++) {
+      var xx = side + (W - 2 * side) * j / 80, t = Math.min(1, Math.max(0, (Math.abs(xx - mid) - gap / 2) / (n * cw)));
+      var f = Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(xx - mid) / span, 8)));
+      a.push(xx.toFixed(1) + ',' + (le(t) + 2).toFixed(1));
+      b.unshift(xx.toFixed(1) + ',' + (le(t) + 2 + (cy(t, E - 1) + 12 - le(t) - 2) * (0.25 + 0.75 * f)).toFixed(1));
+    }
+    svg += '<polygon class="lc-wshape" points="' + a.concat(b).join(' ') + '"/>';
+    var every = cw < 16 ? 2 : 1;
+    p.rows.forEach(function (r, k) {
+      if ((k + 1) % every && k !== n - 1) return;
+      ['L', 'R'].forEach(function (s) { svg += '<text class="lc-ax" x="' + cx(s, k).toFixed(1) + '" y="' + (le(tAt(k)) - 6).toFixed(1) + '" text-anchor="middle">' + esc(r[0]) + '</text>'; });
+    });
+    p.ebenen.forEach(function (e, i) {
+      svg += '<text class="lc-rl" x="' + mid + '" y="' + (cy(0, i) + 4).toFixed(1) + '" text-anchor="middle">' + esc(isBrake(e) ? 'Br' : e) + '</text>';
+      p.rows.forEach(function (r, k) {
+        var v = num(r[i + 1]); if (!v) return;
+        ['L', 'R'].forEach(function (s) {
+          var key = s + '|' + e + '|' + r[0], m = S.mess[key], d = m != null ? m - v : null;
+          var cls = d == null ? '' : Math.abs(d) <= S.tol ? ' ok' : d > 0 ? ' lo' : ' sh';
+          if (cur && cur.k === key) cls += ' cur';
+          var x0 = cx(s, k), y0 = cy(tAt(k), i), w = Math.min(cw * 0.86, 30);
+          svg += '<g class="lc-c' + cls + '"' + (idx[key] != null ? ' data-i="' + idx[key] + '"' : '') + '><title>' + s + ' ' + esc((isBrake(e) ? 'Br' : e) + r[0]) + ': ' + L('Soll ', 'target ') + v + (m != null ? ', ' + L('Ist ', 'actual ') + m + ', ' + sgn(d) + ' mm' : '') + '</title>' +
+            '<rect x="' + (x0 - w / 2).toFixed(1) + '" y="' + (y0 - 8).toFixed(1) + '" width="' + w.toFixed(1) + '" height="16" rx="3"/>' +
+            (d != null && w >= 15 ? '<text x="' + x0.toFixed(1) + '" y="' + (y0 + 3.5).toFixed(1) + '">' + sgn(d) + '</text>' : '') + '</g>';
+        });
+      });
+    });
+    svg += '<text class="lc-ax" x="' + side + '" y="' + (H - 4) + '">' + L('Links', 'Left') + '</text><text class="lc-ax" x="' + mid + '" y="' + (H - 4) + '" text-anchor="middle">' + L('Mitte', 'Centre') + '</text><text class="lc-ax" x="' + (W - side) + '" y="' + (H - 4) + '" text-anchor="end">' + L('Rechts', 'Right') + '</text>';
+    $('lcWing').innerHTML = svg + '</svg>';
   }
 
   // Verzug: Diagramm über die Spannweite, Mittelwerte je Ebene, kurze Zusammenfassung
@@ -125,7 +196,7 @@
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + L('Abweichung über die Spannweite', 'Deviation across the span') + '">';
     svg += '<rect class="lc-tolband" x="' + padL + '" y="' + y(S.tol) + '" width="' + (W - padL - padR) + '" height="' + (y(-S.tol) - y(S.tol)) + '"/>';
     [maxAbs, S.tol, 0, -S.tol, -maxAbs].forEach(function (v) {
-      svg += '<line class="lc-grid' + (v === 0 ? ' z' : '') + '" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text class="lc-ax" x="' + (padL - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + sgn(v) + '</text>';
+      svg += '<line class="lc-gl' + (v === 0 ? ' z' : '') + '" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text class="lc-ax" x="' + (padL - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + sgn(v) + '</text>';
     });
     var mid = padL + cw * n;
     svg += '<line class="lc-mid" x1="' + mid + '" x2="' + mid + '" y1="' + padT + '" y2="' + (H - padB) + '"/>';
@@ -133,7 +204,7 @@
     var legend = '';
     p.ebenen.forEach(function (e, i) {
       var col = COLORS[i % COLORS.length], g = pts[e];
-      legend += '<span><svg width="14" height="4" aria-hidden="true"><rect width="14" height="4" fill="' + col + '"/></svg>' + esc(isBrake(e) ? L('Bremse', 'Brake') : e) + '</span>';
+      legend += '<span><svg width="14" height="4" aria-hidden="true"><rect width="14" height="4" fill="' + col + '"/></svg>' + esc(eName(e)) + '</span>';
       if (!g) return;
       ['L', 'R'].forEach(function (s) {
         var a = g[s].slice().sort(function (u, v) { return u.slot - v.slot; });
@@ -154,7 +225,7 @@
       if (rel != null) relA.push([e, rel]);
       if (mL != null && mR != null) sym.push(mL - mR);
       function cell(v) { return v == null ? '–' : sgn(v); }
-      rows += '<tr><td>' + esc(isBrake(e) ? L('Bremse', 'Brake') : e) + '</td><td>' + cell(mL) + '</td><td>' + cell(mR) + '</td><td>' + cell(mL != null && mR != null ? mL - mR : null) + '</td><td>' + (i === 0 && both != null ? L('Bezug', 'reference') : cell(rel)) + '</td></tr>';
+      rows += '<tr><td>' + esc(eName(e)) + '</td><td>' + cell(mL) + '</td><td>' + cell(mR) + '</td><td>' + cell(mL != null && mR != null ? mL - mR : null) + '</td><td>' + (i === 0 && both != null ? L('Bezug', 'reference') : cell(rel)) + '</td></tr>';
     });
     $('lcTrim').innerHTML = rows;
 
@@ -177,6 +248,171 @@
     $('lcSum').innerHTML = sum.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
   }
 
+  // ---------- PDF lesen: Text mit Position, Tabelle und Schirm erkennen ----------
+  function pdfPages(buf) {
+    return import(VENDOR + 'pdf.min.mjs').then(function (lib) {
+      lib.GlobalWorkerOptions.workerSrc = VENDOR + 'pdf.worker.min.mjs';
+      return lib.getDocument({ data: buf, isEvalSupported: false, disableFontFace: true, useSystemFonts: false }).promise;
+    }).then(function (doc) {
+      var pages = [], chain = Promise.resolve();
+      for (var i = 1; i <= Math.min(doc.numPages, 40); i++) (function (i) {
+        chain = chain.then(function () { return doc.getPage(i); }).then(function (pg) { return pg.getTextContent(); }).then(function (tc) {
+          var w = [];
+          tc.items.forEach(function (it) {
+            if (!it.str || !it.str.trim()) return;
+            var x = it.transform[4], y = it.transform[5], h = Math.abs(it.transform[3]) || 8, cwid = (it.width || it.str.length * h * 0.5) / it.str.length, re = /\S+/g, m;
+            while ((m = re.exec(it.str))) w.push({ t: m[0], x: x + m.index * cwid, x2: x + (m.index + m[0].length) * cwid, y: y, h: h });
+          });
+          w.sort(function (a, b) { return b.y - a.y || a.x - b.x; });
+          var lines = [], cur = null;
+          w.forEach(function (q) { if (!cur || Math.abs(cur.y - q.y) > Math.max(2, q.h * 0.45)) { cur = { y: q.y, w: [], page: i }; lines.push(cur); } cur.w.push(q); });
+          lines.forEach(function (l) { l.w.sort(function (a, b) { return a.x - b.x; }); l.text = l.w.map(function (q) { return q.t; }).join(' '); });
+          pages.push(lines);
+        });
+      })(i);
+      return chain.then(function () { return pages; });
+    });
+  }
+  var HEADW = /^(Br|BR|Bremse|Bremsen|Brake|Brakes|Stabilo|Stab|K)$/i;
+  function isHeadTok(t) { return /^[A-F]$/.test(t) || HEADW.test(t); }
+  function numTok(t) { t = t.replace(/['’]/g, ''); return /^\d+([.,]\d+)?$/.test(t) ? parseFloat(t.replace(',', '.')) : null; }
+  function isHeader(l) {
+    var h = l.w.filter(function (q) { return isHeadTok(q.t.replace(/[:.]$/, '')); }), letters = h.filter(function (q) { return /^[A-F]$/.test(q.t.replace(/[:.]$/, '')); });
+    return letters.length >= 2 && h.length >= l.w.length * 0.6 ? h : null;
+  }
+  function cleanTitle(s) {
+    return s.replace(/\b(gesamt|total)?\s*leinenl[äa]ngen?\b|\bleinenplan\b|\b(total|overall)?\s*line\s*(lengths?|plan)\b|\bl[äa]ngen\b/gi, ' ')
+      .replace(/(gesamt|total)leinenl[äa]ngen?/gi, ' ').replace(/[_\s]+/g, ' ').replace(/^[\s\-:,·]+|[\s\-:,·]+$/g, '');
+  }
+  var BRANDS = [['Advance', /\badvance\b/i], ['Ozone', /\bozone\b/i], ['Gin', /\b(Gin|GIN)\b/], ['Nova', /\b(Nova|NOVA)\b/], ['Skywalk', /\bskywalk\b/i], ['Niviuk', /\bniviuk\b/i], ['Phi', /\b(Phi|PHI)\b/], ['Supair', /\bsupair\b/i], ['Swing', /\b(Swing|SWING)\b/], ['U-Turn', /\bu-?turn\b/i], ['Mac Para', /\bmac\s?para\b/i], ['Gradient', /\bgradient\b/i], ['Dudek', /\bdudek\b/i], ['Sky Paragliders', /\bsky paragliders\b/i], ['Airdesign', /\bair\s?design\b/i], ['BGD', /\bBGD\b/], ['Icaro', /\bicaro\b/i], ['Triple Seven', /\btriple seven\b/i], ['Nervures', /\bnervures\b/i]];
+  var MODELS = { Advance: 'alpha|bibeta|epsilon|iota|sigma|omega|xi', Ozone: 'rush|swift|buzz|mojo|zeno|enzo|alpina|ultralite|photon|moxie', Gin: 'bolero|carrera|explorer|puma|leopard|yeti|evora|camino|bonanza', Nova: 'mentor|prion|triton|sector|phantom|aonic', Skywalk: 'chili|mescal|tequila|cayenne|arak', Niviuk: 'artik|ikuma|koyot|klimber|kode|takoo', Phi: 'maestro|tenor|symphonia|allegro|sonata' };
+
+  function detect(pages, fname) {
+    var tables = [], all = [];
+    pages.forEach(function (lines) {
+      all = all.concat(lines);
+      for (var i = 0; i < lines.length; i++) {
+        var hd = isHeader(lines[i]); if (!hd) continue;
+        var rows = [];
+        for (var j = i + 1; j < lines.length; j++) {
+          var l = lines[j]; if (isHeader(l)) break;
+          var first = l.w[0] && l.w[0].t, vals = l.w.slice(1).filter(function (q) { return numTok(q.t) != null; });
+          if (/^\d{1,2}$/.test(first || '') && vals.length >= 2 && vals.length >= (l.w.length - 1) * 0.7) rows.push({ nr: first, v: vals });
+          else if (rows.length) break;
+        }
+        if (rows.length < 3) continue;
+        var allv = []; rows.forEach(function (r) { r.v.forEach(function (q) { allv.push(numTok(q.t)); }); });
+        allv.sort(function (a, b) { return a - b; });
+        var med = allv[Math.floor(allv.length / 2)];
+        rows.forEach(function (r) { r.v = r.v.filter(function (q) { return numTok(q.t) > med * 0.3; }); });
+        var cols = hd.map(function (q) { return { e: q.t.replace(/[:.]$/, ''), xs: [], c: (q.x + q.x2) / 2 }; });
+        rows.forEach(function (r) { if (r.v.length === cols.length) r.v.forEach(function (q, k) { cols[k].xs.push((q.x + q.x2) / 2); }); });
+        cols.forEach(function (c) { if (c.xs.length) c.c = c.xs.reduce(function (a, b) { return a + b; }, 0) / c.xs.length; });
+        var f = med < 30 ? 1000 : med < 1500 ? 10 : 1;
+        var grid = rows.map(function (r) {
+          var cells = cols.map(function () { return ''; }), dist = cols.map(function () { return Infinity; });
+          r.v.forEach(function (q) {
+            var x = (q.x + q.x2) / 2, best = 0;
+            cols.forEach(function (c, k) { if (Math.abs(c.c - x) < Math.abs(cols[best].c - x)) best = k; });
+            if (Math.abs(cols[best].c - x) < dist[best]) { dist[best] = Math.abs(cols[best].c - x); cells[best] = String(Math.round(numTok(q.t) * f)); }
+          });
+          return [r.nr].concat(cells);
+        });
+        var above = [];
+        for (var k = i - 1; k >= 0 && above.length < 2; k--) if (/[a-zäöü]{3,}/i.test(lines[k].text) && !isHeader(lines[k])) above.unshift(lines[k].text);
+        tables.push({ page: lines[i].page, ebenen: cols.map(function (c) { return c.e; }), rows: grid, unit: f === 1000 ? 'm' : f === 10 ? 'cm' : 'mm', title: above });
+      }
+    });
+    if (!tables.length) {
+      // Listenform: "A1 9315", "Br3 9358"
+      var map = {}, ord = [], nrs = {};
+      all.forEach(function (l) {
+        l.w.forEach(function (q, k) {
+          var m = /^([A-F]|Br|BR|K)(\d{1,2})$/.exec(q.t), nx = l.w[k + 1];
+          if (!m || !nx || numTok(nx.t) == null) return;
+          if (!map[m[1]]) { map[m[1]] = {}; ord.push(m[1]); }
+          map[m[1]][m[2]] = numTok(nx.t); nrs[m[2]] = 1;
+        });
+      });
+      var nlist = Object.keys(nrs).sort(function (a, b) { return a - b; });
+      if (ord.length >= 2 && nlist.length >= 3) {
+        var vs = []; ord.forEach(function (e) { nlist.forEach(function (n) { if (map[e][n]) vs.push(map[e][n]); }); }); vs.sort(function (a, b) { return a - b; });
+        var md = vs[Math.floor(vs.length / 2)], ff = md < 30 ? 1000 : md < 1500 ? 10 : 1;
+        tables.push({ page: 1, ebenen: ord, unit: ff === 1000 ? 'm' : ff === 10 ? 'cm' : 'mm', title: [], rows: nlist.map(function (n) { return [n].concat(ord.map(function (e) { return map[e][n] ? String(Math.round(map[e][n] * ff)) : ''; })); }) });
+      }
+    }
+    var text = all.map(function (l) { return l.text; }).join('\n'), base = String(fname || '').replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ');
+    var brand = '';
+    BRANDS.forEach(function (b) { if (!brand && (b[1].test(text) || b[1].test(base))) brand = b[0]; });
+    var hint = '', tension = '', tol = null;
+    all.forEach(function (l) {
+      if (!hint && /\b1\s*=/.test(l.text) && /=/.test(l.text.replace(/\b1\s*=/, ''))) hint = l.text.replace(/\s+(\d+\s*=)/g, ', $1');
+      var m = /(\d+(?:[.,]\d+)?)\s*(daN|N)\b/.exec(l.text);
+      if (!tension && m && /(zug|spannung|belast|tension|load|force|kraft)/i.test(l.text)) tension = m[1] + ' ' + m[2];
+      var t = /±\s*(\d+(?:[.,]\d+)?)\s*mm/.exec(l.text);
+      if (tol == null && t) tol = parseFloat(t[1].replace(',', '.'));
+    });
+    tables.forEach(function (tb) {
+      var tt = cleanTitle(tb.title.join(' · ')) || cleanTitle(base) || L('Leinenplan', 'Line plan'), b = brand, guessed = false;
+      if (!b) Object.keys(MODELS).forEach(function (k) { if (!b && new RegExp('\\b(' + MODELS[k] + ')\\b', 'i').test(tt + ' ' + base)) { b = k; guessed = true; } });
+      tb.brand = b; tb.guessed = guessed;
+      tb.name = (b && tt.toLowerCase().indexOf(b.toLowerCase()) < 0 ? b + ' ' : '') + tt;
+    });
+    return { tables: tables, hint: hint, tension: tension, tol: tol };
+  }
+
+  var IMP = null;
+  function showImport(res) {
+    IMP = res;
+    $('lcImpSel').innerHTML = res.tables.map(function (t, i) { return '<option value="' + i + '">' + esc(L('Seite ', 'Page ') + t.page + ': ' + t.name) + '</option>'; }).join('');
+    $('lcImpSelW').hidden = res.tables.length < 2;
+    impPick(0);
+    $('lcImp').hidden = false;
+    $('lcImp').scrollIntoView({ block: 'start' });
+    $('lcImpName').focus({ preventScroll: true });
+  }
+  function impPick(i) {
+    var t = IMP.tables[i], cnt = 0;
+    t.rows.forEach(function (r) { r.slice(1).forEach(function (v) { if (v) cnt++; }); });
+    $('lcImpName').value = t.name;
+    var li = [
+      L('Schirm: ', 'Glider: ') + t.name + (t.brand ? (t.guessed ? L(' (Hersteller aus dem Modellnamen geschlossen, bitte prüfen)', ' (manufacturer inferred from the model name, please check)') : '') : L(' (Hersteller steht nicht im PDF, bei Bedarf ergänzen)', ' (manufacturer not stated in the PDF, add it if needed)')),
+      L('Ebenen: ', 'Rows: ') + t.ebenen.map(eName).join(', ') + L(', Nummern 1 bis ', ', numbers 1 to ') + t.rows.length + ', ' + cnt + L(' Längen je Seite, also ', ' lengths per side, so ') + cnt * 2 + L(' Leinen', ' lines'),
+      L('Einheit im PDF: ', 'Unit in PDF: ') + t.unit + (t.unit !== 'mm' ? L(', umgerechnet in mm', ', converted to mm') : '')
+    ];
+    if (IMP.tension) li.push(L('Messzug laut PDF: ', 'Measuring tension per PDF: ') + IMP.tension);
+    li.push(IMP.tol != null ? L('Toleranz laut PDF: ±', 'Tolerance per PDF: ±') + IMP.tol + ' mm' : L('Keine Toleranz im PDF gefunden, die bisherige Einstellung bleibt (±', 'No tolerance found in the PDF, the current setting stays (±') + S.tol + ' mm)');
+    if (IMP.hint) li.push(L('Hinweis im PDF: ', 'Note in PDF: ') + IMP.hint);
+    $('lcImpSum').innerHTML = li.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    $('lcImpPrev').innerHTML = '<thead><tr><th>Nr</th>' + t.ebenen.map(function (e) { return '<th>' + esc(eName(e)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      t.rows.map(function (r) { return '<tr>' + r.map(function (v) { return '<td>' + (v ? esc(v) : '–') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+  }
+  function impApply() {
+    var t = IMP.tables[+$('lcImpSel').value || 0], name = $('lcImpName').value.trim() || t.name, tol = IMP.tol;
+    var hint = [IMP.hint ? IMP.hint + '.' : '', IMP.tension ? L('Messung unter ', 'Measured under ') + IMP.tension + '.' : ''].filter(Boolean).join(' ').replace(/\.\./g, '.');
+    var txt = ['Name: ' + name].concat(hint ? [L('Hinweis: ', 'Note: ') + hint] : []).concat(['Nr;' + t.ebenen.join(';')]).concat(t.rows.map(function (r) { return r.join(';'); })).join('\n');
+    if (setPlan(txt) && tol != null) { S.tol = tol; render(); }
+  }
+  function closeImp() { $('lcImp').hidden = true; IMP = null; }
+
+  function msg(t) { $('lcMsg').textContent = t; }
+  function handleFile(f) {
+    if (!f) return;
+    if (/pdf$/i.test(f.type) || /\.pdf$/i.test(f.name)) {
+      msg(L('PDF wird gelesen …', 'Reading PDF …'));
+      f.arrayBuffer().then(pdfPages).then(function (pages) {
+        if (!pages.some(function (p) { return p.length; })) { msg(L('Das PDF enthält keinen lesbaren Text, vermutlich ein Scan. Bitte die Tabelle als Text eingeben.', 'The PDF contains no readable text, probably a scan. Please enter the table as text.')); return; }
+        var res = detect(pages, f.name);
+        if (!res.tables.length) { msg(L('Im PDF wurde keine Leinentabelle gefunden. Erwartet wird eine Kopfzeile mit A, B, C … und je Zeile eine Nummer mit Längen.', 'No line table found in the PDF. Expected is a header with A, B, C … and one row per number with lengths.')); return; }
+        msg(''); showImport(res);
+      }).catch(function () { msg(L('Das PDF konnte nicht gelesen werden.', 'The PDF could not be read.')); });
+      return;
+    }
+    var rd = new FileReader();
+    rd.onload = function () { var t = String(rd.result); if (!/^name\s*:/im.test(t)) t = 'Name: ' + f.name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ') + '\n' + t; setPlan(t); };
+    rd.readAsText(f);
+  }
+
   function take() {
     var v = num($('lcIst').value); if (!v) return;
     if (v < 100) v *= 1000;
@@ -190,29 +426,34 @@
   }
   function setPlan(t) {
     var p = parse(t);
-    if (!p.ebenen.length || !p.rows.length) { $('lcPlanMsg').textContent = L('Plan nicht lesbar: Kopfzeile oder Zeilen fehlen.', 'Plan not readable: header or rows missing.'); return; }
-    if (Object.keys(S.mess).length && !window.confirm(L('Ein neuer Plan löscht die bisherigen Messwerte. Weiter?', 'A new plan clears the current measurements. Continue?'))) return;
+    if (!p.ebenen.length || !p.rows.length) { msg(L('Plan nicht lesbar: Kopfzeile oder Zeilen fehlen.', 'Plan not readable: header or rows missing.')); return false; }
+    if (Object.keys(S.mess).length && !window.confirm(L('Ein neuer Plan löscht die bisherigen Messwerte. Weiter?', 'A new plan clears the current measurements. Continue?'))) return false;
     S.plan = t; S.mess = {}; S.pos = 0; $('lcPlanTxt').value = t; $('lcLast').textContent = '';
-    $('lcPlanMsg').textContent = L('Übernommen: ', 'Loaded: ') + p.ebenen.length + L(' Ebenen, ', ' rows, ') + p.rows.length + L(' Nummern.', ' numbers.');
+    closeImp();
+    msg(L('Übernommen: ', 'Loaded: ') + (p.name || L('eigener Plan', 'own plan')) + '.');
     render();
+    return true;
   }
+  function go(i) { if (i == null || isNaN(i)) return; S.pos = i; render(); $('lcIst').focus({ preventScroll: true }); }
 
   $('lcTake').addEventListener('click', take);
   $('lcIst').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') take(); });
   $('lcSkip').addEventListener('click', function () { S.pos++; render(); $('lcIst').focus(); });
   $('lcPrev').addEventListener('click', function () { S.pos = Math.max(0, S.pos - 1); render(); $('lcIst').focus(); });
-  $('lcRes').addEventListener('click', function (ev) { var tr = ev.target.closest('tr'); if (tr) { S.pos = +tr.getAttribute('data-i'); render(); root.scrollIntoView({ block: 'start' }); $('lcIst').focus(); } });
+  $('lcRes').addEventListener('click', function (ev) { var b = ev.target.closest('[data-i]'); if (b) { go(+b.getAttribute('data-i')); $('lcBig').scrollIntoView({ block: 'center' }); } });
+  $('lcWing').addEventListener('click', function (ev) { var g = ev.target.closest('[data-i]'); if (g) go(+g.getAttribute('data-i')); });
   ['lcKorr', 'lcTol'].forEach(function (id) { $(id).addEventListener('change', function () { S[id === 'lcKorr' ? 'korr' : 'tol'] = parseFloat($(id).value.replace(',', '.')) || 0; render(); }); });
   ['lcSeiten', 'lcFolge'].forEach(function (id) { $(id).addEventListener('change', function () { S[id === 'lcSeiten' ? 'seiten' : 'folge'] = $(id).value; S.pos = 0; render(); }); });
   $('lcClear').addEventListener('click', function () { if (window.confirm(L('Alle Messwerte löschen?', 'Clear all measurements?'))) { S.mess = {}; S.pos = 0; $('lcLast').textContent = ''; render(); } });
   $('lcApply').addEventListener('click', function () { setPlan($('lcPlanTxt').value); });
   $('lcDef').addEventListener('click', function () { setPlan(DEF); });
-  $('lcFile').addEventListener('change', function () {
-    var f = this.files && this.files[0]; if (!f) return;
-    var rd = new FileReader();
-    rd.onload = function () { var t = String(rd.result); if (!/^name\s*:/im.test(t)) t = 'Name: ' + f.name.replace(/\.[^.]+$/, '') + '\n' + t; setPlan(t); };
-    rd.readAsText(f); this.value = '';
-  });
+  $('lcFile').addEventListener('change', function () { handleFile(this.files && this.files[0]); this.value = ''; });
+  $('lcImpSel').addEventListener('change', function () { impPick(+this.value); });
+  $('lcImpOk').addEventListener('click', impApply);
+  $('lcImpNo').addEventListener('click', function () { closeImp(); msg(''); });
+  frame.addEventListener('dragover', function (ev) { ev.preventDefault(); frame.classList.add('lc-dragging'); });
+  frame.addEventListener('dragleave', function (ev) { if (!frame.contains(ev.relatedTarget)) frame.classList.remove('lc-dragging'); });
+  frame.addEventListener('drop', function (ev) { ev.preventDefault(); frame.classList.remove('lc-dragging'); handleFile(ev.dataTransfer && ev.dataTransfer.files[0]); });
   $('lcPrint').addEventListener('click', function () { window.print(); });
   $('lcCsv').addEventListener('click', function () {
     var r = liste();

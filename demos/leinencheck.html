@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Leinencheck (Live-Demo) | Under Pressure</title>
-<meta name="description" content="Ein Messassistent für Handlaser: Er sagt, welche Leine dran ist, vergleicht mit dem Leinenplan und zeigt, wie der Schirm verzogen ist.">
+<meta name="description" content="Ein Messassistent für Handlaser: Er liest den Leinenplan direkt aus dem PDF des Herstellers, sagt, welche Leine dran ist, zeigt sie am Flügel und wie der Schirm verzogen ist.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0e12">
 <link rel="canonical" href="https://underpressure.ch/demos/leinencheck.html">
@@ -15,16 +15,16 @@
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Leinencheck (Live-Demo) | Under Pressure">
-<meta property="og:description" content="Ein Messassistent für Handlaser: Er sagt, welche Leine dran ist, vergleicht mit dem Leinenplan und zeigt, wie der Schirm verzogen ist.">
+<meta property="og:description" content="Ein Messassistent für Handlaser: Er liest den Leinenplan direkt aus dem PDF des Herstellers, sagt, welche Leine dran ist, zeigt sie am Flügel und wie der Schirm verzogen ist.">
 <meta property="og:url" content="https://underpressure.ch/demos/leinencheck.html">
 <meta property="og:image" content="https://underpressure.ch/assets/img/og.jpg">
 <meta property="og:locale" content="de_CH">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/css/style.css?v=fd58236c">
-<link rel="stylesheet" href="/assets/css/demo.css?v=8faadadd">
+<link rel="stylesheet" href="/assets/css/demo.css?v=b3d9535d">
 <script src="/assets/js/main.js?v=78a8e4cc" defer></script>
 <script src="/assets/js/demo-common.js?v=a6336182" defer></script>
-<script src="/assets/js/demo-lines.js?v=95c7bde6" defer></script>
+<script src="/assets/js/demo-lines.js?v=aa131d80" defer></script>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -42,17 +42,17 @@
 </div>
 </header>
 <main id="main">
-<div class="page-head demo-head"><div class="wrap"><p class="eyebrow">Live-Demo &middot; <a href="/demos/">Alle Demos</a></p><h1>Leinencheck</h1><p class="lead">Ein Messassistent für Handlaser: Er sagt, welche Leine dran ist, vergleicht mit dem Leinenplan und zeigt, wie der Schirm verzogen ist.</p></div></div>
+<div class="page-head demo-head"><div class="wrap"><p class="eyebrow">Live-Demo &middot; <a href="/demos/">Alle Demos</a></p><h1>Leinencheck</h1><p class="lead">Ein Messassistent für Handlaser: Er liest den Leinenplan direkt aus dem PDF des Herstellers, sagt, welche Leine dran ist, zeigt sie am Flügel und wie der Schirm verzogen ist.</p></div></div>
 <div class="demo-wrap">
 <div class="wrap demo-bar">
 <div class="tabs" role="tablist" aria-label="Demo oder Handbuch">
 <button role="tab" id="tab-demo" aria-controls="panel-demo" aria-selected="true" type="button">Demo</button>
 <button role="tab" id="tab-man" aria-controls="panel-man" aria-selected="false" type="button" tabindex="-1">Handbuch</button>
 </div>
-<p class="demo-note"><span>Messwerte und Leinenpläne bleiben in Ihrem Browser. Dateien werden nur lokal gelesen.</span> <button type="button" class="linkish" id="demo-reset">Demo zurücksetzen</button></p>
+<p class="demo-note"><span>Messwerte und Leinenpläne bleiben in Ihrem Browser. Auch PDF-Dateien werden nur lokal gelesen und nicht hochgeladen.</span> <button type="button" class="linkish" id="demo-reset">Demo zurücksetzen</button></p>
 </div>
 <div role="tabpanel" id="panel-demo" aria-labelledby="tab-demo" class="panel"><div class="wrap wide"><div id="app" class="appframe t-tool" data-lang="de"><div class="sc-bar-top"><b>Leinencheck</b></div><div class="tool" id="lcRoot"><p class="noscript">Die Demo benötigt JavaScript.</p></div></div></div></div>
-<div role="tabpanel" id="panel-man" aria-labelledby="tab-man" class="panel" hidden><div class="wrap"><div class="prose manual"><h2>Handbuch: Leinencheck</h2><h3>Zweck</h3><p>Der Leinencheck führt durch die Längenmessung aller Leinen eines Gleitschirms mit einem Handlaser. Er sagt, welche Leine dran ist, vergleicht mit dem Leinenplan des Herstellers und zeigt am Schluss, wie der Schirm verzogen ist. Voreingestellt ist als Beispiel der Plan des Advance BiBeta 6 41.</p><h3>Messaufbau</h3><p>Der Tragegurt hängt mit dem Leinenschloss an einer Türklinke, die Leinen laufen frei in den Raum.</p><ul class="ticks"><li>Leine mit dem Zug spannen, den der Hersteller verlangt (beim BiBeta 50 N, rund 5.1 kg an einer Kofferwaage).</li><li>Laser mit der hinteren Kante am Bezugspunkt der Leine am Schirm anlegen, Bezug am Gerät auf «hinten» stellen und auf das Türblatt richten.</li><li>Den Abstand vom Türblatt bis zur Innenseite des Leinenschlosses einmal mit dem Massband messen und als negative Korrektur eintragen.</li><li>Wert eingeben (mm oder m) und mit Enter bestätigen. Der Assistent springt zur nächsten Leine.</li></ul><h3>Verzug</h3><p>Das Diagramm zeigt die Abweichung jeder Leine über die Spannweite, je Ebene eine Linie. Die Tabelle darunter vergleicht links mit rechts und jede Ebene mit der A-Ebene. Daraus lesen Sie Symmetrie und Trimm ab.</p><h3>Eigene Leinenpläne</h3><p>Unter «Leinenplan laden oder bearbeiten» fügen Sie einen Plan als Text ein oder laden eine CSV- oder Textdatei. Aus Excel kopierte Tabellen funktionieren direkt. Eine PDF-Tabelle kopieren Sie am besten zuerst nach Excel und von dort hierher.</p><h3>Wichtig</h3><p>Massgebend sind die Messanleitung und die Toleranzen des Herstellers. Der Assistent ersetzt keinen Check durch eine Fachperson.</p></div></div></div>
+<div role="tabpanel" id="panel-man" aria-labelledby="tab-man" class="panel" hidden><div class="wrap"><div class="prose manual"><h2>Handbuch: Leinencheck</h2><h3>Zweck</h3><p>Der Leinencheck führt durch die Längenmessung aller Leinen eines Gleitschirms mit einem Handlaser. Er sagt, welche Leine dran ist, vergleicht mit dem Leinenplan des Herstellers und zeigt am Schluss, wie der Schirm verzogen ist. Voreingestellt ist als Beispiel der Plan des Advance BiBeta 6 41.</p><h3>Messaufbau</h3><p>Der Tragegurt hängt mit dem Leinenschloss an einer Türklinke, die Leinen laufen frei in den Raum.</p><ul class="ticks"><li>Leine mit dem Zug spannen, den der Hersteller verlangt (beim BiBeta 50 N, rund 5.1 kg an einer Kofferwaage).</li><li>Laser mit der hinteren Kante am Bezugspunkt der Leine am Schirm anlegen, Bezug am Gerät auf «hinten» stellen und auf das Türblatt richten.</li><li>Den Abstand vom Türblatt bis zur Innenseite des Leinenschlosses einmal mit dem Massband messen und als negative Korrektur eintragen.</li><li>Wert eingeben (mm oder m) und mit Enter bestätigen. Der Assistent springt zur nächsten Leine.</li></ul><h3>Verzug</h3><p>Das Diagramm zeigt die Abweichung jeder Leine über die Spannweite, je Ebene eine Linie. Die Tabelle darunter vergleicht links mit rechts und jede Ebene mit der A-Ebene. Daraus lesen Sie Symmetrie und Trimm ab.</p><h3>Eigene Leinenpläne</h3><p>Mit «Leinenplan laden» oder per Ziehen auf die Demo laden Sie das PDF des Herstellers. Der Leinencheck liest die Tabelle, erkennt Ebenen, Nummern, Einheit, Schirmname und, falls angegeben, Messzug und Toleranz. Vor dem Übernehmen zeigt er alles zur Kontrolle an, der Name lässt sich ergänzen. Enthält ein PDF mehrere Tabellen, etwa für verschiedene Grössen, wählen Sie die passende aus. Ein gescanntes PDF ohne Text lässt sich nicht lesen, dann geben Sie den Plan als Text ein oder laden eine CSV-Datei.</p><h3>Leinenbild</h3><p>Das Leinenbild zeigt den Flügel von oben, Eintrittskante oben, links und rechts wie vom Piloten aus gesehen. Jedes Feld ist ein Aufhängepunkt. Gemessene Felder zeigen die Abweichung und sind eingefärbt: in Toleranz, zu lang oder zu kurz. Ein Klick auf ein Feld wählt diese Leine zum Messen.</p><h3>Drittsoftware</h3><p>PDF.js von Mozilla (Lizenz Apache 2.0) zum Lesen der PDF-Leinenpläne. Es wird erst geladen, wenn Sie ein PDF wählen, und läuft vollständig im Browser. Der Lizenztext liegt bei den Dateien unter /assets/vendor/pdfjs/.</p><h3>Wichtig</h3><p>Massgebend sind die Messanleitung und die Toleranzen des Herstellers. Der Assistent ersetzt keinen Check durch eine Fachperson.</p></div></div></div>
 </div>
 </main>
 <section class="cta-band" aria-labelledby="h-cta">

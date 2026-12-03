@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Line check (live demo) | Under Pressure</title>
-<meta name="description" content="A measuring assistant for a hand-held laser: it says which line is next, compares with the line plan and shows how the wing is out of trim.">
+<meta name="description" content="A measuring assistant for a hand-held laser: it reads the line plan straight from the manufacturer&#x27;s PDF, says which line is next, shows it on the wing and how the wing is out of trim.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0e12">
 <link rel="canonical" href="https://underpressure.ch/en/demos/line-check.html">
@@ -15,16 +15,16 @@
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Line check (live demo) | Under Pressure">
-<meta property="og:description" content="A measuring assistant for a hand-held laser: it says which line is next, compares with the line plan and shows how the wing is out of trim.">
+<meta property="og:description" content="A measuring assistant for a hand-held laser: it reads the line plan straight from the manufacturer&#x27;s PDF, says which line is next, shows it on the wing and how the wing is out of trim.">
 <meta property="og:url" content="https://underpressure.ch/en/demos/line-check.html">
 <meta property="og:image" content="https://underpressure.ch/assets/img/og.jpg">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/css/style.css?v=fd58236c">
-<link rel="stylesheet" href="/assets/css/demo.css?v=8faadadd">
+<link rel="stylesheet" href="/assets/css/demo.css?v=b3d9535d">
 <script src="/assets/js/main.js?v=78a8e4cc" defer></script>
 <script src="/assets/js/demo-common.js?v=a6336182" defer></script>
-<script src="/assets/js/demo-lines.js?v=95c7bde6" defer></script>
+<script src="/assets/js/demo-lines.js?v=aa131d80" defer></script>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -42,17 +42,17 @@
 </div>
 </header>
 <main id="main">
-<div class="page-head demo-head"><div class="wrap"><p class="eyebrow">Live demo &middot; <a href="/en/demos/">All demos</a></p><h1>Line check</h1><p class="lead">A measuring assistant for a hand-held laser: it says which line is next, compares with the line plan and shows how the wing is out of trim.</p></div></div>
+<div class="page-head demo-head"><div class="wrap"><p class="eyebrow">Live demo &middot; <a href="/en/demos/">All demos</a></p><h1>Line check</h1><p class="lead">A measuring assistant for a hand-held laser: it reads the line plan straight from the manufacturer&#x27;s PDF, says which line is next, shows it on the wing and how the wing is out of trim.</p></div></div>
 <div class="demo-wrap">
 <div class="wrap demo-bar">
 <div class="tabs" role="tablist" aria-label="Demo or manual">
 <button role="tab" id="tab-demo" aria-controls="panel-demo" aria-selected="true" type="button">Demo</button>
 <button role="tab" id="tab-man" aria-controls="panel-man" aria-selected="false" type="button" tabindex="-1">Manual</button>
 </div>
-<p class="demo-note"><span>Measurements and line plans stay in your browser. Files are only read locally.</span> <button type="button" class="linkish" id="demo-reset">Reset demo</button></p>
+<p class="demo-note"><span>Measurements and line plans stay in your browser. PDF files too are only read locally and not uploaded.</span> <button type="button" class="linkish" id="demo-reset">Reset demo</button></p>
 </div>
 <div role="tabpanel" id="panel-demo" aria-labelledby="tab-demo" class="panel"><div class="wrap wide"><div id="app" class="appframe t-tool" data-lang="en"><div class="sc-bar-top"><b>Line check</b></div><div class="tool" id="lcRoot"><p class="noscript">The demo requires JavaScript.</p></div></div></div></div>
-<div role="tabpanel" id="panel-man" aria-labelledby="tab-man" class="panel" hidden><div class="wrap"><div class="prose manual"><h2>Manual: Line check</h2><h3>Purpose</h3><p>The line check guides you through measuring all lines of a paraglider with a hand-held laser. It says which line is next, compares with the manufacturer&#x27;s line plan and finally shows how the wing is out of trim. The plan of the Advance BiBeta 6 41 is preset as an example.</p><h3>Set-up</h3><p>The riser hangs by its maillon on a door handle, the lines run freely into the room.</p><ul class="ticks"><li>Tension the line as the manufacturer requires (BiBeta: 50 N, about 5.1 kg on a luggage scale).</li><li>Place the laser&#x27;s rear edge at the line&#x27;s reference point on the wing, set the device reference to rear and aim at the door.</li><li>Measure the distance from the door surface to the inside of the maillon once with a tape and enter it as a negative correction.</li><li>Enter the reading (mm or m) and press Enter. The assistant moves to the next line.</li></ul><h3>Trim</h3><p>The chart shows each line&#x27;s deviation across the span, one line per row. The table below compares left with right and each row with the A row. From this you read symmetry and trim.</p><h3>Own line plans</h3><p>Under &quot;Load or edit line plan&quot; you paste a plan as text or load a CSV or text file. Tables copied from Excel work directly. A table from a PDF is best copied into Excel first and from there to here.</p><h3>Important</h3><p>The manufacturer&#x27;s measuring instructions and tolerances apply. The assistant does not replace a check by a qualified person.</p></div></div></div>
+<div role="tabpanel" id="panel-man" aria-labelledby="tab-man" class="panel" hidden><div class="wrap"><div class="prose manual"><h2>Manual: Line check</h2><h3>Purpose</h3><p>The line check guides you through measuring all lines of a paraglider with a hand-held laser. It says which line is next, compares with the manufacturer&#x27;s line plan and finally shows how the wing is out of trim. The plan of the Advance BiBeta 6 41 is preset as an example.</p><h3>Set-up</h3><p>The riser hangs by its maillon on a door handle, the lines run freely into the room.</p><ul class="ticks"><li>Tension the line as the manufacturer requires (BiBeta: 50 N, about 5.1 kg on a luggage scale).</li><li>Place the laser&#x27;s rear edge at the line&#x27;s reference point on the wing, set the device reference to rear and aim at the door.</li><li>Measure the distance from the door surface to the inside of the maillon once with a tape and enter it as a negative correction.</li><li>Enter the reading (mm or m) and press Enter. The assistant moves to the next line.</li></ul><h3>Trim</h3><p>The chart shows each line&#x27;s deviation across the span, one line per row. The table below compares left with right and each row with the A row. From this you read symmetry and trim.</p><h3>Own line plans</h3><p>With &quot;Load line plan&quot; or by dropping it onto the demo you load the manufacturer&#x27;s PDF. The line check reads the table and detects rows, numbers, unit, glider name and, if stated, measuring tension and tolerance. Before applying, it shows everything for checking, and the name can be completed. If a PDF holds several tables, for example for different sizes, choose the right one. A scanned PDF without text cannot be read; then enter the plan as text or load a CSV file.</p><h3>Line map</h3><p>The line map shows the wing from above, leading edge at the top, left and right as seen by the pilot. Each cell is an attachment point. Measured cells show the deviation and are coloured: within tolerance, too long or too short. Clicking a cell selects that line for measuring.</p><h3>Third-party software</h3><p>PDF.js by Mozilla (Apache 2.0 licence) to read PDF line plans. It is loaded only when you choose a PDF and runs entirely in the browser. The licence text is kept with the files under /assets/vendor/pdfjs/.</p><h3>Important</h3><p>The manufacturer&#x27;s measuring instructions and tolerances apply. The assistant does not replace a check by a qualified person.</p></div></div></div>
 </div>
 </main>
 <section class="cta-band" aria-labelledby="h-cta">
