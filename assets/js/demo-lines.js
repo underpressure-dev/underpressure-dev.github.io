@@ -19,8 +19,9 @@
     '9;5246;5202;5069;;5125', '10;5256;5216;;;5056', '11;5120;5086;;;5015', '12;4965;4996;;;4969'].join('\n');
   var COLORS = ['#3b6ea8', '#2f8a6b', '#b07a1f', '#8a4fa3', '#a8473b', '#6b7380', '#2b8a99', '#7a6a2b'];
 
-  var st = UP.store('lines', function () { return { plan: DEF, korr: 0, tol: 10, seiten: 'LR', folge: 'ebene', mess: {}, pos: 0 }; });
+  var st = UP.store('lines', function () { return { plan: DEF, offA: 0, offBr: 0, riser: 'orig', rdiff: {}, tol: 10, seiten: 'LR', folge: 'ebene', mess: {}, pos: 0 }; });
   var S = st.data;
+  if (S.offA == null) { S.offA = Math.abs(+S.korr || 0); S.offBr = Math.abs(+S.korrBr || 0); S.riser = 'orig'; S.rdiff = {}; }
 
   function sw(cls) { return '<svg width="16" height="12" aria-hidden="true"><rect class="' + cls + '" x="1" y="1" width="14" height="10" rx="2"/></svg>'; }
 
@@ -39,8 +40,16 @@
       '<div class="lc-scroll"><table class="lc-t" id="lcImpPrev"></table></div>' +
       '<div class="lc-row"><button type="button" class="a-btn p" id="lcImpOk">' + L('Plan übernehmen', 'Use plan') + '</button><button type="button" class="a-btn" id="lcImpNo">' + L('Verwerfen', 'Discard') + '</button></div></section>' +
 
+    '<section class="lc-card lc-start"><h3>' + L('Startpunkt an der Türe', 'Starting point at the door') + '</h3>' +
+      '<p class="lc-small">' + L('Der Laser misst bis zum Türblatt, die Leine endet aber davor: bei den Hauptleinen dort, wo die Tragegurtschlaufe im Karabiner aufliegt, bei der Bremse am Anknüpfpunkt am Bremsgriff (laut Messanleitung von Advance). Messen Sie diesen Abstand einmal mit dem Massband. Er wird von jedem Laserwert abgezogen.', 'The laser measures to the door surface, but the line ends in front of it: for the main lines where the riser loop rests in the carabiner, for the brake at the attachment point on the brake handle (as per Advance measuring instructions). Measure this distance once with a tape. It is subtracted from every laser reading.') + '</p>' +
+      '<div class="lc-row"><div><label for="lcOffA">' + L('Hauptleinen: Türblatt bis Tragegurtschlaufe (mm)', 'Main lines: door to riser loop (mm)') + '</label><input id="lcOffA" class="lc-num" inputmode="numeric"></div>' +
+      '<div><label for="lcOffBr">' + L('Bremse: Türblatt bis Bremsgriff (mm)', 'Brake: door to brake handle (mm)') + '</label><input id="lcOffBr" class="lc-num" inputmode="numeric"></div>' +
+      '<div><label for="lcRiser">' + L('Tragegurt', 'Riser') + '</label><select id="lcRiser"><option value="orig">' + L('Original des Herstellers', 'Manufacturer original') + '</option><option value="other">' + L('Anderer Tragegurt (Aftermarket)', 'Other riser (aftermarket)') + '</option></select></div></div>' +
+      '<div id="lcRiserW" hidden><p class="lc-small">' + L('Der Leinenplan gilt mit dem Originaltragegurt. Tragen Sie je Ebene ein, um wie viel der montierte Tragegurt länger ist als das Original, kürzer negativ. Beide in derselben Stellung messen. Der Unterschied wird abgezogen, so vergleicht der Leinencheck nur die Leinen.', 'The line plan applies with the original riser. Enter per row how much longer the fitted riser is than the original, shorter as negative. Measure both in the same position. The difference is subtracted, so the line check compares only the lines.') + '</p><div class="lc-row" id="lcRiserF"></div></div>' +
+    '</section>' +
+
     '<div class="lc-grid"><section class="lc-card lc-now" aria-live="polite"><div><p class="lc-kicker">' + L('Jetzt messen', 'Measure now') + '</p>' +
-      '<div class="lc-big" id="lcBig"></div><p id="lcDesc"></p>' +
+      '<div class="lc-big" id="lcBig"></div><p id="lcDesc"></p><p class="lc-setup" id="lcSetup"></p>' +
       '<p>' + L('Soll', 'Target') + ' <b class="lc-mono lc-soll" id="lcSoll"></b> mm</p></div>' +
       '<div><div class="lc-row"><div><label for="lcIst">' + L('Laserwert (mm oder m)', 'Laser reading (mm or m)') + '</label><input id="lcIst" class="lc-ist" inputmode="decimal" autocomplete="off"></div>' +
       '<button type="button" class="a-btn p" id="lcTake">' + L('Übernehmen', 'Enter') + '</button><button type="button" class="a-btn" id="lcPrev">' + L('Zurück', 'Back') + '</button><button type="button" class="a-btn" id="lcSkip">' + L('Überspringen', 'Skip') + '</button></div>' +
@@ -61,11 +70,11 @@
       '<div class="lc-row"><button type="button" class="a-btn" id="lcCsv">' + L('CSV speichern', 'Save CSV') + '</button><button type="button" class="a-btn" id="lcPrint">' + L('Drucken', 'Print') + '</button><button type="button" class="a-btn d" id="lcClear">' + L('Messwerte löschen', 'Clear measurements') + '</button></div></section>' +
 
     '<details class="lc-card"><summary>' + L('Einstellungen', 'Settings') + '</summary>' +
-      '<div class="lc-row"><div><label for="lcKorr">' + L('Korrektur (mm)', 'Correction (mm)') + '</label><input id="lcKorr" class="lc-num" inputmode="numeric"></div>' +
+      '<div class="lc-row">' +
       '<div><label for="lcTol">' + L('Toleranz ± (mm)', 'Tolerance ± (mm)') + '</label><input id="lcTol" class="lc-num" inputmode="numeric"></div>' +
       '<div><label for="lcSeiten">' + L('Seiten', 'Sides') + '</label><select id="lcSeiten"><option value="LR">' + L('Links, dann rechts', 'Left, then right') + '</option><option value="L">' + L('Nur links', 'Left only') + '</option><option value="R">' + L('Nur rechts', 'Right only') + '</option></select></div>' +
       '<div><label for="lcFolge">' + L('Reihenfolge', 'Order') + '</label><select id="lcFolge"><option value="ebene">' + L('Ebene für Ebene (A1, A2 …)', 'Row by row (A1, A2 …)') + '</option><option value="nr">' + L('Nummer für Nummer (A1, B1 …)', 'Number by number (A1, B1 …)') + '</option></select></div></div>' +
-      '<p class="lc-small">' + L('Korrektur: Abstand Türblatt bis Innenseite Leinenschloss mit dem Massband messen und negativ eintragen. Toleranz laut Messanleitung des Herstellers. Steht sie im PDF, wird sie beim Laden übernommen.', 'Correction: measure the distance from the door surface to the inside of the maillon with a tape and enter it as a negative value. Tolerance as per the manufacturer\'s measuring instructions. If it is in the PDF, it is taken over on loading.') + '</p>' +
+      '<p class="lc-small">' + L('Toleranz laut Messanleitung des Herstellers. Steht sie im PDF, wird sie beim Laden übernommen.', 'Tolerance as per the manufacturer\'s measuring instructions. If it is in the PDF, it is taken over on loading.') + '</p>' +
     '</details>' +
     '<details class="lc-card"><summary>' + L('Leinenplan als Text bearbeiten', 'Edit line plan as text') + '</summary>' +
       '<p class="lc-small">' + L('Erste Zeile optional «Name: …», zweite optional «Hinweis: …». Dann eine Kopfzeile mit den Ebenen und je Zeile Nummer und Längen in mm. Trennzeichen: Semikolon, Tabulator (aus Excel kopiert), Komma oder Leerzeichen. Leere Felder bei Leerzeichen mit «-» füllen.',
@@ -116,8 +125,10 @@
       $('lcDesc').textContent = (c.s === 'L' ? L('Linke Seite', 'Left side') : L('Rechte Seite', 'Right side')) + '. ' +
         (isBrake(c.e) ? L('Bremsleine, an der Austrittskante', 'Brake line, at the trailing edge') : c.ei === 0 ? L('Ebene ' + c.e + ', vorderste Leinen an der Eintrittskante', 'Row ' + c.e + ', front lines at the leading edge') : L('Ebene ' + c.e + ', ' + (c.ei + 1) + '. Ebene von vorne', 'Row ' + c.e + ', row ' + (c.ei + 1) + ' from the front')) +
         '. ' + L('Leine Nr. ', 'Line no. ') + c.nr + L(' von ', ' of ') + count + (c.nr === '1' ? L(', in der Mitte', ', in the centre') : +c.nr === count ? L(', am Flügelende', ', at the wing tip') : '') + '.';
+      $('lcSetup').textContent = isBrake(c.e) ? L('An die Klinke: Bremsgriff. Gemessen bis zum Anknüpfpunkt der Leine am Griff, Tragegurt zählt nicht mit.', 'On the door handle: brake handle. Measured to the line attachment on the handle, the riser is not included.')
+        : L('An die Klinke: Tragegurt, Schlaufe im Karabiner. Gemessen bis zum unteren Ende des Tragegurts, Tragegurt zählt mit.', 'On the door handle: riser, loop in the carabiner. Measured to the bottom end of the riser, the riser is included.');
       $('lcSoll').textContent = c.soll;
-    } else { $('lcBig').textContent = '–'; $('lcDesc').textContent = L('Der Plan enthält keine Leinen.', 'The plan contains no lines.'); $('lcSoll').textContent = ''; }
+    } else { $('lcSetup').textContent = ''; $('lcBig').textContent = '–'; $('lcDesc').textContent = L('Der Plan enthält keine Leinen.', 'The plan contains no lines.'); $('lcSoll').textContent = ''; }
     var done = out.filter(function (o) { return S.mess[o.k] != null; });
     var bad = done.filter(function (o) { return Math.abs(S.mess[o.k] - o.soll) > S.tol; });
     $('lcProg').style.width = (out.length ? done.length / out.length * 100 : 0) + '%';
@@ -126,7 +137,14 @@
       var m = S.mess[o.k];
       return '<tr' + (i === S.pos ? ' class="cur"' : '') + '><td><button type="button" class="linkish" data-i="' + i + '">' + o.s + ' ' + esc(short(o)) + '</button></td><td>' + o.soll + '</td><td>' + (m != null ? m : '') + '</td><td>' + (m != null ? devHtml(m - o.soll) : '') + '</td></tr>';
     }).join('');
-    $('lcKorr').value = S.korr; $('lcTol').value = S.tol; $('lcSeiten').value = S.seiten; $('lcFolge').value = S.folge;
+    $('lcOffA').value = S.offA; $('lcOffBr').value = S.offBr; $('lcRiser').value = S.riser; $('lcRiserW').hidden = S.riser !== 'other';
+    var main = p.ebenen.filter(function (e) { return !isBrake(e); }), sig = main.join('|');
+    if ($('lcRiserF').getAttribute('data-sig') !== sig) {
+      $('lcRiserF').setAttribute('data-sig', sig);
+      $('lcRiserF').innerHTML = main.map(function (e) { return '<div><label for="lcRd' + esc(e) + '">' + L('Ebene ', 'Row ') + esc(e) + ' (mm)</label><input id="lcRd' + esc(e) + '" data-e="' + esc(e) + '" class="lc-num" inputmode="numeric"></div>'; }).join('');
+    }
+    main.forEach(function (e) { var f = $('lcRd' + e); if (f && document.activeElement !== f) f.value = S.rdiff[e] || 0; });
+    $('lcTol').value = S.tol; $('lcSeiten').value = S.seiten; $('lcFolge').value = S.folge;
     wing(p, out, c);
     trim(p, out);
     st.save();
@@ -415,9 +433,9 @@
     var v = num($('lcIst').value); if (!v) return;
     if (v < 100) v *= 1000;
     var r = liste(), c = r.out[S.pos]; if (!c) return;
-    var korr = +S.korr || 0, m = Math.round(v + korr);
+    var off = +(isBrake(c.e) ? S.offBr : S.offA) || 0, rd = !isBrake(c.e) && S.riser === 'other' ? (+S.rdiff[c.e] || 0) : 0, m = Math.round(v - off - rd);
     S.mess[c.k] = m;
-    $('lcLast').innerHTML = c.s + ' ' + esc(short(c)) + ': ' + L('Laser ', 'laser ') + Math.round(v) + (korr < 0 ? ' − ' : ' + ') + Math.abs(korr) + ' = ' + m + ' mm, ' + L('Soll ', 'target ') + c.soll + ', ' + devHtml(m - c.soll);
+    $('lcLast').innerHTML = c.s + ' ' + esc(short(c)) + ': ' + L('Laser ', 'laser ') + Math.round(v) + (off ? ' − ' + off + L(' Startpunkt', ' start point') : '') + (rd ? (rd > 0 ? ' − ' : ' + ') + Math.abs(rd) + L(' Tragegurt', ' riser') : '') + ' = ' + m + ' mm, ' + L('Soll ', 'target ') + c.soll + ', ' + devHtml(m - c.soll);
     $('lcIst').value = '';
     if (S.pos < r.out.length - 1) S.pos++;
     render(); $('lcIst').focus();
@@ -440,7 +458,10 @@
   $('lcPrev').addEventListener('click', function () { S.pos = Math.max(0, S.pos - 1); render(); $('lcIst').focus(); });
   $('lcRes').addEventListener('click', function (ev) { var b = ev.target.closest('[data-i]'); if (b) { go(+b.getAttribute('data-i')); $('lcBig').scrollIntoView({ block: 'center' }); } });
   $('lcWing').addEventListener('click', function (ev) { var g = ev.target.closest('[data-i]'); if (g) go(+g.getAttribute('data-i')); });
-  ['lcKorr', 'lcTol'].forEach(function (id) { $(id).addEventListener('change', function () { S[id === 'lcKorr' ? 'korr' : 'tol'] = parseFloat($(id).value.replace(',', '.')) || 0; render(); }); });
+  var FIELD = { lcOffA: 'offA', lcOffBr: 'offBr', lcTol: 'tol' };
+  $('lcRiser').addEventListener('change', function () { S.riser = this.value; render(); });
+  $('lcRiserF').addEventListener('change', function (ev) { var e = ev.target.getAttribute('data-e'); if (e) { S.rdiff[e] = parseFloat(ev.target.value.replace(',', '.')) || 0; render(); } });
+  ['lcOffA', 'lcOffBr', 'lcTol'].forEach(function (id) { $(id).addEventListener('change', function () { S[FIELD[id]] = parseFloat($(id).value.replace(',', '.')) || 0; render(); }); });
   ['lcSeiten', 'lcFolge'].forEach(function (id) { $(id).addEventListener('change', function () { S[id === 'lcSeiten' ? 'seiten' : 'folge'] = $(id).value; S.pos = 0; render(); }); });
   $('lcClear').addEventListener('click', function () { if (window.confirm(L('Alle Messwerte löschen?', 'Clear all measurements?'))) { S.mess = {}; S.pos = 0; $('lcLast').textContent = ''; render(); } });
   $('lcApply').addEventListener('click', function () { setPlan($('lcPlanTxt').value); });
