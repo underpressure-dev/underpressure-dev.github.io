@@ -19,9 +19,14 @@
     '9;5246;5202;5069;;5125', '10;5256;5216;;;5056', '11;5120;5086;;;5015', '12;4965;4996;;;4969'].join('\n');
   var COLORS = ['#3b6ea8', '#2f8a6b', '#b07a1f', '#8a4fa3', '#a8473b', '#6b7380', '#2b8a99', '#7a6a2b'];
 
-  var st = UP.store('lines', function () { return { plan: DEF, offA: 0, offBr: 0, riser: 'orig', rdiff: {}, tol: 10, seiten: 'LR', folge: 'ebene', mess: {}, pos: 0 }; });
+  var st = UP.store('lines', function () { return { plan: DEF, offA: 0, offBr: 0, riser: 'orig', rdiff: {}, tol: 10, seiten: 'LR', folge: 'ebene', raw: {}, pos: 0 }; });
   var S = st.data;
   if (S.offA == null) { S.offA = Math.abs(+S.korr || 0); S.offBr = Math.abs(+S.korrBr || 0); S.riser = 'orig'; S.rdiff = {}; }
+  // Gespeichert werden die Laserwerte. Startpunkt und Tragegurt werden bei jeder Anzeige abgezogen, so lassen sie sich nachträglich ändern.
+  function offOf(e) { return isBrake(e) ? (+S.offBr || 0) : (+S.offA || 0) + (S.riser === 'other' ? (+S.rdiff[e] || 0) : 0); }
+  if (!S.raw) { S.raw = {}; Object.keys(S.mess || {}).forEach(function (k) { S.raw[k] = S.mess[k] + offOf(k.split('|')[1]); }); delete S.mess; }
+  var M = {};
+  function calcM() { M = {}; Object.keys(S.raw).forEach(function (k) { M[k] = Math.round(S.raw[k] - offOf(k.split('|')[1])); }); }
 
   function sw(cls) { return '<svg width="16" height="12" aria-hidden="true"><rect class="' + cls + '" x="1" y="1" width="14" height="10" rx="2"/></svg>'; }
 
@@ -46,6 +51,7 @@
       '<div><label for="lcOffBr">' + L('Bremse: Türblatt bis Bremsgriff (mm)', 'Brake: door to brake handle (mm)') + '</label><input id="lcOffBr" class="lc-num" inputmode="numeric"></div>' +
       '<div><label for="lcRiser">' + L('Tragegurt', 'Riser') + '</label><select id="lcRiser"><option value="orig">' + L('Original des Herstellers', 'Manufacturer original') + '</option><option value="other">' + L('Anderer Tragegurt (Aftermarket)', 'Other riser (aftermarket)') + '</option></select></div></div>' +
       '<div id="lcRiserW" hidden><p class="lc-small">' + L('Der Leinenplan gilt mit dem Originaltragegurt. Tragen Sie je Ebene ein, um wie viel der montierte Tragegurt länger ist als das Original, kürzer negativ. Beide in derselben Stellung messen. Der Unterschied wird abgezogen, so vergleicht der Leinencheck nur die Leinen.', 'The line plan applies with the original riser. Enter per row how much longer the fitted riser is than the original, shorter as negative. Measure both in the same position. The difference is subtracted, so the line check compares only the lines.') + '</p><div class="lc-row" id="lcRiserF"></div></div>' +
+      '<div class="lc-row"><button type="button" class="a-btn" id="lcEst">' + L('Startpunkt aus Messwerten schätzen', 'Estimate starting point from measurements') + '</button></div><p class="lc-small" id="lcEstMsg" role="status"></p>' +
     '</section>' +
 
     '<div class="lc-grid"><section class="lc-card lc-now" aria-live="polite"><div><p class="lc-kicker">' + L('Jetzt messen', 'Measure now') + '</p>' +
@@ -117,6 +123,7 @@
   function mean(a) { return a.length ? Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) : null; }
 
   function render() {
+    calcM();
     var r = liste(), p = r.p, out = r.out;
     if (S.pos >= out.length) S.pos = Math.max(0, out.length - 1);
     var c = out[S.pos];
@@ -132,12 +139,12 @@
         : L('An die Klinke: Tragegurt, Schlaufe im Karabiner. Gemessen bis zum unteren Ende des Tragegurts, Tragegurt zählt mit.', 'On the door handle: riser, loop in the carabiner. Measured to the bottom end of the riser, the riser is included.');
       $('lcSoll').textContent = c.soll;
     } else { $('lcSetup').textContent = ''; $('lcBig').textContent = '–'; $('lcDesc').textContent = L('Der Plan enthält keine Leinen.', 'The plan contains no lines.'); $('lcSoll').textContent = ''; }
-    var done = out.filter(function (o) { return S.mess[o.k] != null; });
-    var bad = done.filter(function (o) { return Math.abs(S.mess[o.k] - o.soll) > S.tol; });
+    var done = out.filter(function (o) { return M[o.k] != null; });
+    var bad = done.filter(function (o) { return Math.abs(M[o.k] - o.soll) > S.tol; });
     $('lcProg').style.width = (out.length ? done.length / out.length * 100 : 0) + '%';
     $('lcProgTxt').textContent = done.length + L(' von ', ' of ') + out.length + L(' Leinen gemessen, ', ' lines measured, ') + bad.length + L(' ausserhalb Toleranz', ' out of tolerance');
     $('lcRes').innerHTML = out.map(function (o, i) {
-      var m = S.mess[o.k];
+      var m = M[o.k];
       return '<tr' + (i === S.pos ? ' class="cur"' : '') + '><td><button type="button" class="linkish" data-i="' + i + '">' + o.s + ' ' + esc(short(o)) + '</button></td><td>' + o.soll + '</td><td>' + (m != null ? m : '') + '</td><td>' + (m != null ? devHtml(m - o.soll) : '') + '</td></tr>';
     }).join('');
     $('lcOffA').value = S.offA; $('lcOffBr').value = S.offBr; $('lcRiser').value = S.riser; $('lcRiserW').hidden = S.riser !== 'other';
@@ -181,7 +188,7 @@
       have.forEach(function (r, j) {
         var v = num(r[i + 1]), k = (j + 0.5) * n / ni - 0.5;
         ['L', 'R'].forEach(function (s) {
-          var key = s + '|' + e + '|' + r[0], m = S.mess[key], d = m != null ? m - v : null;
+          var key = s + '|' + e + '|' + r[0], m = M[key], d = m != null ? m - v : null;
           var cls = d == null ? '' : Math.abs(d) <= S.tol ? ' ok' : d > 0 ? ' lo' : ' sh';
           if (cur && cur.k === key) cls += ' cur';
           var x0 = cx(s, k), y0 = cy(tAt(k), i), w = Math.min(cw * 0.86, 30);
@@ -200,7 +207,7 @@
     var n = p.rows.length, W = 760, H = 260, padL = 44, padR = 10, padT = 14, padB = 30;
     var pts = {}, maxAbs = Math.max(S.tol * 2, 10);
     out.forEach(function (o) {
-      var m = S.mess[o.k]; if (m == null) return;
+      var m = M[o.k]; if (m == null) return;
       var have = p.rows.filter(function (r) { return num(r[o.ei + 1]); }), j = have.findIndex(function (r) { return r[0] === o.nr; }), idx = (j + 0.5) * n / have.length - 0.5, d = m - o.soll;
       var slot = o.s === 'L' ? n - 1 - idx : n + idx;
       (pts[o.e] = pts[o.e] || { L: [], R: [] })[o.s].push({ slot: slot, d: d });
@@ -247,10 +254,10 @@
     $('lcTrim').innerHTML = rows;
 
     var sum = [];
-    var nDone = out.filter(function (o) { return S.mess[o.k] != null; }).length;
+    var nDone = out.filter(function (o) { return M[o.k] != null; }).length;
     if (!nDone) sum.push(L('Noch keine Messwerte. Sobald Leinen gemessen sind, erscheint hier der Verzug.', 'No measurements yet. Once lines are measured, the trim shows here.'));
     else {
-      var nBad = out.filter(function (o) { return S.mess[o.k] != null && Math.abs(S.mess[o.k] - o.soll) > S.tol; }).length;
+      var nBad = out.filter(function (o) { return M[o.k] != null && Math.abs(M[o.k] - o.soll) > S.tol; }).length;
       sum.push(nBad ? nBad + L(' Leinen ausserhalb ±', ' lines outside ±') + S.tol + ' mm.' : L('Alle gemessenen Leinen innerhalb ±', 'All measured lines within ±') + S.tol + ' mm.');
       var s = mean(sym);
       if (s != null) sum.push(Math.abs(s) <= 3 ? L('Symmetrie: links und rechts gleich lang (Mittel ' + sgn(s) + ' mm).', 'Symmetry: left and right equal (mean ' + sgn(s) + ' mm).')
@@ -429,8 +436,53 @@
       return;
     }
     var rd = new FileReader();
-    rd.onload = function () { var t = String(rd.result); if (!/^name\s*:/im.test(t)) t = 'Name: ' + f.name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ') + '\n' + t; setPlan(t); };
+    rd.onload = function () { var t = String(rd.result); if (/^﻿?(seite|side)\s*[;,\t]\s*(ebene|row)/i.test(t)) { importMeas(t, f.name); return; } if (!/^name\s*:/im.test(t)) t = 'Name: ' + f.name.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ') + '\n' + t; setPlan(t); };
     rd.readAsText(f);
+  }
+
+  // Startpunkt schätzen: Ebene A liegt danach im Mittel (Median) auf dem Soll, die Bremse ebenso.
+  // Ein gemeinsamer Fehler aller Leinen ist so nicht erkennbar, die Abweichungen gelten relativ zu A.
+  function median(a) { a = a.slice().sort(function (x, y) { return x - y; }); var n = a.length; return n ? (n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2) : null; }
+  function estimate() {
+    var p = parse(S.plan), main = p.ebenen.filter(function (e) { return !isBrake(e); }), ref = main[0], dA = [], dB = [];
+    p.ebenen.forEach(function (e, i) {
+      p.rows.forEach(function (r) {
+        var v = num(r[i + 1]); if (!v) return;
+        ['L', 'R'].forEach(function (s) {
+          var raw = S.raw[s + '|' + e + '|' + r[0]]; if (raw == null) return;
+          if (isBrake(e)) dB.push(raw - v); else if (e === ref) dA.push(raw - v - (S.riser === 'other' ? (+S.rdiff[e] || 0) : 0));
+        });
+      });
+    });
+    if (dA.length < 3) { $('lcEstMsg').textContent = L('Dafür braucht es mindestens drei gemessene Leinen der Ebene ', 'This needs at least three measured lines of row ') + (ref || 'A') + '.'; return; }
+    S.offA = Math.round(median(dA));
+    var t = L('Startpunkt Hauptleinen: ', 'Starting point main lines: ') + S.offA + L(' mm, Median der Ebene ', ' mm, median of row ') + ref + L(' aus ', ' from ') + dA.length + L(' Leinen.', ' lines.');
+    if (dB.length) { S.offBr = Math.round(median(dB)); t += ' ' + L('Bremse: ', 'Brake: ') + S.offBr + L(' mm aus ', ' mm from ') + dB.length + (dB.length === 1 ? L(' Leine.', ' line.') : L(' Leinen.', ' lines.')); }
+    t += ' ' + L('Ebene ' + ref + ' liegt damit im Mittel auf dem Soll, alle anderen Abweichungen gelten relativ zu ' + ref + '. Ob alle Leinen gemeinsam zu lang oder zu kurz sind, zeigt die Schätzung nicht. Dafür Startpunkt und Tragegurt mit dem Massband messen.' + (dB.length ? ' Bei der Bremse gleicht sie auch eine gemeinsame Längenänderung aller Bremsleinen aus.' : ''),
+      'Row ' + ref + ' is now on target on average, all other deviations are relative to ' + ref + '. Whether all lines together are too long or too short is not shown by the estimate. For that, measure starting point and riser with a tape.' + (dB.length ? ' For the brake it also cancels a common length change of all brake lines.' : ''));
+    $('lcEstMsg').textContent = t;
+    render();
+  }
+  // Eigene Mess-CSV wieder laden: Plan und Messwerte entstehen daraus
+  function importMeas(t, fname) {
+    var lines = String(t).replace(/^﻿/, '').split(/\r?\n/).filter(function (l) { return l.trim(); });
+    var sep = lines[0].indexOf(';') >= 0 ? ';' : lines[0].indexOf('\t') >= 0 ? '\t' : ',';
+    var eb = [], nrs = [], soll = {}, raw = {};
+    lines.slice(1).forEach(function (l) {
+      var c = l.split(sep).map(function (x) { return x.trim(); }); if (c.length < 4) return;
+      var s = c[0], e = c[1], nr = c[2], v = num(c[3]), ist = num(c[4]);
+      if (eb.indexOf(e) < 0) eb.push(e);
+      if (nrs.indexOf(nr) < 0) nrs.push(nr);
+      if (v && soll[e + '|' + nr] == null) soll[e + '|' + nr] = v;
+      if (ist) raw[s + '|' + e + '|' + nr] = ist;
+    });
+    nrs.sort(function (a, b) { return a - b; });
+    var name = L('Messung aus ', 'Measurement from ') + String(fname || '').replace(/\.[^.]+$/, '');
+    var plan = ['Name: ' + name, 'Nr;' + eb.join(';')].concat(nrs.map(function (n) { return n + ';' + eb.map(function (e) { return soll[e + '|' + n] || ''; }).join(';'); })).join('\n');
+    if (!setPlan(plan)) return;
+    S.raw = raw; S.offA = 0; S.offBr = 0; S.riser = 'orig';
+    msg(L('Messung geladen: ', 'Measurement loaded: ') + Object.keys(raw).length + L(' Messwerte, so übernommen, wie sie gespeichert wurden. Startpunkt und Tragegurt stehen auf null.', ' readings, taken as saved. Starting point and riser are set to zero.'));
+    render();
   }
 
   function take() {
@@ -438,7 +490,7 @@
     if (v < 100) v *= 1000;
     var r = liste(), c = r.out[S.pos]; if (!c) return;
     var off = +(isBrake(c.e) ? S.offBr : S.offA) || 0, rd = !isBrake(c.e) && S.riser === 'other' ? (+S.rdiff[c.e] || 0) : 0, m = Math.round(v - off - rd);
-    S.mess[c.k] = m;
+    S.raw[c.k] = Math.round(v);
     $('lcLast').innerHTML = c.s + ' ' + esc(short(c)) + ': ' + L('Laser ', 'laser ') + Math.round(v) + (off ? ' − ' + off + L(' Startpunkt', ' start point') : '') + (rd ? (rd > 0 ? ' − ' : ' + ') + Math.abs(rd) + L(' Tragegurt', ' riser') : '') + ' = ' + m + ' mm, ' + L('Soll ', 'target ') + c.soll + ', ' + devHtml(m - c.soll);
     $('lcIst').value = '';
     if (S.pos < r.out.length - 1) S.pos++;
@@ -447,8 +499,8 @@
   function setPlan(t) {
     var p = parse(t);
     if (!p.ebenen.length || !p.rows.length) { msg(L('Plan nicht lesbar: Kopfzeile oder Zeilen fehlen.', 'Plan not readable: header or rows missing.')); return false; }
-    if (Object.keys(S.mess).length && !window.confirm(L('Ein neuer Plan löscht die bisherigen Messwerte. Weiter?', 'A new plan clears the current measurements. Continue?'))) return false;
-    S.plan = t; S.mess = {}; S.pos = 0; $('lcPlanTxt').value = t; $('lcLast').textContent = '';
+    if (Object.keys(S.raw).length && !window.confirm(L('Ein neuer Plan löscht die bisherigen Messwerte. Weiter?', 'A new plan clears the current measurements. Continue?'))) return false;
+    S.plan = t; S.raw = {}; S.pos = 0; $('lcPlanTxt').value = t; $('lcLast').textContent = '';
     closeImp();
     msg(L('Übernommen: ', 'Loaded: ') + (p.name || L('eigener Plan', 'own plan')) + '.');
     render();
@@ -463,11 +515,12 @@
   $('lcRes').addEventListener('click', function (ev) { var b = ev.target.closest('[data-i]'); if (b) { go(+b.getAttribute('data-i')); $('lcBig').scrollIntoView({ block: 'center' }); } });
   $('lcWing').addEventListener('click', function (ev) { var g = ev.target.closest('[data-i]'); if (g) go(+g.getAttribute('data-i')); });
   var FIELD = { lcOffA: 'offA', lcOffBr: 'offBr', lcTol: 'tol' };
+  $('lcEst').addEventListener('click', estimate);
   $('lcRiser').addEventListener('change', function () { S.riser = this.value; render(); });
   $('lcRiserF').addEventListener('change', function (ev) { var e = ev.target.getAttribute('data-e'); if (e) { S.rdiff[e] = parseFloat(ev.target.value.replace(',', '.')) || 0; render(); } });
   ['lcOffA', 'lcOffBr', 'lcTol'].forEach(function (id) { $(id).addEventListener('change', function () { S[FIELD[id]] = parseFloat($(id).value.replace(',', '.')) || 0; render(); }); });
   ['lcSeiten', 'lcFolge'].forEach(function (id) { $(id).addEventListener('change', function () { S[id === 'lcSeiten' ? 'seiten' : 'folge'] = $(id).value; S.pos = 0; render(); }); });
-  $('lcClear').addEventListener('click', function () { if (window.confirm(L('Alle Messwerte löschen?', 'Clear all measurements?'))) { S.mess = {}; S.pos = 0; $('lcLast').textContent = ''; render(); } });
+  $('lcClear').addEventListener('click', function () { if (window.confirm(L('Alle Messwerte löschen?', 'Clear all measurements?'))) { S.raw = {}; S.pos = 0; $('lcLast').textContent = ''; render(); } });
   $('lcApply').addEventListener('click', function () { setPlan($('lcPlanTxt').value); });
   $('lcDef').addEventListener('click', function () { setPlan(DEF); });
   $('lcFile').addEventListener('change', function () { handleFile(this.files && this.files[0]); this.value = ''; });
@@ -479,9 +532,9 @@
   frame.addEventListener('drop', function (ev) { ev.preventDefault(); frame.classList.remove('lc-dragging'); handleFile(ev.dataTransfer && ev.dataTransfer.files[0]); });
   $('lcPrint').addEventListener('click', function () { window.print(); });
   $('lcCsv').addEventListener('click', function () {
-    var r = liste();
+    calcM(); var r = liste();
     var rows = [[L('Seite', 'Side'), L('Ebene', 'Row'), 'Nr', L('Soll mm', 'Target mm'), L('Ist mm', 'Actual mm'), L('Abweichung mm', 'Deviation mm')]].concat(r.out.map(function (o) {
-      var m = S.mess[o.k]; return [o.s, o.e, o.nr, o.soll, m != null ? m : '', m != null ? m - o.soll : ''];
+      var m = M[o.k]; return [o.s, o.e, o.nr, o.soll, m != null ? m : '', m != null ? m - o.soll : ''];
     }));
     UP.download(L('leinencheck', 'line-check') + '-' + new Date().toISOString().slice(0, 10) + '.csv', UP.csv(rows), 'text/csv');
   });
