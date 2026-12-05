@@ -1064,3 +1064,5 @@ line.lc-gl.z { stroke: var(--muted); }
 #lcRes .linkish:hover, #lcRes .linkish:focus-visible { text-decoration: underline; color: var(--accent); }
 @media print { .lc-now, .lc-top-a, .lc-imp, details.lc-card, .lc-row, .lc-legend:has(.lc-k) { display: none !important; } .lc-grid { display: block; } .lc-res { max-height: none; } .lc-card { break-inside: avoid; } }
 .lc-c text.nr { fill: var(--muted); font-weight: 400; }
+.lc-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.appframe select.lc-tpl { font: inherit; font-size: .86rem; color: var(--a-text); background: var(--alt); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; min-height: 34px; }

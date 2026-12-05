@@ -17,6 +17,20 @@
     '1;5431;5332;5428;5515;5554', '2;5400;5303;5407;5494;5423', '3;5407;5311;5383;5466;5350', '4;5386;5292;5378;5457;5338',
     '5;5361;5271;5337;;5287', '6;5375;5285;5314;;5215', '7;5333;5266;5257;;5179', '8;5307;5249;5265;;5192',
     '9;5246;5202;5069;;5125', '10;5256;5216;;;5056', '11;5120;5086;;;5015', '12;4965;4996;;;4969'].join('\n');
+  // Ozone UltraLite 5: «EN line check sheet» aus der Leinenliste von Ozone, Längen inkl. Tragegurt, K = Bremse
+  var UL5 = [
+    ['13', '4417,4358,4411,4560,4841|4389,4331,4386,4535,4676|4383,4327,4382,4530,4552|4409,4355,4408,4553,4486|4402,4349,4401,4546,4428|4385,4334,4387,4529,4374|4394,4346,4397,4534,4297|4428,4383,4433,4562,4286|4470,4429,4476,4602,4331|4419,4381,4432,4553,4210|4424,4390,4439,4551,4224|4405,4374,4421,4527,4248|4390,4363,4411,4510,4276|4422,4396,4438,4530,4335|4204,4204,4253,4330|4149,4181,4202,4252'],
+    ['15', '4752,4690,4747,4904,5228|4723,4663,4721,4879,5055|4719,4659,4718,4875,4926|4746,4689,4747,4899,4855|4740,4685,4741,4893,4795|4723,4670,4727,4875,4736|4734,4683,4739,4882,4657|4770,4722,4777,4911,4645|4815,4772,4822,4953,4690|4763,4723,4777,4903,4572|4767,4731,4784,4901,4586|4747,4715,4766,4876,4611|4732,4704,4755,4858,4639|4762,4736,4781,4876,4693|4532,4532,4584,4666|4472,4505,4529,4581'],
+    ['17', '5385,5318,5381,5541,5916|5354,5289,5353,5513,5722|5347,5283,5348,5508,5573|5373,5311,5374,5530,5494|5360,5300,5361,5518,5419|5333,5275,5338,5490,5341|5334,5279,5341,5488,5237|5362,5310,5370,5509,5215|5387,5342,5394,5528,5254|5313,5272,5328,5457,5124|5301,5265,5319,5439,5116|5256,5223,5275,5388,5137|5221,5193,5245,5352,5176|5247,5220,5265,5363,5268|4932,4931,4986,5076|4865,4905,4923,4983'],
+    ['19', '5700,5630,5695,5862,6270|5668,5600,5667,5834,6069|5662,5595,5663,5829,5915|5689,5625,5691,5852,5831|5676,5614,5678,5840,5753|5649,5589,5654,5813,5671|5650,5593,5657,5810,5564|5679,5625,5688,5832,5540|5706,5660,5714,5853,5578|5630,5587,5647,5781,5434|5617,5579,5636,5761,5425|5571,5537,5593,5709,5447|5535,5506,5561,5671,5485|5559,5532,5580,5679,5572|5231,5229,5287,5382|5159,5200,5220,5282'],
+    ['21', '5981,5909,5974,6146,6579|5949,5878,5945,6118,6371|5943,5873,5942,6113,6213|5971,5904,5971,6138,6125|5958,5894,5958,6126,6044|5931,5869,5934,6098,5959|5933,5874,5938,6096,5850|5963,5907,5970,6119,5824|5992,5944,5999,6142,5861|5914,5870,5930,6067,5717|5900,5861,5919,6047,5708|5852,5817,5873,5993,5730|5815,5785,5841,5953,5768|5837,5809,5858,5960,5851|5498,5497,5555,5653|5422,5464,5485,5549'],
+    ['23', '6278,6203,6272,6451,6905|6246,6172,6243,6422,6691|6240,6168,6240,6418,6527|6270,6201,6271,6444,6435|6257,6190,6258,6432,6352|6229,6165,6234,6404,6263|6232,6171,6239,6402,6152|6263,6205,6272,6426,6124|6292,6243,6302,6450,6161|6213,6168,6231,6374,6016|6198,6158,6219,6352,6007|6148,6113,6173,6297,6029|6110,6079,6139,6255,6067|6131,6102,6154,6261,6147|5781,5780,5842,5944|5701,5743,5767,5833'],
+    ['25', '6584,6506,6580,6765,7257|6551,6475,6551,6736,7036|6546,6472,6548,6732,6867|6577,6506,6580,6759,6771|6565,6495,6568,6748,6685|6536,6470,6544,6719,6591|6540,6476,6549,6717,6478|6572,6512,6584,6742,6439|6603,6545,6617,6771,6475|6521,6468,6545,6692,6284|6505,6457,6532,6669,6274|6455,6411,6485,6612,6297|6414,6376,6450,6569,6334|6434,6398,6464,6573,6412|6072,6072,6137,6243|5988,6031,6058,6127']];
+  var TEMPLATES = [['pi3-16', 'Advance Pi 3 16', DEF]].concat(UL5.map(function (u) {
+    return ['ul5-' + u[0], 'Ozone UltraLite 5 ' + u[0], ['Name: Ozone UltraLite 5 ' + u[0] + ', ' + L('Gesamtleinenlänge', 'total line length'),
+      L('Hinweis: 1 = Schirmmitte, 16 = Flügelende. Längen inklusive Tragegurt. K = Bremse.', 'Note: 1 = centre, 16 = wing tip. Lengths including riser. K = brake.'),
+      'Nr;A;B;C;D;' + L('Bremse', 'Brake')].concat(u[1].split('|').map(function (r, i) { var c = r.split(','); while (c.length < 5) c.push(''); return (i + 1) + ';' + c.join(';'); })).join('\n')];
+  }));
   var COLORS = ['#3b6ea8', '#2f8a6b', '#b07a1f', '#8a4fa3', '#a8473b', '#6b7380', '#2b8a99', '#7a6a2b'];
 
   var st = UP.store('lines', function () { return { plan: DEF, offA: 0, offBr: 0, riser: 'orig', rdiff: {}, tol: 10, seiten: 'LR', folge: 'ebene', raw: {}, pos: 0 }; });
@@ -33,7 +47,8 @@
   root.innerHTML =
     '<section class="lc-card lc-top"><div class="lc-top-t"><p class="lc-kicker">' + L('Leinenplan', 'Line plan') + '</p><p class="lc-pname" id="lcPlan"></p><p class="lc-small" id="lcPlanInfo"></p></div>' +
       '<div class="lc-top-a"><input type="file" id="lcFile" class="lc-file" accept=".pdf,.csv,.txt,.tsv,application/pdf,text/csv,text/plain"><label class="a-btn p" for="lcFile">' + L('Leinenplan laden (PDF, CSV)', 'Load line plan (PDF, CSV)') + '</label>' +
-      '<button type="button" class="a-btn" id="lcDef">' + L('Beispiel Pi 3 16', 'Example Pi 3 16') + '</button>' +
+      '<label class="lc-vh" for="lcTpl">' + L('Vorlage', 'Template') + '</label><select id="lcTpl" class="lc-tpl">' + TEMPLATES.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + '</option>'; }).join('') + '</select>' +
+      '<button type="button" class="a-btn" id="lcDef">' + L('Vorlage laden', 'Load template') + '</button>' +
       '<p class="lc-small lc-drop">' + L('Oder die Datei auf die Demo ziehen.', 'Or drop the file onto the demo.') + '</p></div>' +
       '<p class="lc-small lc-msg" id="lcMsg" role="status"></p></section>' +
 
@@ -103,7 +118,7 @@
     return { name: name, hint: hint, ebenen: keep.map(function (i) { return eb[i]; }), rows: rows.map(function (r) { return [r[0]].concat(keep.map(function (i) { return r[i + 1] || ''; })); }) };
   }
   function num(s) { var v = parseFloat(String(s || '').replace(',', '.')); return v > 0 ? v : 0; }
-  function isBrake(e) { return /^(br|brems|brake)/i.test(e); }
+  function isBrake(e) { return /^(br|brems|brake|k)$|^(br|brems|brake)/i.test(e); }
   function eName(e) { return isBrake(e) ? L('Bremse', 'Brake') : e; }
   function liste() {
     var p = parse(S.plan), out = [];
@@ -522,7 +537,7 @@
   ['lcSeiten', 'lcFolge'].forEach(function (id) { $(id).addEventListener('change', function () { S[id === 'lcSeiten' ? 'seiten' : 'folge'] = $(id).value; S.pos = 0; render(); }); });
   $('lcClear').addEventListener('click', function () { if (window.confirm(L('Alle Messwerte löschen?', 'Clear all measurements?'))) { S.raw = {}; S.pos = 0; $('lcLast').textContent = ''; render(); } });
   $('lcApply').addEventListener('click', function () { setPlan($('lcPlanTxt').value); });
-  $('lcDef').addEventListener('click', function () { setPlan(DEF); });
+  $('lcDef').addEventListener('click', function () { var v = $('lcTpl').value; setPlan(TEMPLATES.filter(function (t) { return t[0] === v; })[0][2]); });
   $('lcFile').addEventListener('change', function () { handleFile(this.files && this.files[0]); this.value = ''; });
   $('lcImpSel').addEventListener('change', function () { impPick(+this.value); });
   $('lcImpOk').addEventListener('click', impApply);
