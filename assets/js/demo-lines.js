@@ -60,6 +60,7 @@
   function protLabel(q) { return '<label for="lcP_' + q[0] + '">' + esc(q[1]) + '</label>'; }
   function protField(q) { return '<div>' + protLabel(q) + '<input id="lcP_' + q[0] + '" data-p="' + q[0] + '" autocomplete="off"></div>'; }
   function fmtDate(d) { return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear(); }
+  function isoDay(t) { var m = /^\s*(\d{1,2})\.(\d{1,2})\.(\d{4})\s*$/.exec(t || ''); return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : new Date().toISOString().slice(0, 10); }
   function savePdf() {
     if (!window.LCPDF) { $('lcPdfMsg').textContent = L('Der PDF-Baustein fehlt. Seite neu laden.', 'The PDF module is missing. Reload the page.'); return; }
     calcM();
@@ -68,16 +69,22 @@
     var bytes = window.LCPDF.protocol({ lang: de ? 'de' : 'en', name: p.name, hint: p.hint, ebenen: p.ebenen, brake: p.ebenen.map(isBrake), rows: p.rows, m: M, sides: S.seiten, tol: S.tol,
       offA: S.offA, offBr: S.offBr, offEst: !!S.offEst, offBrEst: !!S.offBrEst, riser: S.riser, rdiff: S.rdiff, f: f, created: fmtDate(new Date()) });
     var slug = String(p.name || L('leinenplan', 'line-plan')).toLowerCase().replace(/[äàâ]/g, 'a').replace(/[öô]/g, 'o').replace(/[üû]/g, 'u').replace(/[éèê]/g, 'e').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    UP.saveBlob(L('leinenprotokoll-', 'line-report-') + slug + '-' + new Date().toISOString().slice(0, 10) + '.pdf', new Blob([bytes], { type: 'application/pdf' }));
+    UP.saveBlob(L('leinenprotokoll-', 'line-report-') + slug + '-' + isoDay((S.prot || {}).date) + '.pdf', new Blob([bytes], { type: 'application/pdf' }));
     $('lcPdfMsg').textContent = L('PDF gespeichert, ', 'PDF saved, ') + Math.round(bytes.length / 1024) + ' KB.';
   }
 
+  function stepH(n, t, sub) { return '<div class="lc-sh"><span class="lc-no" aria-hidden="true">' + n + '</span><div><h3>' + t + '</h3>' + (sub ? '<p class="lc-small">' + sub + '</p>' : '') + '</div></div>'; }
+  function fld(id, label, extra) { return '<div class="lc-f"><label for="' + id + '">' + label + '</label>' + extra + '</div>'; }
+
   root.innerHTML =
-    '<section class="lc-card lc-top"><div class="lc-top-t"><p class="lc-kicker">' + L('Leinenplan', 'Line plan') + '</p><p class="lc-pname" id="lcPlan"></p><p class="lc-small" id="lcPlanInfo"></p></div>' +
-      '<div class="lc-top-a"><input type="file" id="lcFile" class="lc-file" accept=".pdf,.csv,.txt,.tsv,application/pdf,text/csv,text/plain"><label class="a-btn p" for="lcFile">' + L('Leinenplan laden (PDF, CSV)', 'Load line plan (PDF, CSV)') + '</label>' +
-      '<label class="lc-vh" for="lcTpl">' + L('Vorlage', 'Template') + '</label><select id="lcTpl" class="lc-tpl">' + TEMPLATES.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + '</option>'; }).join('') + '</select>' +
-      '<button type="button" class="a-btn" id="lcDef">' + L('Vorlage laden', 'Load template') + '</button>' +
-      '<p class="lc-small lc-drop">' + L('Oder die Datei auf die Demo ziehen.', 'Or drop the file onto the demo.') + '</p></div>' +
+    // 1 Schirm
+    '<section class="lc-card lc-top">' + stepH(1, L('Schirm wählen', 'Choose the glider'), L('Vorlage wählen oder den Leinenplan des Herstellers als PDF oder CSV laden.', 'Choose a template or load the manufacturer\'s line plan as PDF or CSV.')) +
+      '<div class="lc-topgrid"><div class="lc-top-t"><p class="lc-kicker">' + L('Aktueller Leinenplan', 'Current line plan') + '</p><p class="lc-pname" id="lcPlan"></p><p class="lc-small" id="lcPlanInfo"></p></div>' +
+      '<div class="lc-top-a"><div class="lc-tplrow">' + fld('lcTpl', L('Vorlage', 'Template'), '<select id="lcTpl" class="lc-tpl">' + TEMPLATES.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + '</option>'; }).join('') + '</select>') +
+      '<button type="button" class="a-btn p" id="lcDef">' + L('Laden', 'Load') + '</button></div>' +
+      '<div class="lc-or"><span>' + L('oder', 'or') + '</span></div>' +
+      '<input type="file" id="lcFile" class="lc-file" accept=".pdf,.csv,.txt,.tsv,application/pdf,text/csv,text/plain"><label class="a-btn" for="lcFile">' + L('Eigene Datei laden (PDF, CSV)', 'Load own file (PDF, CSV)') + '</label>' +
+      '<p class="lc-small lc-drop">' + L('Datei auch per Ziehen auf die Demo. Eine gespeicherte Messung (CSV) lässt sich hier wieder öffnen.', 'You can also drop the file onto the demo. A saved measurement (CSV) can be reopened here.') + '</p></div></div>' +
       '<p class="lc-small lc-msg" id="lcMsg" role="status"></p></section>' +
 
     '<section class="lc-card lc-imp" id="lcImp" hidden><h3>' + L('Leinenplan erkannt, bitte prüfen', 'Line plan detected, please check') + '</h3>' +
@@ -88,54 +95,73 @@
       '<div class="lc-scroll"><table class="lc-t" id="lcImpPrev"></table></div>' +
       '<div class="lc-row"><button type="button" class="a-btn p" id="lcImpOk">' + L('Plan übernehmen', 'Use plan') + '</button><button type="button" class="a-btn" id="lcImpNo">' + L('Verwerfen', 'Discard') + '</button></div></section>' +
 
-    '<section class="lc-card lc-start"><h3>' + L('Startpunkt an der Türe', 'Starting point at the door') + '</h3>' +
-      '<p class="lc-small">' + L('Der Laser misst bis zum Türblatt, die Leine endet aber davor: bei den Hauptleinen dort, wo die Tragegurtschlaufe im Karabiner aufliegt, bei der Bremse am Anknüpfpunkt am Bremsgriff (laut Messanleitung von Advance). Messen Sie diesen Abstand einmal mit dem Massband. Er wird von jedem Laserwert abgezogen.', 'The laser measures to the door surface, but the line ends in front of it: for the main lines where the riser loop rests in the carabiner, for the brake at the attachment point on the brake handle (as per Advance measuring instructions). Measure this distance once with a tape. It is subtracted from every laser reading.') + '</p>' +
-      '<div class="lc-row"><div><label for="lcOffA">' + L('Hauptleinen: Türblatt bis Tragegurtschlaufe (mm)', 'Main lines: door to riser loop (mm)') + '</label><input id="lcOffA" class="lc-num" inputmode="numeric"></div>' +
-      '<div><label for="lcOffBr">' + L('Bremse: Türblatt bis Bremsgriff (mm)', 'Brake: door to brake handle (mm)') + '</label><input id="lcOffBr" class="lc-num" inputmode="numeric"></div>' +
-      '<div><label for="lcRiser">' + L('Tragegurt', 'Riser') + '</label><select id="lcRiser"><option value="orig">' + L('Original des Herstellers', 'Manufacturer original') + '</option><option value="other">' + L('Anderer Tragegurt (Aftermarket)', 'Other riser (aftermarket)') + '</option></select></div></div>' +
+    // 2 Aufbau
+    '<section class="lc-card lc-start">' + stepH(2, L('Aufbau an der Türe', 'Set-up at the door'), L('Einmal einrichten, dann bleibt alles gleich bis zur letzten Leine.', 'Set up once, then everything stays the same until the last line.')) +
+      '<div class="lc-setupgrid"><figure class="lc-fig"><img src="/assets/img/lc-aufbau.webp" srcset="/assets/img/lc-aufbau.webp 720w, /assets/img/lc-aufbau@2x.webp 1080w" sizes="(max-width: 700px) 100vw, 300px" width="720" height="1115" loading="lazy" decoding="async" alt="' +
+        L('Messaufbau im Flur: Tragegurt mit Karabiner an der Türklinke (1), gespannte Leine (2), Laser in der Hand am Anknüpfpunkt der Leine am Schirm, auf die Türe gerichtet (3), Schirm am Boden hinter der messenden Person (4).', 'Set-up in a hallway: riser with carabiner on the door handle (1), tensioned line (2), laser in the hand at the line attachment on the wing, aimed at the door (3), wing on the floor behind the person measuring (4).') + '">' +
+        '<figcaption class="lc-small">' + L('Die Nummern im Bild entsprechen den Schritten 1 bis 4.', 'The numbers in the picture match steps 1 to 4.') + '</figcaption></figure>' +
+      '<ol class="lc-steps">' +
+        '<li><b>' + L('An die Klinke hängen.', 'Hang on the door handle.') + '</b> ' + L('Den Tragegurt mit einem Karabiner an die Türklinke hängen. Für die Bremsleinen kommt statt des Tragegurts der Bremsgriff an die Klinke. Was gerade dran ist, zeigt der Kasten bei Schritt 3.', 'Hang the riser on the door handle with a carabiner. For the brake lines, the brake handle goes on the handle instead of the riser. Step 3 always shows what belongs there.') + '</li>' +
+        '<li><b>' + L('Leine spannen.', 'Tension the line.') + '</b> ' + L('Rückwärts von der Türe weggehen, bis die Leine gerade ist und nicht mehr durchhängt. Der Hersteller gibt den Zug vor, bei Advance 50 N. Das sind rund 5 kg an einer Kofferwaage.', 'Walk backwards away from the door until the line is straight and no longer sags. The manufacturer sets the tension, 50 N for Advance. That is about 5 kg on a luggage scale.') + '</li>' +
+        '<li><b>' + L('Laser ansetzen.', 'Place the laser.') + '</b> ' + L('Die Rückseite des Lasers genau an den Punkt halten, wo die Leine am Schirm angenäht ist, und auf das Türblatt zielen. Am Gerät den Bezug «hinten» einstellen. Wert ablesen und bei Schritt 3 eintippen.', 'Hold the back of the laser exactly at the point where the line is sewn to the wing and aim at the door. Set the device reference to rear. Read the value and type it in at step 3.') + '</li>' +
+        '<li><b>' + L('Schirm liegen lassen.', 'Leave the wing on the floor.') + '</b> ' + L('Der Schirm bleibt hinter Ihnen am Boden. Nur die gemessene Leine ist gespannt, die anderen hängen locker.', 'The wing stays on the floor behind you. Only the line being measured is tensioned, the others hang loose.') + '</li>' +
+      '</ol></div>' +
+      '<h4 class="lc-h4">' + L('Startpunkt: Abstand Türblatt bis Ende der Leine', 'Starting point: distance from door to the end of the line') + '</h4>' +
+      '<p class="lc-small">' + L('Der Laser misst bis zum Türblatt. Die Leine endet aber schon vorher: bei den Hauptleinen dort, wo die Tragegurtschlaufe im Karabiner aufliegt, bei der Bremse am Anknüpfpunkt am Bremsgriff. Diesen Abstand einmal mit dem Massband messen und eintragen. Er wird von jedem Laserwert abgezogen und mit der Messung gespeichert. Mit Karabiner sind das schnell 10 cm.', 'The laser measures to the door. But the line ends before that: for the main lines where the riser loop rests in the carabiner, for the brake at the attachment point on the brake handle. Measure this distance once with a tape and enter it. It is subtracted from every laser reading and saved with the measurement. With a carabiner this is easily 10 cm.') + '</p>' +
+      '<div class="lc-fields">' +
+        fld('lcOffA', L('Hauptleinen (mm)', 'Main lines (mm)'), '<input id="lcOffA" inputmode="numeric">') +
+        fld('lcOffBr', L('Bremse (mm)', 'Brake (mm)'), '<input id="lcOffBr" inputmode="numeric">') +
+        fld('lcRiser', L('Tragegurt', 'Riser'), '<select id="lcRiser"><option value="orig">' + L('Original des Herstellers', 'Manufacturer original') + '</option><option value="other">' + L('Anderer Tragegurt (Aftermarket)', 'Other riser (aftermarket)') + '</option></select>') +
+      '</div>' +
       '<div id="lcRiserW" hidden><p class="lc-small">' + L('Der Leinenplan gilt mit dem Originaltragegurt. Tragen Sie je Ebene ein, um wie viel der montierte Tragegurt länger ist als das Original, kürzer negativ. Beide in derselben Stellung messen. Der Unterschied wird abgezogen, so vergleicht der Leinencheck nur die Leinen.', 'The line plan applies with the original riser. Enter per row how much longer the fitted riser is than the original, shorter as negative. Measure both in the same position. The difference is subtracted, so the line check compares only the lines.') + '</p><div class="lc-row" id="lcRiserF"></div></div>' +
-      '<div class="lc-row"><button type="button" class="a-btn" id="lcEst">' + L('Startpunkt aus Messwerten schätzen', 'Estimate starting point from measurements') + '</button></div><p class="lc-small" id="lcEstMsg" role="status"></p>' +
+      '<div class="lc-row"><button type="button" class="a-btn" id="lcEst">' + L('Startpunkt aus Messwerten schätzen', 'Estimate starting point from measurements') + '</button><span class="lc-small">' + L('Wenn der Abstand unbekannt ist: zuerst messen, dann schätzen lassen.', 'If the distance is unknown: measure first, then estimate.') + '</span></div><p class="lc-small" id="lcEstMsg" role="status"></p>' +
     '</section>' +
 
-    '<div class="lc-grid"><section class="lc-card lc-now" aria-live="polite"><div><p class="lc-kicker">' + L('Jetzt messen', 'Measure now') + '</p>' +
+    // 3 Messen
+    '<div class="lc-grid"><section class="lc-card lc-now" aria-live="polite"><div class="lc-nowhead">' + stepH(3, L('Messen', 'Measure'), '') + '</div><div>' +
+      '<p class="lc-kicker">' + L('Nächste Leine', 'Next line') + '</p>' +
       '<div class="lc-big" id="lcBig"></div><p id="lcDesc"></p><p class="lc-setup" id="lcSetup"></p>' +
       '<p>' + L('Soll', 'Target') + ' <b class="lc-mono lc-soll" id="lcSoll"></b> mm</p></div>' +
       '<div><div class="lc-row"><div><label for="lcIst">' + L('Laserwert (mm oder m)', 'Laser reading (mm or m)') + '</label><input id="lcIst" class="lc-ist" inputmode="decimal" autocomplete="off"></div>' +
       '<button type="button" class="a-btn p" id="lcTake">' + L('Übernehmen', 'Enter') + '</button><button type="button" class="a-btn" id="lcPrev">' + L('Zurück', 'Back') + '</button><button type="button" class="a-btn" id="lcSkip">' + L('Überspringen', 'Skip') + '</button></div>' +
       '<p class="lc-mono lc-last" id="lcLast"></p><div class="lc-bar"><i id="lcProg"></i></div><p class="lc-small" id="lcProgTxt"></p></div>' +
     '</section><section class="lc-card"><h3>' + L('Leinenbild am Flügel', 'Line map on the wing') + '</h3>' +
-      '<p class="lc-small">' + L('Draufsicht, Eintrittskante oben. Links und rechts wie vom Piloten aus gesehen, Nummer 1 in der Mitte. Jedes Feld ist ein Aufhängepunkt: grau mit der Leinennummer, nach dem Messen mit der Abweichung in mm. Ebenen mit weniger Leinen sind über die ganze Spannweite verteilt. Feld antippen, um diese Leine zu messen.', 'Top view, leading edge at the top. Left and right as seen by the pilot, number 1 in the centre. Each cell is an attachment point: grey with the line number, after measuring with the deviation in mm. Rows with fewer lines are spread across the whole span. Tap a cell to measure that line.') + '</p>' +
+      '<p class="lc-small">' + L('Draufsicht, Eintrittskante oben, links und rechts wie vom Piloten aus gesehen, Nummer 1 in der Mitte. Jedes Feld ist ein Aufhängepunkt. Feld antippen, um diese Leine zu messen.', 'Top view, leading edge at the top, left and right as seen by the pilot, number 1 in the centre. Each cell is an attachment point. Tap a cell to measure that line.') + '</p>' +
       '<div class="lc-scroll"><div class="lc-wing" id="lcWing"></div></div>' +
       '<div class="lc-legend"><span>' + sw('lc-k') + L('nicht gemessen', 'not measured') + '</span><span>' + sw('lc-k ok') + L('in Toleranz', 'within tolerance') + '</span><span>' + sw('lc-k lo') + L('zu lang', 'too long') + '</span><span>' + sw('lc-k sh') + L('zu kurz', 'too short') + '</span><span>' + sw('lc-k cur') + L('aktuelle Leine', 'current line') + '</span><span>' + sw('lc-k sus') + L('möglicher Messfehler', 'possible measuring error') + '</span></div>' +
     '</section></div>' +
 
-    '<section class="lc-card"><h3>' + L('So ist der Schirm verzogen', 'How the wing is out of trim') + '</h3><ul class="lc-sum" id="lcSum"></ul>' +
-      '<p class="lc-small">' + L('Abweichung vom Soll über die Spannweite, je Ebene eine Linie. Das graue Band ist die Toleranz. Über null: Leine zu lang, unter null: zu kurz.', 'Deviation from target across the span, one line per row. The grey band is the tolerance. Above zero: line too long, below zero: too short.') + '</p>' +
+    // 4 Auswertung
+    '<section class="lc-card">' + stepH(4, L('Auswertung', 'Evaluation'), L('Wie der Schirm verzogen ist und welche Werte nachgemessen werden sollten.', 'How the wing is out of trim and which readings should be re-measured.')) + '<ul class="lc-sum" id="lcSum"></ul>' +
+      '<div class="lc-scroll"><table class="lc-t lc-trimt"><thead><tr><th>' + L('Ebene', 'Row') + '</th><th>' + L('Mittel links', 'Mean left') + '</th><th>' + L('Mittel rechts', 'Mean right') + '</th><th>' + L('Links − rechts', 'Left − right') + '</th><th>' + L('Gegenüber A', 'Relative to A') + '</th></tr></thead><tbody id="lcTrim"></tbody></table></div>' +
+      '<h4 class="lc-h4">' + L('Abweichung über die Spannweite', 'Deviation across the span') + '</h4>' +
+      '<p class="lc-small">' + L('Je Ebene eine Linie. Das graue Band ist die Toleranz. Über null: Leine zu lang, unter null: zu kurz.', 'One line per row. The grey band is the tolerance. Above zero: line too long, below zero: too short.') + '</p>' +
       '<div class="lc-scroll"><div class="lc-chart" id="lcChart"></div></div><div class="lc-legend" id="lcLegend"></div>' +
-      '<div class="lc-scroll"><table class="lc-t"><thead><tr><th>' + L('Ebene', 'Row') + '</th><th>' + L('Mittel links', 'Mean left') + '</th><th>' + L('Mittel rechts', 'Mean right') + '</th><th>' + L('Links − rechts', 'Left − right') + '</th><th>' + L('Gegenüber A', 'Relative to A') + '</th></tr></thead><tbody id="lcTrim"></tbody></table></div>' +
     '</section>' +
 
-    '<section class="lc-card"><h3>' + L('Messwerte', 'Measurements') + '</h3><div class="lc-scroll lc-res"><table class="lc-t"><thead><tr><th>' + L('Leine', 'Line') + '</th><th>' + L('Soll', 'Target') + '</th><th>' + L('Ist', 'Actual') + '</th><th>' + L('Abweichung', 'Deviation') + '</th></tr></thead><tbody id="lcRes"></tbody></table></div>' +
-      '<div class="lc-row"><button type="button" class="a-btn" id="lcCsv">' + L('CSV speichern', 'Save CSV') + '</button><button type="button" class="a-btn" id="lcPrint">' + L('Drucken', 'Print') + '</button><button type="button" class="a-btn d" id="lcClear">' + L('Messwerte löschen', 'Clear measurements') + '</button></div></section>' +
-
-    '<section class="lc-card lc-prot"><h3>' + L('Messprotokoll als PDF', 'Measurement report as PDF') + '</h3>' +
-      '<p class="lc-small">' + L('Das Protokoll enthält Angaben, Messaufbau, Verzug je Ebene, das Diagramm über die Spannweite, die Leinen ausserhalb der Toleranz und alle Messwerte. Leere Felder bleiben im PDF zum Ausfüllen von Hand frei. Das PDF entsteht im Browser, es wird nichts übertragen.', 'The report contains details, measurement setup, trim per row, the chart across the span, the lines outside tolerance and all readings. Empty fields are left blank in the PDF for filling in by hand. The PDF is created in the browser, nothing is transmitted.') + '</p>' +
-      '<div class="lc-row">' + PROT.slice(0, 5).map(protField).join('') + '</div>' +
-      '<div class="lc-row"><div class="lc-grow">' + protLabel(PROT[5]) + '<input id="lcP_' + PROT[5][0] + '" data-p="' + PROT[5][0] + '" class="lc-name" autocomplete="off" placeholder="' + L('zum Beispiel Trimmer geschlossen, Spannung 50 N', 'for example trimmers closed, tension 50 N') + '"></div></div>' +
-      PROT.slice(6).map(function (q) { return '<div class="lc-ta">' + protLabel(q) + '<textarea id="lcP_' + q[0] + '" data-p="' + q[0] + '" rows="4"></textarea></div>'; }).join('') +
-      '<div class="lc-row"><button type="button" class="a-btn p" id="lcPdf">' + L('Protokoll als PDF speichern', 'Save report as PDF') + '</button></div><p class="lc-small" id="lcPdfMsg" role="status"></p></section>' +
+    // 5 Protokoll und Messwerte
+    '<section class="lc-card lc-prot">' + stepH(5, L('Protokoll und Export', 'Report and export'), L('Angaben ergänzen und das Messprotokoll als PDF speichern. Leere Felder bleiben im PDF zum Ausfüllen von Hand frei. Alles entsteht im Browser, es wird nichts übertragen.', 'Complete the details and save the measurement report as PDF. Empty fields are left blank for filling in by hand. Everything is created in the browser, nothing is transmitted.')) +
+      '<div class="lc-fields">' + PROT.slice(0, 5).map(function (q) { return fld('lcP_' + q[0], esc(q[1]), '<input id="lcP_' + q[0] + '" data-p="' + q[0] + '" autocomplete="off">'); }).join('') +
+        '<div class="lc-f lc-wide"><label for="lcP_cond">' + esc(PROT[5][1]) + '</label><input id="lcP_cond" data-p="cond" autocomplete="off" placeholder="' + L('zum Beispiel Trimmer geschlossen, Spannung 50 N', 'for example trimmers closed, tension 50 N') + '"></div></div>' +
+      '<div class="lc-fields lc-fields2">' + PROT.slice(6).map(function (q) { return '<div class="lc-f">' + protLabel(q) + '<textarea id="lcP_' + q[0] + '" data-p="' + q[0] + '" rows="4"></textarea></div>'; }).join('') + '</div>' +
+      '<div class="lc-row lc-actions"><button type="button" class="a-btn p" id="lcPdf">' + L('Protokoll als PDF speichern', 'Save report as PDF') + '</button><button type="button" class="a-btn" id="lcCsv">' + L('Messung als CSV speichern', 'Save measurement as CSV') + '</button><button type="button" class="a-btn" id="lcPrint">' + L('Drucken', 'Print') + '</button></div>' +
+      '<p class="lc-small" id="lcPdfMsg" role="status"></p>' +
+      '<details class="lc-sub"><summary>' + L('Alle Messwerte', 'All readings') + ' <span class="lc-small" id="lcResN"></span></summary>' +
+        '<div class="lc-scroll lc-res"><table class="lc-t"><thead><tr><th>' + L('Leine', 'Line') + '</th><th>' + L('Soll', 'Target') + '</th><th>' + L('Ist', 'Actual') + '</th><th>' + L('Abweichung', 'Deviation') + '</th></tr></thead><tbody id="lcRes"></tbody></table></div>' +
+        '<div class="lc-row"><button type="button" class="a-btn d" id="lcClear">' + L('Alle Messwerte löschen', 'Clear all readings') + '</button></div></details>' +
+    '</section>' +
 
     '<details class="lc-card"><summary>' + L('Einstellungen', 'Settings') + '</summary>' +
-      '<div class="lc-row">' +
-      '<div><label for="lcTol">' + L('Toleranz ± (mm)', 'Tolerance ± (mm)') + '</label><input id="lcTol" class="lc-num" inputmode="numeric"></div>' +
-      '<div><label for="lcSeiten">' + L('Seiten', 'Sides') + '</label><select id="lcSeiten"><option value="LR">' + L('Links, dann rechts', 'Left, then right') + '</option><option value="L">' + L('Nur links', 'Left only') + '</option><option value="R">' + L('Nur rechts', 'Right only') + '</option></select></div>' +
-      '<div><label for="lcFolge">' + L('Reihenfolge', 'Order') + '</label><select id="lcFolge"><option value="ebene">' + L('Ebene für Ebene (A1, A2 …)', 'Row by row (A1, A2 …)') + '</option><option value="nr">' + L('Nummer für Nummer (A1, B1 …)', 'Number by number (A1, B1 …)') + '</option></select></div></div>' +
+      '<div class="lc-fields">' +
+      fld('lcTol', L('Toleranz ± (mm)', 'Tolerance ± (mm)'), '<input id="lcTol" inputmode="numeric">') +
+      fld('lcSeiten', L('Seiten', 'Sides'), '<select id="lcSeiten"><option value="LR">' + L('Links, dann rechts', 'Left, then right') + '</option><option value="L">' + L('Nur links', 'Left only') + '</option><option value="R">' + L('Nur rechts', 'Right only') + '</option></select>') +
+      fld('lcFolge', L('Reihenfolge', 'Order'), '<select id="lcFolge"><option value="ebene">' + L('Ebene für Ebene (A1, A2 …)', 'Row by row (A1, A2 …)') + '</option><option value="nr">' + L('Nummer für Nummer (A1, B1 …)', 'Number by number (A1, B1 …)') + '</option></select>') + '</div>' +
       '<p class="lc-small">' + L('Toleranz laut Messanleitung des Herstellers. Steht sie im PDF, wird sie beim Laden übernommen.', 'Tolerance as per the manufacturer\'s measuring instructions. If it is in the PDF, it is taken over on loading.') + '</p>' +
     '</details>' +
     '<details class="lc-card"><summary>' + L('Leinenplan als Text bearbeiten', 'Edit line plan as text') + '</summary>' +
       '<p class="lc-small">' + L('Erste Zeile optional «Name: …», zweite optional «Hinweis: …». Dann eine Kopfzeile mit den Ebenen und je Zeile Nummer und Längen in mm. Trennzeichen: Semikolon, Tabulator (aus Excel kopiert), Komma oder Leerzeichen. Leere Felder bei Leerzeichen mit «-» füllen.',
         'First line optional "Name: …", second optional "Note: …". Then a header row with the line rows and one line per number with lengths in mm. Separators: semicolon, tab (copied from Excel), comma or spaces. With spaces, fill empty cells with "-".') + '</p>' +
-      '<textarea id="lcPlanTxt" spellcheck="false" aria-label="' + L('Leinenplan', 'Line plan') + '"></textarea>' +
+      '<textarea id="lcPlanTxt" class="lc-code" spellcheck="false" aria-label="' + L('Leinenplan', 'Line plan') + '"></textarea>' +
       '<div class="lc-row"><button type="button" class="a-btn p" id="lcApply">' + L('Plan übernehmen', 'Use plan') + '</button></div>' +
     '</details>';
 
@@ -195,6 +221,7 @@
     var bad = done.filter(function (o) { return Math.abs(M[o.k] - o.soll) > S.tol; });
     $('lcProg').style.width = (out.length ? done.length / out.length * 100 : 0) + '%';
     $('lcProgTxt').textContent = done.length + L(' von ', ' of ') + out.length + L(' Leinen gemessen, ', ' lines measured, ') + bad.length + L(' ausserhalb Toleranz', ' out of tolerance');
+    $('lcResN').textContent = '(' + done.length + L(' von ', ' of ') + out.length + ')';
     $('lcRes').innerHTML = out.map(function (o, i) {
       var m = M[o.k];
       return '<tr' + (i === S.pos ? ' class="cur"' : '') + '><td><button type="button" class="linkish" data-i="' + i + '">' + o.s + ' ' + esc(short(o)) + '</button></td><td>' + o.soll + '</td><td>' + (m != null ? m : '') + '</td><td>' + (m != null ? devHtml(m - o.soll) : '') + (SUS[o.k] ? ' <span class="lc-susm">' + L('nachmessen', 're-measure') + '</span>' : '') + '</td></tr>';
@@ -521,23 +548,37 @@
   }
   // Eigene Mess-CSV wieder laden: Plan und Messwerte entstehen daraus
   function importMeas(t, fname) {
-    var lines = String(t).replace(/^﻿/, '').split(/\r?\n/).filter(function (l) { return l.trim(); });
+    var lines = String(t).replace(/^\uFEFF/, '').split(/\r?\n/).filter(function (l) { return l.trim(); });
     var sep = lines[0].indexOf(';') >= 0 ? ';' : lines[0].indexOf('\t') >= 0 ? '\t' : ',';
-    var eb = [], nrs = [], soll = {}, raw = {};
+    var head = lines[0].split(sep).map(function (x) { return x.trim().toLowerCase(); });
+    function col(re) { for (var i = 0; i < head.length; i++) if (re.test(head[i])) return i; return -1; }
+    var cLaser = col(/^(laser|laser reading)/), cOff = col(/^(startpunkt|start point) mm/), cEst = col(/^(startpunkt|start point) (geschätzt|estimated)/), cRd = col(/^(tragegurt|riser) mm/), cName = col(/^(schirm|glider)$/);
+    var eb = [], nrs = [], soll = {}, raw = {}, offA = null, offBr = null, estA = false, estB = false, rd = {}, gname = '';
     lines.slice(1).forEach(function (l) {
       var c = l.split(sep).map(function (x) { return x.trim(); }); if (c.length < 4) return;
       var s = c[0], e = c[1], nr = c[2], v = num(c[3]), ist = num(c[4]);
       if (eb.indexOf(e) < 0) eb.push(e);
       if (nrs.indexOf(nr) < 0) nrs.push(nr);
       if (v && soll[e + '|' + nr] == null) soll[e + '|' + nr] = v;
-      if (ist) raw[s + '|' + e + '|' + nr] = ist;
+      if (cName >= 0 && c[cName] && !gname) gname = c[cName];
+      if (cOff >= 0 && c[cOff] !== '' && c[cOff] != null) {
+        var o = parseFloat(String(c[cOff]).replace(',', '.')) || 0, est = cEst >= 0 && /^(ja|yes)$/i.test(c[cEst] || '');
+        if (isBrake(e)) { if (offBr == null) { offBr = o; estB = est; } } else if (offA == null) { offA = o; estA = est; }
+      }
+      if (cRd >= 0 && !isBrake(e) && rd[e] == null && c[cRd] !== '') rd[e] = parseFloat(String(c[cRd]).replace(',', '.')) || 0;
+      var lv = cLaser >= 0 ? num(c[cLaser]) : 0;
+      if (lv) raw[s + '|' + e + '|' + nr] = lv; else if (ist && cLaser < 0) raw[s + '|' + e + '|' + nr] = ist;
     });
     nrs.sort(function (a, b) { return a - b; });
-    var name = L('Messung aus ', 'Measurement from ') + String(fname || '').replace(/\.[^.]+$/, '');
+    var name = gname || L('Messung aus ', 'Measurement from ') + String(fname || '').replace(/\.[^.]+$/, '');
     var plan = ['Name: ' + name, 'Nr;' + eb.join(';')].concat(nrs.map(function (n) { return n + ';' + eb.map(function (e) { return soll[e + '|' + n] || ''; }).join(';'); })).join('\n');
     if (!setPlan(plan)) return;
-    S.raw = raw; S.offA = 0; S.offBr = 0; S.offEst = false; S.offBrEst = false; S.riser = 'orig';
-    msg(L('Messung geladen: ', 'Measurement loaded: ') + Object.keys(raw).length + L(' Messwerte, so übernommen, wie sie gespeichert wurden. Startpunkt und Tragegurt stehen auf null.', ' readings, taken as saved. Starting point and riser are set to zero.'));
+    var full = cLaser >= 0 && cOff >= 0, other = Object.keys(rd).some(function (e) { return rd[e]; });
+    S.raw = raw; S.offA = full ? offA || 0 : 0; S.offBr = full ? offBr || 0 : 0; S.offEst = full && estA; S.offBrEst = full && estB;
+    S.riser = other ? 'other' : 'orig'; S.rdiff = other ? rd : {};
+    msg(L('Messung geladen: ', 'Measurement loaded: ') + Object.keys(raw).length + (full
+      ? L(' Messwerte mit Startpunkt (Hauptleinen ' + S.offA + ' mm, Bremse ' + S.offBr + ' mm)' + (other ? ' und Tragegurtunterschied' : '') + '.', ' readings with starting point (main lines ' + S.offA + ' mm, brake ' + S.offBr + ' mm)' + (other ? ' and riser difference' : '') + '.')
+      : L(' Messwerte aus einer älteren Datei ohne Startpunkt. Die Werte sind so übernommen, wie sie gespeichert wurden, der Startpunkt steht auf null.', ' readings from an older file without starting point. The values are taken as saved, the starting point is set to zero.')));
     render();
   }
 
@@ -591,9 +632,12 @@
   PROT.forEach(function (q) { $('lcP_' + q[0]).value = S.prot[q[0]] || ''; });
   $('lcPrint').addEventListener('click', function () { window.print(); });
   $('lcCsv').addEventListener('click', function () {
-    calcM(); var r = liste();
-    var rows = [[L('Seite', 'Side'), L('Ebene', 'Row'), 'Nr', L('Soll mm', 'Target mm'), L('Ist mm', 'Actual mm'), L('Abweichung mm', 'Deviation mm')]].concat(r.out.map(function (o) {
-      var m = M[o.k]; return [o.s, o.e, o.nr, o.soll, m != null ? m : '', m != null ? m - o.soll : ''];
+    calcM(); var r = liste(), name = r.p.name || '';
+    var rows = [[L('Seite', 'Side'), L('Ebene', 'Row'), 'Nr', L('Soll mm', 'Target mm'), L('Ist mm', 'Actual mm'), L('Abweichung mm', 'Deviation mm'),
+      L('Laser mm', 'Laser mm'), L('Startpunkt mm', 'Start point mm'), L('Startpunkt geschätzt', 'Start point estimated'), L('Tragegurt mm', 'Riser mm'), L('Schirm', 'Glider')]].concat(r.out.map(function (o, i) {
+      var m = M[o.k], br = isBrake(o.e), rdv = !br && S.riser === 'other' ? (+S.rdiff[o.e] || 0) : 0;
+      return [o.s, o.e, o.nr, o.soll, m != null ? m : '', m != null ? m - o.soll : '', S.raw[o.k] != null ? S.raw[o.k] : '', br ? (+S.offBr || 0) : (+S.offA || 0),
+        (br ? S.offBrEst : S.offEst) ? L('ja', 'yes') : L('nein', 'no'), rdv, i ? '' : name];
     }));
     UP.download(L('leinencheck', 'line-check') + '-' + new Date().toISOString().slice(0, 10) + '.csv', UP.csv(rows), 'text/csv');
   });
