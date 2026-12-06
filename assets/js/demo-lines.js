@@ -49,7 +49,7 @@
   // Gespeichert werden die Laserwerte. Startpunkt und Tragegurt werden bei jeder Anzeige abgezogen, so lassen sie sich nachträglich ändern.
   function offOf(e) { return isBrake(e) ? (+S.offBr || 0) : (+S.offA || 0) + (S.riser === 'other' ? (+S.rdiff[e] || 0) : 0); }
   if (!S.raw) { S.raw = {}; Object.keys(S.mess || {}).forEach(function (k) { S.raw[k] = S.mess[k] + offOf(k.split('|')[1]); }); delete S.mess; }
-  var M = {};
+  var M = {}, SUS = {};
   function calcM() { M = {}; Object.keys(S.raw).forEach(function (k) { M[k] = Math.round(S.raw[k] - offOf(k.split('|')[1])); }); }
 
   function sw(cls) { return '<svg width="16" height="12" aria-hidden="true"><rect class="' + cls + '" x="1" y="1" width="14" height="10" rx="2"/></svg>'; }
@@ -106,7 +106,7 @@
     '</section><section class="lc-card"><h3>' + L('Leinenbild am Flügel', 'Line map on the wing') + '</h3>' +
       '<p class="lc-small">' + L('Draufsicht, Eintrittskante oben. Links und rechts wie vom Piloten aus gesehen, Nummer 1 in der Mitte. Jedes Feld ist ein Aufhängepunkt: grau mit der Leinennummer, nach dem Messen mit der Abweichung in mm. Ebenen mit weniger Leinen sind über die ganze Spannweite verteilt. Feld antippen, um diese Leine zu messen.', 'Top view, leading edge at the top. Left and right as seen by the pilot, number 1 in the centre. Each cell is an attachment point: grey with the line number, after measuring with the deviation in mm. Rows with fewer lines are spread across the whole span. Tap a cell to measure that line.') + '</p>' +
       '<div class="lc-scroll"><div class="lc-wing" id="lcWing"></div></div>' +
-      '<div class="lc-legend"><span>' + sw('lc-k') + L('nicht gemessen', 'not measured') + '</span><span>' + sw('lc-k ok') + L('in Toleranz', 'within tolerance') + '</span><span>' + sw('lc-k lo') + L('zu lang', 'too long') + '</span><span>' + sw('lc-k sh') + L('zu kurz', 'too short') + '</span><span>' + sw('lc-k cur') + L('aktuelle Leine', 'current line') + '</span></div>' +
+      '<div class="lc-legend"><span>' + sw('lc-k') + L('nicht gemessen', 'not measured') + '</span><span>' + sw('lc-k ok') + L('in Toleranz', 'within tolerance') + '</span><span>' + sw('lc-k lo') + L('zu lang', 'too long') + '</span><span>' + sw('lc-k sh') + L('zu kurz', 'too short') + '</span><span>' + sw('lc-k cur') + L('aktuelle Leine', 'current line') + '</span><span>' + sw('lc-k sus') + L('möglicher Messfehler', 'possible measuring error') + '</span></div>' +
     '</section></div>' +
 
     '<section class="lc-card"><h3>' + L('So ist der Schirm verzogen', 'How the wing is out of trim') + '</h3><ul class="lc-sum" id="lcSum"></ul>' +
@@ -175,6 +175,8 @@
   function render() {
     calcM();
     var r = liste(), p = r.p, out = r.out;
+    // Mögliche Messfehler: einzelne Leinen, die deutlich von ihren Nachbarleinen abweichen (gleiche Regel wie im PDF-Protokoll)
+    SUS = {}; if (window.LCPDF) window.LCPDF.suspects({ ebenen: p.ebenen, rows: p.rows, m: M, tol: S.tol }).forEach(function (q) { SUS[q.k] = q; });
     if (S.pos >= out.length) S.pos = Math.max(0, out.length - 1);
     var c = out[S.pos];
     $('lcPlan').textContent = p.name || L('Eigener Plan', 'Own plan');
@@ -195,7 +197,7 @@
     $('lcProgTxt').textContent = done.length + L(' von ', ' of ') + out.length + L(' Leinen gemessen, ', ' lines measured, ') + bad.length + L(' ausserhalb Toleranz', ' out of tolerance');
     $('lcRes').innerHTML = out.map(function (o, i) {
       var m = M[o.k];
-      return '<tr' + (i === S.pos ? ' class="cur"' : '') + '><td><button type="button" class="linkish" data-i="' + i + '">' + o.s + ' ' + esc(short(o)) + '</button></td><td>' + o.soll + '</td><td>' + (m != null ? m : '') + '</td><td>' + (m != null ? devHtml(m - o.soll) : '') + '</td></tr>';
+      return '<tr' + (i === S.pos ? ' class="cur"' : '') + '><td><button type="button" class="linkish" data-i="' + i + '">' + o.s + ' ' + esc(short(o)) + '</button></td><td>' + o.soll + '</td><td>' + (m != null ? m : '') + '</td><td>' + (m != null ? devHtml(m - o.soll) : '') + (SUS[o.k] ? ' <span class="lc-susm">' + L('nachmessen', 're-measure') + '</span>' : '') + '</td></tr>';
     }).join('');
     $('lcOffA').value = S.offA; $('lcOffBr').value = S.offBr; $('lcRiser').value = S.riser; $('lcRiserW').hidden = S.riser !== 'other';
     var main = p.ebenen.filter(function (e) { return !isBrake(e); }), sig = main.join('|');
@@ -240,9 +242,10 @@
         ['L', 'R'].forEach(function (s) {
           var key = s + '|' + e + '|' + r[0], m = M[key], d = m != null ? m - v : null;
           var cls = d == null ? '' : Math.abs(d) <= S.tol ? ' ok' : d > 0 ? ' lo' : ' sh';
+          if (SUS[key]) cls += ' sus';
           if (cur && cur.k === key) cls += ' cur';
           var x0 = cx(s, k), y0 = cy(tAt(k), i), w = Math.min(cw * 0.86, 30);
-          svg += '<g class="lc-c' + cls + '"' + (idx[key] != null ? ' data-i="' + idx[key] + '"' : '') + '><title>' + s + ' ' + esc((isBrake(e) ? 'Br' : e) + r[0]) + ': ' + L('Soll ', 'target ') + v + (m != null ? ', ' + L('Ist ', 'actual ') + m + ', ' + sgn(d) + ' mm' : '') + '</title>' +
+          svg += '<g class="lc-c' + cls + '"' + (idx[key] != null ? ' data-i="' + idx[key] + '"' : '') + '><title>' + s + ' ' + esc((isBrake(e) ? 'Br' : e) + r[0]) + ': ' + L('Soll ', 'target ') + v + (m != null ? ', ' + L('Ist ', 'actual ') + m + ', ' + sgn(d) + ' mm' : '') + (SUS[key] ? ', ' + L('möglicher Messfehler, nachmessen', 'possible measuring error, re-measure') : '') + '</title>' +
             '<rect x="' + (x0 - w / 2).toFixed(1) + '" y="' + (y0 - 8).toFixed(1) + '" width="' + w.toFixed(1) + '" height="16" rx="3"/>' +
             (w >= 15 ? '<text' + (d == null ? ' class="nr"' : '') + ' x="' + x0.toFixed(1) + '" y="' + (y0 + 3.5).toFixed(1) + '">' + (d == null ? esc(r[0]) : sgn(d)) + '</text>' : '') + '</g>';
         });
@@ -319,6 +322,9 @@
           : L('Die hinterste Ebene ist länger als A: Der Anstellwinkel wird kleiner, der Schirm eher schneller.', 'The rearmost row is longer than A: the angle of attack decreases, the wing tends to fly faster.'));
       }
     }
+    var sl = Object.keys(SUS).map(function (k) { return SUS[k]; }).sort(function (a, b) { return Math.abs(b.r) - Math.abs(a.r); });
+    if (nDone && window.LCPDF) sum.push(sl.length ? L('Mögliche Messfehler, bitte nachmessen: ', 'Possible measuring errors, please re-measure: ') + sl.slice(0, 10).map(function (q) { return q.s + ' ' + (isBrake(q.e) ? 'Br' : q.e) + q.nr + ' (' + sgn(q.dev) + L(', Nachbarn ', ', neighbours ') + sgn(q.ref) + ')'; }).join(', ') + (sl.length > 10 ? L(' und ', ' and ') + (sl.length - 10) + L(' weitere', ' more') : '') + L('. Diese Leinen weichen um ', '. These lines differ by ') + window.LCPDF.threshold(S.tol) + L(' mm oder mehr von ihren Nachbarleinen ab.', ' mm or more from their neighbouring lines.')
+      : L('Keine einzelne Leine weicht auffällig von ihren Nachbarleinen ab, grobe Messfehler sind nicht zu erkennen.', 'No single line differs noticeably from its neighbouring lines, no gross measuring errors are apparent.'));
     $('lcSum').innerHTML = sum.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
   }
 

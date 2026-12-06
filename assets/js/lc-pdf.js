@@ -28,10 +28,28 @@
   Doc.prototype.addPage = function () { this.cur = []; this.pages.push(this.cur); };
   Doc.prototype.text = function (x, y, s, o) {
     o = o || {}; s = String(s);
-    var size = o.size || 9, b = !!o.bold, w = width(s, size, b);
+    var size = o.size || 9, b = !!o.bold, sp = o.spacing || 0, w = width(s, size, b) + sp * Math.max(0, s.length - 1);
     if (o.align === 'right') x -= w; else if (o.align === 'center') x -= w / 2;
-    this.cur.push('BT /' + (b ? 'F2' : 'F1') + ' ' + n(size) + ' Tf ' + rgb(o.color || '#1a1a1a') + ' rg ' + n(x) + ' ' + n(PH - y) + ' Td (' + enc(s) + ') Tj ET');
+    this.cur.push('BT /' + (b ? 'F2' : 'F1') + ' ' + n(size) + ' Tf ' + n(sp) + ' Tc ' + rgb(o.color || '#1a1a1a') + ' rg ' + n(x) + ' ' + n(PH - y) + ' Td (' + enc(s) + ') Tj ET');
     return w;
+  };
+  Doc.prototype.fill = function (pts, color) {
+    this.cur.push('q ' + rgb(color) + ' rg ' + pts.map(function (p, i) { return n(p[0]) + ' ' + n(PH - p[1]) + (i ? ' l' : ' m'); }).join(' ') + ' h f Q');
+  };
+  // Zeichen von Under Pressure: dunkles Quadrat, unten rechts eine Ecke in der Akzentfarbe (wie im Kopf der Website)
+  Doc.prototype.logo = function (x, y, s) {
+    var r = s * 0.18, k = 0.5523 * r, P = [];
+    this.cur.push('q ' + rgb('#0b0e12') + ' rg ' +
+      [[x + r, y], [x + s - r, y]].map(function (p, i) { return n(p[0]) + ' ' + n(PH - p[1]) + (i ? ' l' : ' m'); }).join(' ') +
+      ' ' + n(x + s - r + k) + ' ' + n(PH - y) + ' ' + n(x + s) + ' ' + n(PH - (y + r - k)) + ' ' + n(x + s) + ' ' + n(PH - (y + r)) + ' c' +
+      ' ' + n(x + s) + ' ' + n(PH - (y + s - r)) + ' l ' + n(x + s) + ' ' + n(PH - (y + s - r + k)) + ' ' + n(x + s - r + k) + ' ' + n(PH - (y + s)) + ' ' + n(x + s - r) + ' ' + n(PH - (y + s)) + ' c' +
+      ' ' + n(x + r) + ' ' + n(PH - (y + s)) + ' l ' + n(x + r - k) + ' ' + n(PH - (y + s)) + ' ' + n(x) + ' ' + n(PH - (y + s - r + k)) + ' ' + n(x) + ' ' + n(PH - (y + s - r)) + ' c' +
+      ' ' + n(x) + ' ' + n(PH - (y + r)) + ' l ' + n(x) + ' ' + n(PH - (y + r - k)) + ' ' + n(x + r - k) + ' ' + n(PH - y) + ' ' + n(x + r) + ' ' + n(PH - y) + ' c h f Q');
+    // Akzentdreieck, Ecke unten rechts bleibt innerhalb der Rundung
+    P = [[x + s, y + r]];
+    for (var t = 0; t <= 90; t += 15) P.push([x + s - r + r * Math.cos(t * Math.PI / 180), y + s - r + r * Math.sin(t * Math.PI / 180)]);
+    P.push([x + r, y + s]);
+    this.fill(P, '#ff7a59');
   };
   Doc.prototype.line = function (x1, y1, x2, y2, o) { this.poly([[x1, y1], [x2, y2]], o); };
   Doc.prototype.poly = function (pts, o) {
@@ -83,9 +101,33 @@
     return b;
   };
 
+  // ---------- Mögliche Messfehler ----------
+  // Eine Leine gilt als verdächtig, wenn ihre Abweichung um mindestens die Schwelle vom Median der bis zu vier
+  // Nachbarleinen derselben Ebene und Seite abweicht (je zwei Nummern davor und danach). Echte Verzüge verlaufen
+  // über mehrere Leinen, ein einzelner Ausreisser ist eher ein Ablese- oder Tippfehler.
+  function med(a) { a = a.slice().sort(function (x, y) { return x - y; }); var k = a.length; return k ? (k % 2 ? a[(k - 1) / 2] : (a[k / 2 - 1] + a[k / 2]) / 2) : null; }
+  function threshold(tol) { return Math.max(15, Math.round((+tol || 0) * 1.5)); }
+  function suspects(d) {
+    var out = [], thr = threshold(d.tol);
+    (d.ebenen || []).forEach(function (e, i) {
+      var have = (d.rows || []).filter(function (r) { return +r[i + 1]; });
+      ['L', 'R'].forEach(function (s) {
+        var devs = have.map(function (r) { var m = d.m[s + '|' + e + '|' + r[0]]; return m == null ? null : +m - (+r[i + 1]); });
+        devs.forEach(function (v, j) {
+          if (v == null) return;
+          var nb = [j - 2, j - 1, j + 1, j + 2].map(function (q) { return devs[q]; }).filter(function (x) { return x != null; });
+          if (nb.length < 2) return;
+          var ref = med(nb), r = v - ref;
+          if (Math.abs(r) >= thr) out.push({ k: s + '|' + e + '|' + have[j][0], s: s, e: e, ei: i, nr: have[j][0], dev: v, ref: Math.round(ref), r: Math.round(r) });
+        });
+      });
+    });
+    return out.sort(function (a, b) { return Math.abs(b.r) - Math.abs(a.r); });
+  }
+
   // ---------- Messprotokoll ----------
   var COL = ['#1f4e79', '#9a5b2a', '#2e6b3f', '#7b2d43', '#5b4a8a', '#6f6a2a', '#3f6f7a'];
-  var C = { ink: '#1a1a1a', mut: '#5f6368', rule: '#c4c8ce', band: '#e9ecef', zebra: '#f4f5f7', brake: '#555555' };
+  var C = { acc: '#b8391b', ink: '#1a1a1a', mut: '#5f6368', rule: '#c4c8ce', band: '#e9ecef', zebra: '#f4f5f7', brake: '#555555' };
 
   function protocol(d) {
     var de = d.lang !== 'en';
@@ -113,15 +155,18 @@
     var planned = items.filter(function (o) { return sides.indexOf(o.s) >= 0; });
     var done = items.filter(function (o) { return o.m != null; });
     var bad = done.filter(function (o) { return Math.abs(o.dev) > tol; });
+    var sus = suspects({ ebenen: eb, rows: rows, m: d.m, tol: tol }), susK = {};
+    sus.forEach(function (q) { susK[q.k] = q; });
 
     function newPage() {
       doc.addPage(); y = TOP;
-      doc.text(X0, 40, L('Leinenmessprotokoll', 'Line measurement report'), { size: 8, bold: true, color: C.mut });
-      doc.text(X1, 40, name, { size: 8, color: C.mut, align: 'right' });
-      doc.line(X0, 46, X1, 46, { color: C.rule });
+      doc.logo(X0, 30.5, 11);
+      doc.text(X0 + 17, 40, 'UNDER PRESSURE', { size: 7.5, bold: true, spacing: 1.2 });
+      doc.text(X1, 40, L('Leinenmessprotokoll ', 'Line measurement report ') + name, { size: 7.5, color: C.mut, align: 'right' });
+      doc.line(X0, 47, X1, 47, { color: C.rule });
     }
     function need(h) { if (y + h > BOT) newPage(); }
-    function h2(t) { need(64); y += 16; doc.text(X0, y, t, { size: 11.5, bold: true }); y += 6; doc.line(X0, y, X1, y, { color: C.rule }); y += 14; }
+    function h2(t) { need(64); y += 13; doc.text(X0, y, t, { size: 11.5, bold: true }); y += 6; doc.line(X0, y, X1, y, { color: C.rule }); y += 14; }
     function para(t, o) {
       o = o || {}; var size = o.size || 9.2, lh = size * 1.38;
       String(t).split(/\r?\n/).forEach(function (pp, pi) { if (pi) y += size * 0.45; doc.wrap(pp, size, o.bold, (o.w || (X1 - X0))).forEach(function (ln) { need(lh); doc.text(o.x || X0, y, ln, { size: size, bold: o.bold, color: o.color }); y += lh; }); });
@@ -130,16 +175,21 @@
       var lw = 128;
       pairs.forEach(function (p) {
         var lines = doc.wrap(p[1] == null || p[1] === '' ? '–' : String(p[1]), 9.2, false, X1 - X0 - lw);
-        need(lines.length * 12.7 + 2);
+        need(lines.length * 12.2 + 2);
         doc.text(X0, y, p[0], { size: 8.2, color: C.mut });
-        lines.forEach(function (ln, k) { doc.text(X0 + lw, y + k * 12.7, ln, { size: 9.2 }); });
-        y += lines.length * 12.7 + 3;
+        lines.forEach(function (ln, k) { doc.text(X0 + lw, y + k * 12.2, ln, { size: 9.2 }); });
+        y += lines.length * 12.2 + 2.5;
       });
     }
 
     // Kopf
-    y = 58;
-    doc.text(X0, y, L('LEINENMESSPROTOKOLL', 'LINE MEASUREMENT REPORT'), { size: 8, bold: true, color: C.mut }); y += 26;
+    doc.logo(X0, 36, 20);
+    doc.text(X0 + 29, 50.5, 'UNDER PRESSURE', { size: 10, bold: true, spacing: 1.6 });
+    doc.text(X1, 44, 'underpressure.ch', { size: 8, color: C.mut, align: 'right' });
+    doc.text(X1, 55, L('Leinencheck', 'Line check'), { size: 8, color: C.mut, align: 'right' });
+    doc.line(X0, 68, X1, 68, { color: C.rule });
+    y = 92;
+    doc.text(X0, y, L('LEINENMESSPROTOKOLL', 'LINE MEASUREMENT REPORT'), { size: 8, bold: true, color: C.acc, spacing: 1 }); y += 24;
     doc.text(X0, y, name, { size: 19, bold: true }); y += 18;
     if (d.hint) para(d.hint, { size: 9, color: C.mut });
     y += 2; doc.line(X0, y, X1, y, { w: 1, color: C.ink }); y += 6;
@@ -194,9 +244,9 @@
     // Diagramm über die Spannweite
     var nr = rows.length;
     if (done.length && nr) {
-      need(222);
+      need(198);
       y += 12; doc.text(X0, y, L('Abweichung über die Spannweite', 'Deviation across the span'), { size: 9.5, bold: true }); y += 8;
-      var gx0 = X0 + 30, gx1 = X1, gy0 = y + 6, gh = 150, cw = (gx1 - gx0) / (2 * nr);
+      var gx0 = X0 + 30, gx1 = X1, gy0 = y + 6, gh = 132, cw = (gx1 - gx0) / (2 * nr);
       var maxAbs = Math.max(tol * 2, 10); done.forEach(function (o) { maxAbs = Math.max(maxAbs, Math.abs(o.dev)); });
       maxAbs = Math.ceil(maxAbs * 1.1 / 5) * 5;
       function Y(v) { return gy0 + gh * (0.5 - v / (2 * maxAbs)); }
@@ -253,6 +303,28 @@
       para(L('Sortiert nach Grösse der Abweichung, in mm.', 'Sorted by size of deviation, in mm.'), { size: 8, color: C.mut });
     }
 
+    // Mögliche Messfehler
+    h2(L('Mögliche Messfehler', 'Possible measuring errors'));
+    if (!sus.length) para(L('Keine Leine weicht um ' + threshold(tol) + ' mm oder mehr von ihren Nachbarleinen ab.', 'No line differs by ' + threshold(tol) + ' mm or more from its neighbouring lines.'));
+    else {
+      var sc = [X0 + 4, X0 + 120, X0 + 240, X1 - 4];
+      need(30);
+      doc.rect(X0, y - 10, X1 - X0, 15, { fill: C.band });
+      [L('Leine', 'Line'), L('Abweichung', 'Deviation'), L('Nachbarleinen (Median)', 'Neighbouring lines (median)'), L('Unterschied', 'Difference')].forEach(function (t, k) { doc.text(sc[k], y, t, { size: 8.2, bold: true, align: k ? 'right' : 'left' }); });
+      y += 15;
+      sus.forEach(function (q) {
+        need(14);
+        doc.text(sc[0], y, q.s + ' ' + eShort(q.ei) + q.nr, { size: 9 });
+        doc.text(sc[1], y, sgn(q.dev) + ' mm', { size: 9, align: 'right' });
+        doc.text(sc[2], y, sgn(q.ref) + ' mm', { size: 9, align: 'right' });
+        doc.text(sc[3], y, sgn(q.r) + ' mm', { size: 9, bold: true, align: 'right' });
+        y += 4; doc.line(X0, y, X1, y, { color: C.band }); y += 10;
+      });
+      y += 2;
+    }
+    para(L('Verglichen wird jede Leine mit bis zu vier Nachbarleinen derselben Ebene und Seite. Echter Verzug verläuft meist über mehrere Leinen. Weicht eine einzelne Leine um ' + threshold(tol) + ' mm oder mehr ab, ist ein Mess-, Ablese- oder Tippfehler wahrscheinlich, aber nicht sicher. Diese Leinen vor einer Änderung nachmessen.',
+      'Each line is compared with up to four neighbouring lines of the same row and side. Real trim changes usually run across several lines. If a single line differs by ' + threshold(tol) + ' mm or more, a measuring, reading or typing error is likely but not certain. Re-measure these lines before changing anything.'), { size: 7.8, color: C.mut });
+
     // Beurteilung, Massnahmen, Unterschrift
     function field(title, txt, blank) {
       h2(title);
@@ -261,14 +333,17 @@
     }
     field(L('Beurteilung', 'Assessment'), f.remarks, 4);
     field(L('Massnahmen', 'Actions'), f.actions, 3);
-    need(80);
-    y += 34;
-    doc.line(X0, y, X0 + 210, y, { color: C.ink }); doc.line(X1 - 210, y, X1, y, { color: C.ink });
-    doc.text(X0, y + 11, L('Ort, Datum', 'Place, date'), { size: 8, color: C.mut }); doc.text(X1 - 210, y + 11, L('Unterschrift', 'Signature'), { size: 8, color: C.mut });
-    y += 28;
-    para(L('Das Protokoll hält die Messwerte und die daraus berechneten Abweichungen fest. Es ersetzt keine Nachprüfung nach den Vorgaben des Herstellers. Die Toleranz ist im Leinencheck eingestellt und stammt nicht zwingend vom Hersteller.',
-      'This report records the readings and the deviations calculated from them. It does not replace an inspection according to the manufacturer\'s instructions. The tolerance is set in the line check and does not necessarily come from the manufacturer.'), { size: 7.8, color: C.mut });
-
+    function sig() {
+      need(76);
+      y += 24;
+      doc.line(X0, y, X0 + 210, y, { color: C.ink }); doc.line(X1 - 210, y, X1, y, { color: C.ink });
+      doc.text(X0, y + 11, L('Ort, Datum', 'Place, date'), { size: 8, color: C.mut }); doc.text(X1 - 210, y + 11, L('Unterschrift', 'Signature'), { size: 8, color: C.mut });
+      y += 28;
+      para(L('Das Protokoll hält die Messwerte und die daraus berechneten Abweichungen fest. Es ersetzt keine Nachprüfung nach den Vorgaben des Herstellers. Die Toleranz ist im Leinencheck eingestellt und stammt nicht zwingend vom Hersteller.',
+        'This report records the readings and the deviations calculated from them. It does not replace an inspection according to the manufacturer\'s instructions. The tolerance is set in the line check and does not necessarily come from the manufacturer.'), { size: 7.8, color: C.mut });
+    }
+    var sigDone = false;
+    if (y + 100 <= BOT) { sig(); sigDone = true; }
     // Messwerte, ab neuer Seite
     newPage();
     doc.text(X0, y, L('Messwerte', 'Readings'), { size: 11.5, bold: true }); y += 6; doc.line(X0, y, X1, y, { color: C.rule }); y += 8;
@@ -289,20 +364,20 @@
       y += 28 + 11;
     }
     head();
-    var RH = 12.2, z = 0;
+    var RH = 11.4, z = 0;
     eb.forEach(function (e, i) {
       rows.forEach(function (r) {
         var soll = +r[i + 1] || 0; if (!soll) return;
         if (y + RH > BOT) { newPage(); head(); z = 0; }
         var oL = items.filter(function (o) { return o.ei === i && o.s === 'L' && o.nr === r[0]; })[0], oR = items.filter(function (o) { return o.ei === i && o.s === 'R' && o.nr === r[0]; })[0];
-        if (z++ % 2) doc.rect(X0, y - 8.6, X1 - X0, RH, { fill: C.zebra });
+        if (z++ % 2) doc.rect(X0, y - 8.2, X1 - X0, RH, { fill: C.zebra });
         doc.text(cx.e, y, eName(i), { size: 8.6 });
         doc.text(cx.nr, y, r[0], { size: 8.6, align: 'right' });
         doc.text(cx.soll, y, String(soll), { size: 8.6, align: 'right' });
         [[oL, cx.il, cx.al], [oR, cx.ir, cx.ar]].forEach(function (q) {
           var o = q[0];
           doc.text(q[1], y, o && o.m != null ? String(o.m) : '–', { size: 8.6, align: 'right', color: o && o.m != null ? C.ink : C.mut });
-          doc.text(q[2], y, o && o.dev != null ? sgn(o.dev) : '–', { size: 8.6, align: 'right', bold: !!(o && o.dev != null && Math.abs(o.dev) > tol), color: o && o.dev != null ? C.ink : C.mut });
+          doc.text(q[2], y, o && o.dev != null ? sgn(o.dev) + (susK[o.s + '|' + o.e + '|' + o.nr] ? '?' : '') : '–', { size: 8.6, align: 'right', bold: !!(o && o.dev != null && Math.abs(o.dev) > tol), color: o && o.dev != null ? C.ink : C.mut });
         });
         doc.text(cx.lr, y, oL && oR && oL.m != null && oR.m != null ? sgn(oL.m - oR.m) : '–', { size: 8.6, align: 'right', color: oL && oR && oL.m != null && oR.m != null ? C.ink : C.mut });
         y += RH;
@@ -310,19 +385,21 @@
       doc.line(X0, y - 7.6, X1, y - 7.6, { color: C.rule }); y += 3; z = 0;
     });
     y += 4;
-    para(L('Werte in mm. Ist = Laserwert minus Startpunkt (und Tragegurtunterschied). Fett: ausserhalb ± ', 'Values in mm. Actual = laser reading minus start point (and riser difference). Bold: outside ± ') + tol + ' mm.', { size: 7.8, color: C.mut });
+    para(L('Werte in mm. Ist = Laserwert minus Startpunkt (und Tragegurtunterschied). Fett: ausserhalb ± ', 'Values in mm. Actual = laser reading minus start point (and riser difference). Bold: outside ± ') + tol + L(' mm. Fragezeichen: möglicher Messfehler, nachmessen.', ' mm. Question mark: possible measuring error, re-measure.'), { size: 7.8, color: C.mut });
+
+    if (!sigDone) sig();
 
     // Fusszeilen
     var np = doc.pages.length;
     doc.pages.forEach(function (pg, i) {
       doc.cur = pg;
       doc.line(X0, PH - 40, X1, PH - 40, { color: C.rule });
-      doc.text(X0, PH - 28, L('Leinencheck, underpressure.ch. Erstellt am ', 'Line check, underpressure.ch. Created on ') + (d.created || ''), { size: 7.5, color: C.mut });
+      doc.text(X0, PH - 28, L('Under Pressure, underpressure.ch. Erstellt mit dem Leinencheck am ', 'Under Pressure, underpressure.ch. Created with the line check on ') + (d.created || ''), { size: 7.5, color: C.mut });
       doc.text(X1, PH - 28, L('Seite ', 'Page ') + (i + 1) + L(' von ', ' of ') + np, { size: 7.5, color: C.mut, align: 'right' });
     });
     return doc.bytes({ title: L('Leinenmessprotokoll ', 'Line measurement report ') + name, producer: 'underpressure.ch Leinencheck' });
   }
 
-  var api = { protocol: protocol, Doc: Doc, width: width };
+  var api = { protocol: protocol, suspects: suspects, threshold: threshold, Doc: Doc, width: width };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else g.LCPDF = api;
 })(typeof window !== 'undefined' ? window : this);

@@ -1069,3 +1069,5 @@ line.lc-gl.z { stroke: var(--muted); }
 .lc-ta { margin: 10px 0; }
 .lc-ta label { display: block; font-size: .78rem; color: var(--muted); }
 .appframe .lc-prot textarea { min-height: 96px; font: inherit; line-height: 1.45; }
+.lc-c.sus:not(.cur) rect, rect.lc-k.sus { stroke: var(--a-text); stroke-width: 2; stroke-dasharray: 3 2; }
+.lc-susm { font-size: .72rem; color: var(--muted); border: 1px dashed var(--muted); border-radius: 4px; padding: 0 4px; margin-left: 4px; white-space: nowrap; }
