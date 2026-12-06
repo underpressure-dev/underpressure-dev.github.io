@@ -1062,7 +1062,10 @@ line.lc-gl.z { stroke: var(--muted); }
 .lc-c text { fill: var(--a-text); font: 600 9px var(--a-mono); text-anchor: middle; pointer-events: none; }
 #lcRes .linkish { font-family: var(--a-mono); color: inherit; text-decoration: none; }
 #lcRes .linkish:hover, #lcRes .linkish:focus-visible { text-decoration: underline; color: var(--accent); }
-@media print { .lc-now, .lc-top-a, .lc-imp, details.lc-card, .lc-row, .lc-legend:has(.lc-k) { display: none !important; } .lc-grid { display: block; } .lc-res { max-height: none; } .lc-card { break-inside: avoid; } }
+@media print { .lc-now, .lc-top-a, .lc-imp, .lc-prot, details.lc-card, .lc-row, .lc-legend:has(.lc-k) { display: none !important; } .lc-grid { display: block; } .lc-res { max-height: none; } .lc-card { break-inside: avoid; } }
 .lc-c text.nr { fill: var(--muted); font-weight: 400; }
 .lc-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .appframe select.lc-tpl { font: inherit; font-size: .86rem; color: var(--a-text); background: var(--alt); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; min-height: 34px; }
+.lc-ta { margin: 10px 0; }
+.lc-ta label { display: block; font-size: .78rem; color: var(--muted); }
+.appframe .lc-prot textarea { min-height: 96px; font: inherit; line-height: 1.45; }

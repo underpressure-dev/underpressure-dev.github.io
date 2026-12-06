@@ -42,8 +42,9 @@
   }));
   var COLORS = ['#3b6ea8', '#2f8a6b', '#b07a1f', '#8a4fa3', '#a8473b', '#6b7380', '#2b8a99', '#7a6a2b'];
 
-  var st = UP.store('lines', function () { return { plan: DEF, offA: 0, offBr: 0, riser: 'orig', rdiff: {}, tol: 10, seiten: 'LR', folge: 'ebene', raw: {}, pos: 0 }; });
+  var st = UP.store('lines', function () { return { plan: DEF, offA: 0, offBr: 0, riser: 'orig', rdiff: {}, tol: 10, seiten: 'LR', folge: 'ebene', raw: {}, pos: 0, prot: {} }; });
   var S = st.data;
+  if (!S.prot) S.prot = {};
   if (S.offA == null) { S.offA = Math.abs(+S.korr || 0); S.offBr = Math.abs(+S.korrBr || 0); S.riser = 'orig'; S.rdiff = {}; }
   // Gespeichert werden die Laserwerte. Startpunkt und Tragegurt werden bei jeder Anzeige abgezogen, so lassen sie sich nachträglich ändern.
   function offOf(e) { return isBrake(e) ? (+S.offBr || 0) : (+S.offA || 0) + (S.riser === 'other' ? (+S.rdiff[e] || 0) : 0); }
@@ -52,6 +53,24 @@
   function calcM() { M = {}; Object.keys(S.raw).forEach(function (k) { M[k] = Math.round(S.raw[k] - offOf(k.split('|')[1])); }); }
 
   function sw(cls) { return '<svg width="16" height="12" aria-hidden="true"><rect class="' + cls + '" x="1" y="1" width="14" height="10" rx="2"/></svg>'; }
+
+  // Felder des Messprotokolls: Schlüssel, Beschriftung
+  var PROT = [['serial', L('Seriennummer', 'Serial number')], ['owner', L('Halter', 'Owner')], ['by', L('Gemessen von', 'Measured by')], ['place', L('Ort', 'Place')], ['date', L('Datum der Messung', 'Date of measurement')],
+    ['cond', L('Messbedingungen', 'Conditions')], ['remarks', L('Beurteilung', 'Assessment')], ['actions', L('Massnahmen', 'Actions')]];
+  function protLabel(q) { return '<label for="lcP_' + q[0] + '">' + esc(q[1]) + '</label>'; }
+  function protField(q) { return '<div>' + protLabel(q) + '<input id="lcP_' + q[0] + '" data-p="' + q[0] + '" autocomplete="off"></div>'; }
+  function fmtDate(d) { return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear(); }
+  function savePdf() {
+    if (!window.LCPDF) { $('lcPdfMsg').textContent = L('Der PDF-Baustein fehlt. Seite neu laden.', 'The PDF module is missing. Reload the page.'); return; }
+    calcM();
+    var p = parse(S.plan), f = {};
+    PROT.forEach(function (q) { f[q[0]] = String(S.prot[q[0]] || '').trim(); });
+    var bytes = window.LCPDF.protocol({ lang: de ? 'de' : 'en', name: p.name, hint: p.hint, ebenen: p.ebenen, brake: p.ebenen.map(isBrake), rows: p.rows, m: M, sides: S.seiten, tol: S.tol,
+      offA: S.offA, offBr: S.offBr, offEst: !!S.offEst, offBrEst: !!S.offBrEst, riser: S.riser, rdiff: S.rdiff, f: f, created: fmtDate(new Date()) });
+    var slug = String(p.name || L('leinenplan', 'line-plan')).toLowerCase().replace(/[äàâ]/g, 'a').replace(/[öô]/g, 'o').replace(/[üû]/g, 'u').replace(/[éèê]/g, 'e').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    UP.saveBlob(L('leinenprotokoll-', 'line-report-') + slug + '-' + new Date().toISOString().slice(0, 10) + '.pdf', new Blob([bytes], { type: 'application/pdf' }));
+    $('lcPdfMsg').textContent = L('PDF gespeichert, ', 'PDF saved, ') + Math.round(bytes.length / 1024) + ' KB.';
+  }
 
   root.innerHTML =
     '<section class="lc-card lc-top"><div class="lc-top-t"><p class="lc-kicker">' + L('Leinenplan', 'Line plan') + '</p><p class="lc-pname" id="lcPlan"></p><p class="lc-small" id="lcPlanInfo"></p></div>' +
@@ -98,6 +117,13 @@
 
     '<section class="lc-card"><h3>' + L('Messwerte', 'Measurements') + '</h3><div class="lc-scroll lc-res"><table class="lc-t"><thead><tr><th>' + L('Leine', 'Line') + '</th><th>' + L('Soll', 'Target') + '</th><th>' + L('Ist', 'Actual') + '</th><th>' + L('Abweichung', 'Deviation') + '</th></tr></thead><tbody id="lcRes"></tbody></table></div>' +
       '<div class="lc-row"><button type="button" class="a-btn" id="lcCsv">' + L('CSV speichern', 'Save CSV') + '</button><button type="button" class="a-btn" id="lcPrint">' + L('Drucken', 'Print') + '</button><button type="button" class="a-btn d" id="lcClear">' + L('Messwerte löschen', 'Clear measurements') + '</button></div></section>' +
+
+    '<section class="lc-card lc-prot"><h3>' + L('Messprotokoll als PDF', 'Measurement report as PDF') + '</h3>' +
+      '<p class="lc-small">' + L('Das Protokoll enthält Angaben, Messaufbau, Verzug je Ebene, das Diagramm über die Spannweite, die Leinen ausserhalb der Toleranz und alle Messwerte. Leere Felder bleiben im PDF zum Ausfüllen von Hand frei. Das PDF entsteht im Browser, es wird nichts übertragen.', 'The report contains details, measurement setup, trim per row, the chart across the span, the lines outside tolerance and all readings. Empty fields are left blank in the PDF for filling in by hand. The PDF is created in the browser, nothing is transmitted.') + '</p>' +
+      '<div class="lc-row">' + PROT.slice(0, 5).map(protField).join('') + '</div>' +
+      '<div class="lc-row"><div class="lc-grow">' + protLabel(PROT[5]) + '<input id="lcP_' + PROT[5][0] + '" data-p="' + PROT[5][0] + '" class="lc-name" autocomplete="off" placeholder="' + L('zum Beispiel Trimmer geschlossen, Spannung 50 N', 'for example trimmers closed, tension 50 N') + '"></div></div>' +
+      PROT.slice(6).map(function (q) { return '<div class="lc-ta">' + protLabel(q) + '<textarea id="lcP_' + q[0] + '" data-p="' + q[0] + '" rows="4"></textarea></div>'; }).join('') +
+      '<div class="lc-row"><button type="button" class="a-btn p" id="lcPdf">' + L('Protokoll als PDF speichern', 'Save report as PDF') + '</button></div><p class="lc-small" id="lcPdfMsg" role="status"></p></section>' +
 
     '<details class="lc-card"><summary>' + L('Einstellungen', 'Settings') + '</summary>' +
       '<div class="lc-row">' +
@@ -479,9 +505,9 @@
       });
     });
     if (dA.length < 3) { $('lcEstMsg').textContent = L('Dafür braucht es mindestens drei gemessene Leinen der Ebene ', 'This needs at least three measured lines of row ') + (ref || 'A') + '.'; return; }
-    S.offA = Math.round(median(dA));
+    S.offA = Math.round(median(dA)); S.offEst = true;
     var t = L('Startpunkt Hauptleinen: ', 'Starting point main lines: ') + S.offA + L(' mm, Median der Ebene ', ' mm, median of row ') + ref + L(' aus ', ' from ') + dA.length + L(' Leinen.', ' lines.');
-    if (dB.length) { S.offBr = Math.round(median(dB)); t += ' ' + L('Bremse: ', 'Brake: ') + S.offBr + L(' mm aus ', ' mm from ') + dB.length + (dB.length === 1 ? L(' Leine.', ' line.') : L(' Leinen.', ' lines.')); }
+    if (dB.length) { S.offBr = Math.round(median(dB)); S.offBrEst = true; t += ' ' + L('Bremse: ', 'Brake: ') + S.offBr + L(' mm aus ', ' mm from ') + dB.length + (dB.length === 1 ? L(' Leine.', ' line.') : L(' Leinen.', ' lines.')); }
     t += ' ' + L('Ebene ' + ref + ' liegt damit im Mittel auf dem Soll, alle anderen Abweichungen gelten relativ zu ' + ref + '. Ob alle Leinen gemeinsam zu lang oder zu kurz sind, zeigt die Schätzung nicht. Dafür Startpunkt und Tragegurt mit dem Massband messen.' + (dB.length ? ' Bei der Bremse gleicht sie auch eine gemeinsame Längenänderung aller Bremsleinen aus.' : ''),
       'Row ' + ref + ' is now on target on average, all other deviations are relative to ' + ref + '. Whether all lines together are too long or too short is not shown by the estimate. For that, measure starting point and riser with a tape.' + (dB.length ? ' For the brake it also cancels a common length change of all brake lines.' : ''));
     $('lcEstMsg').textContent = t;
@@ -504,7 +530,7 @@
     var name = L('Messung aus ', 'Measurement from ') + String(fname || '').replace(/\.[^.]+$/, '');
     var plan = ['Name: ' + name, 'Nr;' + eb.join(';')].concat(nrs.map(function (n) { return n + ';' + eb.map(function (e) { return soll[e + '|' + n] || ''; }).join(';'); })).join('\n');
     if (!setPlan(plan)) return;
-    S.raw = raw; S.offA = 0; S.offBr = 0; S.riser = 'orig';
+    S.raw = raw; S.offA = 0; S.offBr = 0; S.offEst = false; S.offBrEst = false; S.riser = 'orig';
     msg(L('Messung geladen: ', 'Measurement loaded: ') + Object.keys(raw).length + L(' Messwerte, so übernommen, wie sie gespeichert wurden. Startpunkt und Tragegurt stehen auf null.', ' readings, taken as saved. Starting point and riser are set to zero.'));
     render();
   }
@@ -542,7 +568,7 @@
   $('lcEst').addEventListener('click', estimate);
   $('lcRiser').addEventListener('change', function () { S.riser = this.value; render(); });
   $('lcRiserF').addEventListener('change', function (ev) { var e = ev.target.getAttribute('data-e'); if (e) { S.rdiff[e] = parseFloat(ev.target.value.replace(',', '.')) || 0; render(); } });
-  ['lcOffA', 'lcOffBr', 'lcTol'].forEach(function (id) { $(id).addEventListener('change', function () { S[FIELD[id]] = parseFloat($(id).value.replace(',', '.')) || 0; render(); }); });
+  ['lcOffA', 'lcOffBr', 'lcTol'].forEach(function (id) { $(id).addEventListener('change', function () { S[FIELD[id]] = parseFloat($(id).value.replace(',', '.')) || 0; if (id === 'lcOffA') S.offEst = false; if (id === 'lcOffBr') S.offBrEst = false; render(); }); });
   ['lcSeiten', 'lcFolge'].forEach(function (id) { $(id).addEventListener('change', function () { S[id === 'lcSeiten' ? 'seiten' : 'folge'] = $(id).value; S.pos = 0; render(); }); });
   $('lcClear').addEventListener('click', function () { if (window.confirm(L('Alle Messwerte löschen?', 'Clear all measurements?'))) { S.raw = {}; S.pos = 0; $('lcLast').textContent = ''; render(); } });
   $('lcApply').addEventListener('click', function () { setPlan($('lcPlanTxt').value); });
@@ -554,6 +580,9 @@
   frame.addEventListener('dragover', function (ev) { ev.preventDefault(); frame.classList.add('lc-dragging'); });
   frame.addEventListener('dragleave', function (ev) { if (!frame.contains(ev.relatedTarget)) frame.classList.remove('lc-dragging'); });
   frame.addEventListener('drop', function (ev) { ev.preventDefault(); frame.classList.remove('lc-dragging'); handleFile(ev.dataTransfer && ev.dataTransfer.files[0]); });
+  $('lcPdf').addEventListener('click', savePdf);
+  root.querySelector('.lc-prot').addEventListener('input', function (ev) { var k = ev.target.getAttribute('data-p'); if (k) { S.prot[k] = ev.target.value; st.save(); } });
+  PROT.forEach(function (q) { $('lcP_' + q[0]).value = S.prot[q[0]] || ''; });
   $('lcPrint').addEventListener('click', function () { window.print(); });
   $('lcCsv').addEventListener('click', function () {
     calcM(); var r = liste();
