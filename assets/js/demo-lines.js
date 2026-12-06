@@ -35,11 +35,47 @@
     '7;8990;8941;8985;9005;9120;8856', '8;8998;8955;8998;9019;9122;8856', '9;8798;8779;8794;8832;;8734',
     '10;8713;8687;8722;8735;;8588', '11;8713;8681;8725;8739;;8482', '12;8523;8507;8524;8538;;8506',
     '13;8464;8441;8475;8475;;', '14;8451;8429;8483;8485;;', '15;8145;8170;8209;8304;;', '16;8095;8214;8209;8345;;'].join('\n');
+  // Ozone Rapido 3X: «Linked line check sheet» aus der Leinenliste von Ozone, K = Bremse. Ob der Tragegurt mitgezählt ist, steht in der Liste nicht.
+  var R3X = [
+    ['5.9', '2196,2192,2286,2356,2789|2149,2145,2238,2311,2616|2127,2124,2217,2287,2524|2132,2130,2216,2283,2464|2120,2119,2206,,2435|2097,2097,2178,,2448|2097,2099,2176|2124,2126,2195|2113,2116,2182|2101,2103,2163|2094,2095,2148|2094,2093,2142|2055,2058,2121|2019,2021,2082'],
+    ['6.5', '2318,2315,2412,2486,2919|2270,2266,2363,2440,2743|2248,2245,2342,2415,2647|2253,2252,2341,2411,2584|2241,2240,2330,,2553|2217,2218,2301,,2562|2217,2220,2299|2244,2247,2318|2234,2236,2305|2220,2222,2285|2212,2213,2269|2211,2211,2261|2169,2173,2238|2131,2133,2196'],
+    ['8', '2639,2634,2743,2825,3258|2588,2583,2691,2776,3075|2567,2563,2671,2752,2973|2578,2574,2674,2751,2907|2566,2564,2665,,2873|2541,2541,2634,,2873|2543,2544,2633|2575,2577,2656|2563,2565,2642|2547,2549,2619|2538,2539,2601|2538,2536,2593|2489,2492,2565|2445,2447,2518'],
+    ['9', '2839,2833,2950,3036,3487|2787,2781,2897,2987,3300|2767,2762,2877,2963,3194|2780,2776,2882,2964,3127|2769,2766,2874,,3090|2744,2743,2842,,3086|2747,2748,2842|2782,2784,2868|2769,2771,2853|2753,2754,2829|2743,2743,2810|2742,2740,2801|2687,2692,2765|2640,2643,2713'],
+    ['11', '3205,3199,3328,3424,3901|3150,3144,3271,3372,3699|3131,3126,3253,3349,3586|3150,3146,3262,3353,3513|3140,3137,3255,,3473|3113,3113,3221,,3467|3118,3120,3223|3158,3161,3253|3145,3147,3237|3127,3128,3210|3116,3116,3189|3114,3113,3180|3054,3057,3143|3001,3003,3087'],
+    ['13', '3533,3525,3665,3770,4288|3477,3470,3608,3717,4078|3459,3453,3591,3695,3959|3480,3475,3602,3701,3883|3472,3468,3597,,3840|3446,3445,3564,,3827|3453,3454,3567|3496,3498,3599|3483,3485,3583|3465,3465,3556|3453,3452,3533|3449,3447,3520|3385,3389,3479|3327,3329,3417'],
+    ['15', '3836,3827,3978,4091,4646|3780,3771,3920,4037,4429|3763,3755,3904,4015,4303|3786,3780,3917,4023,4225|3779,3774,3913,,4178|3755,3752,3881,,4160|3763,3763,3885|3808,3809,3919|3796,3797,3904|3777,3777,3875|3764,3763,3850|3758,3756,3835|3689,3695,3790|3627,3630,3721']];
   var TEMPLATES = [['pi3-16', 'Advance Pi 3 16', DEF], ['bibeta6-41', 'Advance BiBeta 6 41', BIBETA]].concat(UL5.map(function (u) {
     return ['ul5-' + u[0], 'Ozone UltraLite 5 ' + u[0], ['Name: Ozone UltraLite 5 ' + u[0] + ', ' + L('Gesamtleinenlänge', 'total line length'),
       L('Hinweis: 1 = Schirmmitte, 16 = Flügelende. Längen inklusive Tragegurt. K = Bremse.', 'Note: 1 = centre, 16 = wing tip. Lengths including riser. K = brake.'),
       'Nr;A;B;C;D;' + L('Bremse', 'Brake')].concat(u[1].split('|').map(function (r, i) { var c = r.split(','); while (c.length < 5) c.push(''); return (i + 1) + ';' + c.join(';'); })).join('\n')];
-  }));
+  })).concat(R3X.map(function (u) { return ['r3x-' + u[0], 'Ozone Rapido 3X ' + u[0], r3xPlan(u, '')]; }))
+    .concat([['r3x-11-bsp', 'Ozone Rapido 3X 11, ' + L('Beispielmessung', 'example measurement'), r3xPlan(R3X[4], L(', Beispielmessung (erfundene Werte)', ', example measurement (made-up values)')), 'example']]);
+  function r3xPlan(u, extra) {
+    var n = u[1].split('|').length;
+    return ['Name: Ozone Rapido 3X ' + u[0] + extra,
+      L('Hinweis: 1 = Schirmmitte, ' + n + ' = Flügelende. Längen laut Leinenliste von Ozone, K = Bremse. Ob der Tragegurt mitgezählt ist, gibt die Liste nicht an: massgebend ist die Messanleitung.', 'Note: 1 = centre, ' + n + ' = wing tip. Lengths from Ozone\'s line list, K = brake. The list does not state whether the riser is included: the measuring instructions apply.'),
+      'Nr;A;B;C;D;' + L('Bremse', 'Brake')].concat(u[1].split('|').map(function (r, i) { var c = r.split(','); while (c.length < 5) c.push(''); return (i + 1) + ';' + c.join(';'); })).join('\n');
+  }
+  // Beispielmessung zur Anschauung: erfundene Werte mit typischen Mustern.
+  // Hintere Ebenen verkürzt, rechtes Flügelende kurz, eine Leine vertippt. Startpunkt 95 mm.
+  function exampleRaw(plan) {
+    var p = parse(plan), raw = {}, seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed % 7) - 3; }
+    var trim = { A: 0, B: -2, C: -9, D: -16 };
+    p.rows.forEach(function (row) {
+      var nr = +row[0];
+      ['L', 'R'].forEach(function (sd) {
+        p.ebenen.forEach(function (e, i) {
+          var soll = +row[i + 1]; if (!soll) return;
+          var dev = isBrake(e) ? -6 : trim[e] || 0;
+          if (sd === 'R' && !isBrake(e) && nr >= 10) dev -= 11;
+          if (sd === 'L' && e === 'C' && nr === 5) dev += 38;
+          raw[sd + '|' + e + '|' + nr] = soll + dev + rnd() + 95;
+        });
+      });
+    });
+    return raw;
+  }
   var COLORS = ['#3b6ea8', '#2f8a6b', '#b07a1f', '#8a4fa3', '#a8473b', '#6b7380', '#2b8a99', '#7a6a2b'];
 
   var st = UP.store('lines', function () { return { plan: DEF, offA: 0, offBr: 0, riser: 'orig', rdiff: {}, tol: 10, seiten: 'LR', folge: 'ebene', raw: {}, pos: 0, prot: {} }; });
@@ -619,7 +655,17 @@
   ['lcSeiten', 'lcFolge'].forEach(function (id) { $(id).addEventListener('change', function () { S[id === 'lcSeiten' ? 'seiten' : 'folge'] = $(id).value; S.pos = 0; render(); }); });
   $('lcClear').addEventListener('click', function () { if (window.confirm(L('Alle Messwerte löschen?', 'Clear all measurements?'))) { S.raw = {}; S.pos = 0; $('lcLast').textContent = ''; render(); } });
   $('lcApply').addEventListener('click', function () { setPlan($('lcPlanTxt').value); });
-  $('lcDef').addEventListener('click', function () { var v = $('lcTpl').value; setPlan(TEMPLATES.filter(function (t) { return t[0] === v; })[0][2]); });
+  $('lcDef').addEventListener('click', function () {
+    var v = $('lcTpl').value, t = TEMPLATES.filter(function (x) { return x[0] === v; })[0];
+    if (!setPlan(t[2])) return;
+    if (t[3] === 'example') {
+      S.raw = exampleRaw(t[2]); S.offA = 95; S.offBr = 95; S.offEst = false; S.offBrEst = false; S.riser = 'orig'; S.rdiff = {}; S.pos = 0;
+      S.prot = { remarks: L('Beispielmessung mit erfundenen Werten. Sie zeigt nur, wie Auswertung und Protokoll aussehen.', 'Example measurement with made-up values. It only shows what the evaluation and report look like.') };
+      msg(L('Beispielmessung geladen. Die Messwerte sind erfunden und zeigen nur, wie die Auswertung aussieht: hintere Ebenen verkürzt, rechtes Flügelende kurz, eine vertippte Leine. Startpunkt 95 mm.', 'Example measurement loaded. The readings are made up and only show what the evaluation looks like: rear rows shortened, right wing tip short, one mistyped line. Starting point 95 mm.'));
+      PROT.forEach(function (q) { $('lcP_' + q[0]).value = S.prot[q[0]] || ''; });
+      render();
+    }
+  });
   $('lcFile').addEventListener('change', function () { handleFile(this.files && this.files[0]); this.value = ''; });
   $('lcImpSel').addEventListener('change', function () { impPick(+this.value); });
   $('lcImpOk').addEventListener('click', impApply);
