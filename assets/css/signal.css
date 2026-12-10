@@ -119,3 +119,4 @@
 .cons-spec canvas{display:block;width:100%;height:auto;image-rendering:pixelated;margin-bottom:8px}
 .cons-spec canvas[data-sig=waterfall]{aspect-ratio:4/3}
 @media (max-width:900px){.cons-body{grid-template-columns:1fr}.cons-map{border-right:0;border-bottom:1px solid #1a232a;min-height:260px}.cons-tabs button{flex:1 1 auto;padding:10px 8px;font-size:.66rem}}
+canvas.map-bg,canvas.map-cons,canvas.map-sm{image-rendering:auto}
