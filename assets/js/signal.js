@@ -131,3 +131,11 @@ function loop(t){requestAnimationFrame(loop);
 items.forEach(function(it){if(it.vis&&t-(it.last||0)>it.rate){it.last=t;it.f(t)}})}
 requestAnimationFrame(loop);
 })();
+
+(function(){var tl=document.querySelector('.cons-tabs');if(!tl)return;
+var tabs=[].slice.call(tl.querySelectorAll('[role=tab]'));
+function sel(t){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;
+var p=document.getElementById(b.getAttribute('aria-controls'));if(p)p.hidden=!on});t.focus()}
+tabs.forEach(function(b,i){b.addEventListener('click',function(){sel(b)});
+b.addEventListener('keydown',function(e){var k=e.key,n=-1;if(k==='ArrowRight')n=(i+1)%tabs.length;else if(k==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(k==='Home')n=0;else if(k==='End')n=tabs.length-1;
+if(n>-1){e.preventDefault();sel(tabs[n])}})})})();
