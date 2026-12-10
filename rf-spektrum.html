@@ -20,9 +20,9 @@
 <meta property="og:locale" content="de_CH">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/css/style.css?v=fd58236c">
-<link rel="stylesheet" href="/assets/css/signal.css?v=7">
+<link rel="stylesheet" href="/assets/css/signal.css?v=8">
 <script src="/assets/js/main.js?v=78a8e4cc" defer></script>
-<script src="/assets/js/signal.js?v=7" defer></script>
+<script src="/assets/js/signal.js?v=8" defer></script>
 </head>
 <body class="ops">
 <div class="progress" aria-hidden="true"></div>
@@ -131,33 +131,36 @@
 <button type="button" role="tab" id="t-ereignisse" aria-controls="p-ereignisse" aria-selected="false" tabindex="-1">05 Ereignisse</button>
 </div>
 <div class="cons-body">
+<div class="cons-panel cons-lage" role="tabpanel" id="p-lage" aria-labelledby="t-lage">
 <div class="cons-map" aria-hidden="true"><canvas data-sig="map" class="map-cons"></canvas><span class="cons-tag">KARTE &middot; STATIONEN ERFUNDEN</span></div>
-<div class="cons-side">
-<div class="cons-panel" role="tabpanel" id="p-lage" aria-labelledby="t-lage">
-<h3>Lage</h3>
+<div class="cons-side"><h3>Lage</h3>
 <ul class="cons-list" aria-hidden="true"><li><b>K-14</b><span class="redact r1"></span><i class="lv m"></i></li><li><b>K-27</b><span class="redact r2"></span><i class="lv l"></i></li><li><b>K-31</b><span class="redact r1"></span><i class="lv h"></i></li><li><b>K-46</b><span class="redact r3"></span><i class="lv m"></i></li><li><b>K-52</b><span class="redact r2"></span><i class="lv l"></i></li></ul>
-<p class="ops-note">Kontakte mit Kennung, Klasse und Güte. Klassen und Werte sind geschwärzt.</p>
+<p class="ops-note">Kontakte mit Kennung, Klasse und Güte. Klassen und Werte sind geschwärzt.</p></div>
 </div>
-<div class="cons-panel" role="tabpanel" id="p-betrieb" aria-labelledby="t-betrieb" hidden>
-<h3>Betrieb</h3>
-<ul class="cons-bars" aria-hidden="true"><li><span>Empfänger A</span><i class="bar b1"></i></li><li><span>Empfänger B</span><i class="bar b2"></i></li><li><span>Empfänger C</span><i class="bar b3"></i></li><li><span>Empfänger D</span><i class="bar b4"></i></li><li><span>Thermik</span><i class="bar b5"></i></li></ul>
-<p class="ops-note">Zuteilung der Empfänger und Zustand der Hardware. Balken sind erfunden.</p>
+<div class="cons-panel cons-betrieb" role="tabpanel" id="p-betrieb" aria-labelledby="t-betrieb" hidden>
+<div class="rx-grid" aria-hidden="true">
+<div class="rx"><h3>Empfänger A</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Aktiv</span></div>
+<div class="rx"><h3>Empfänger B</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Aktiv</span></div>
+<div class="rx"><h3>Empfänger C</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st wait">Wartet</span></div>
+<div class="rx"><h3>Empfänger D</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Aktiv</span></div>
 </div>
-<div class="cons-panel" role="tabpanel" id="p-peilung" aria-labelledby="t-peilung" hidden>
-<h3>Peilung</h3>
-<div class="cons-rose" aria-hidden="true"><svg viewBox="0 0 200 200" role="presentation"><circle cx="100" cy="100" r="90" fill="none" stroke="#1f2a32"/><circle cx="100" cy="100" r="60" fill="none" stroke="#1a232a" stroke-dasharray="2 4"/><circle cx="100" cy="100" r="30" fill="none" stroke="#1a232a" stroke-dasharray="2 4"/><path d="M100 10v180M10 100h180" stroke="#1a232a"/><path d="M100 100L168 46" stroke="#4fd98e" stroke-width="1.4"/><path d="M100 100L146 160" stroke="#4fd98e" stroke-opacity=".45"/><rect x="164" y="42" width="8" height="8" fill="none" stroke="#ffc46e"/><text x="96" y="8" fill="#6f7c86" font-size="8" font-family="monospace">N</text></svg></div>
-<p class="ops-note">Peilstrahl einer Station mit Güte. Richtung und Winkel sind erfunden.</p>
+<p class="ops-note">Zuteilung der Empfänger und Temperatur der Hardware. Alle Werte sind erfunden, die Skalen entfernt.</p>
 </div>
-<div class="cons-panel" role="tabpanel" id="p-spektrum" aria-labelledby="t-spektrum" hidden>
-<h3>Spektrum</h3>
-<div class="cons-spec" aria-hidden="true"><canvas data-sig="trace" width="320" height="90"></canvas><canvas data-sig="waterfall" width="160" height="120"></canvas></div>
-<p class="ops-note">Spektrum und Wasserfall mit erzeugten Zufallsdaten. Die Frequenzachse ist entfernt.</p>
+<div class="cons-panel cons-peilung" role="tabpanel" id="p-peilung" aria-labelledby="t-peilung" hidden>
+<div class="polar-wrap" aria-hidden="true"><canvas data-sig="polar" width="360" height="360"></canvas></div>
+<div class="cons-side"><h3>Peilung</h3>
+<ul class="cons-bars" aria-hidden="true"><li><span>Güte</span><i class="bar b1"></i></li><li><span>Basislinie</span><i class="bar b4"></i></li><li><span>Streuung</span><i class="bar b3"></i></li></ul>
+<p class="ops-note">Rundumdarstellung mit Peilstrahlen mehrerer Stationen und Schnittpunkt. Richtung, Winkel und Werte sind erfunden.</p></div>
 </div>
-<div class="cons-panel" role="tabpanel" id="p-ereignisse" aria-labelledby="t-ereignisse" hidden>
-<h3>Ereignisse</h3>
-<ul class="ops-log" aria-hidden="true"><li><b>E-21</b><span class="redact r3"></span></li><li><b>E-34</b><span class="redact r2"></span></li><li><b>E-47</b><span class="redact r3"></span></li><li><b>E-58</b><span class="redact r1"></span></li><li><b>E-63</b><span class="redact r2"></span></li></ul>
-<p class="ops-note">Ereignisprotokoll. Inhalt vollständig geschwärzt.</p>
+<div class="cons-panel cons-spektrum" role="tabpanel" id="p-spektrum" aria-labelledby="t-spektrum" hidden>
+<div class="spec-main" aria-hidden="true"><canvas data-sig="trace" width="320" height="90"></canvas><canvas data-sig="waterfall" width="160" height="120"></canvas></div>
+<div class="cons-side"><h3>Bandbelegung</h3><div class="heat-wrap" aria-hidden="true"><canvas data-sig="heat" width="192" height="96"></canvas></div>
+<p class="ops-note">Belegung der Bänder über einen Tag, oben das Spektrum, darunter der Wasserfall. Zufallsdaten, Frequenzachse entfernt.</p></div>
 </div>
+<div class="cons-panel cons-ereignisse" role="tabpanel" id="p-ereignisse" aria-labelledby="t-ereignisse" hidden>
+<div class="ev-main"><h3>Ereignisse</h3><ul class="ops-log ev-feed" data-feed aria-hidden="true"></ul></div>
+<div class="cons-side"><h3>Verlauf</h3><div class="tl-wrap" aria-hidden="true"><canvas data-sig="timeline" width="320" height="120"></canvas></div>
+<p class="ops-note">Ereignisprotokoll mit Zeitverlauf. Inhalt vollständig geschwärzt, Zeitangaben entfernt.</p></div>
 </div>
 </div>
 </div>
