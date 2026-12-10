@@ -489,3 +489,21 @@ code { font-family: var(--mono); font-size: 0.92em; background: var(--accent-sof
 .wiring-shot img { background: #fff; border: 1px solid var(--line); }
 @media (min-width: 900px) { .fx-nums { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 420px) { .fx-nums div { padding: 16px 14px; } .fx-nums span { font-size: 0.68rem; } }
+
+/* Überarbeitung: ruhiger, eckiger, ohne dekorative Effekte */
+.site-header { backdrop-filter: none; background: var(--bg); }
+.hero::before { display: none; }
+.hero .map-bg { z-index: -3; image-rendering: auto; }
+.progress, .alt-readout, .js .alt-readout { display: none !important; }
+.js .reveal { opacity: 1; transform: none; transition: none; }
+.tile, .card, .ex-panel, .demo-card, .tablewrap, .photo img, .gallery figure, .intern-card, .intern-state, .msg { border-radius: 2px; }
+.brand::before, .dc-shot img, dialog.lightbox img { border-radius: 0; }
+.chips li, .login, .lang { border-radius: 2px; }
+a.tile:hover, .demo-card:hover { transform: none; box-shadow: none; }
+.dc-shot { background: var(--ink); background-image: none; border-bottom: 1px solid var(--line); }
+.dc-shot img { box-shadow: none; border: 1px solid var(--line); }
+.hero-cap::before { content: ""; }
+.prod, .prod.argus, .prod.kairos { --prod: var(--accent); border-radius: 2px; }
+.prod::before { height: 1px; background: var(--line); }
+.prod-mark { border-radius: 0; width: 44px; height: 44px; background: transparent; color: var(--prod); border: 1px solid var(--prod); }
+@media (prefers-color-scheme: dark) { .prod.argus, .prod.kairos { --prod: var(--accent); } }
