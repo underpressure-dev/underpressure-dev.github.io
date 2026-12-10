@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>RF-Spektrum: semi-privates SDR-Netzwerk | Under Pressure</title>
+<meta name="description" content="Under Pressure baut ein semi-privates SDR-Netzwerk: mehrere eigene Empfangsstationen, die das Funkspektrum breitbandig erfassen und gemeinsam auswerten. Im Aufbau, Einzelheiten bleiben eingestuft.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b0e12">
+<link rel="canonical" href="https://underpressure.ch/rf-spektrum.html">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RF-Spektrum: semi-privates SDR-Netzwerk | Under Pressure">
+<meta property="og:description" content="Under Pressure baut ein semi-privates SDR-Netzwerk: mehrere eigene Empfangsstationen, die das Funkspektrum breitbandig erfassen und gemeinsam auswerten. Im Aufbau, Einzelheiten bleiben eingestuft.">
+<meta property="og:url" content="https://underpressure.ch/rf-spektrum.html">
+<meta property="og:image" content="https://underpressure.ch/assets/img/og.jpg">
+<meta property="og:locale" content="de_CH">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/css/style.css?v=fd58236c">
+<link rel="stylesheet" href="/assets/css/signal.css?v=5">
+<script src="/assets/js/main.js?v=78a8e4cc" defer></script>
+<script src="/assets/js/signal.js?v=4" defer></script>
+</head>
+<body class="ops">
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/" aria-label="Under Pressure, Startseite">Under Pressure</a>
+<nav class="nav-desktop" aria-label="Hauptnavigation">
+<ul><li><a href="/">Start</a></li><li><a href="/produkte.html">Produkte</a></li><li><a href="/software.html">Software</a></li><li><a href="/pentesting.html">Pentesting</a></li><li><a href="/demos/">Demos</a></li><li><a href="/fpv.html">Drohnen</a></li><li><a href="/aerospace.html">Aerospace</a></li><li><a href="/rf-spektrum.html" aria-current="page">RF-Spektrum</a></li><li><a href="/k705.html">U-Boote</a></li><li><a href="/unternehmen.html">Unternehmen</a></li><li><a href="/kontakt.html">Kontakt</a></li><li><a class="login" href="/intern/" title="Geschützter Kundenbereich">Login</a></li><li><a class="lang" href="/en/" hreflang="en" lang="en" title="English version">EN</a></li></ul>
+</nav>
+<details class="nav-mobile">
+<summary>Menü</summary>
+<nav aria-label="Hauptnavigation"><ul><li><a href="/">Start</a></li><li><a href="/produkte.html">Produkte</a></li><li><a href="/software.html">Software</a></li><li><a href="/pentesting.html">Pentesting</a></li><li><a href="/demos/">Demos</a></li><li><a href="/fpv.html">Drohnen</a></li><li><a href="/aerospace.html">Aerospace</a></li><li><a href="/rf-spektrum.html" aria-current="page">RF-Spektrum</a></li><li><a href="/k705.html">U-Boote</a></li><li><a href="/unternehmen.html">Unternehmen</a></li><li><a href="/kontakt.html">Kontakt</a></li><li><a href="/intern/">Kunden-Login</a></li><li><a href="/en/" hreflang="en" lang="en">English version</a></li></ul></nav>
+</details>
+</div>
+</header>
+<main id="main">
+<section class="ops-hero map-hero" id="top" aria-labelledby="h1">
+<canvas class="map-bg" data-sig="map" aria-hidden="true"></canvas>
+<div class="map-shade" aria-hidden="true"></div>
+<div class="wrap">
+<div class="map-copy">
+<p class="eyebrow">// Under Pressure &middot; RF-Spektrum</p>
+<h1 id="h1">Das Spektrum, vernetzt.</h1>
+<p class="lead">Wir bauen ein semi-privates SDR-Netzwerk: mehrere eigene Empfangsstationen, die das Funkspektrum breitbandig erfassen, an einer Stelle zusammenführen und gemeinsam auswerten. Nach unserer Einschätzung wohl das leistungsfähigste seiner Art in der Schweiz.</p>
+<ul class="ops-tags" aria-label="Eckpunkte"><li>SDR-Netzwerk</li><li>Semi-privat</li><li>Im Aufbau</li></ul>
+</div>
+</div>
+<div class="map-hud" aria-hidden="true"><span>LAGEBILD</span><span class="on">SIMULATION &middot; KEINE ECHTDATEN</span></div>
+<ul class="map-legend" aria-hidden="true"><li><i class="k-st"></i>Station</li><li><i class="k-ko"></i>Kontakt</li><li><i class="k-pi"></i>Empfangsereignis</li><li><i class="k-fx"></i>Peilung und Fix</li></ul>
+</section>
+<section class="ops-sec" id="netz" aria-labelledby="h-netz">
+<div class="wrap ops-cols">
+<div><span class="sec-num" aria-hidden="true">01</span><h2 id="h-netz">Das Netzwerk</h2><p class="ops-quote">Eine Station sieht einen Ausschnitt. Ein Netz sieht das Muster.</p></div>
+<div>
+<p class="lead">Das Funkspektrum ist eine unsichtbare Landschaft. Sie ist dicht bevölkert, dauernd in Bewegung und für das Auge vollkommen leer. Wer sie sehen will, braucht Empfänger, die genug hören, Rechner, die genug verstehen, und Geduld, die genug lang dauert.</p>
+<p>Ein Software Defined Radio ist ein Funkempfänger, dessen Verhalten in Software liegt statt in Bauteilen. Dasselbe Gerät hört, je nach Programm, ganz Verschiedenes. Das macht es zum idealen Baustein für ein Netz, das sich weiterentwickeln soll.</p>
+<p>Semi-privat heisst: kein öffentlicher Dienst und kein Einzelgerät, sondern ein selbst gebauter, privat betriebener Verbund von Stationen. Eigene Hardware, eigener Code, eigene Auswertung. Entscheidend ist das Zusammenspiel: Was eine Station allein nicht sicher erkennt, ergibt im Verbund ein Bild.</p>
+</div>
+</div>
+</section>
+<section class="ops-sec alt2" id="karte" aria-labelledby="h-karte">
+<div class="wrap ops-cols">
+<div><span class="sec-num" aria-hidden="true">02</span><h2 id="h-karte">Das Lagebild lesen</h2><p class="lead">Oben die Karte unseres Leitstands, hier als Schema nachgebaut: erfundenes Gelände, erfundene Stationen, erzeugte Bewegung. Die Elemente sind echt, die Daten nicht.</p></div>
+<ul class="ops-list">
+<li><span>Stationen mit Reichweitenringen</span><span class="ops-st on">Knoten</span></li>
+<li><span>Pings: jedes Signal, das eine Station erfasst</span><span class="ops-st on">Ereignis</span></li>
+<li><span>Spuren der Kontakte über die Zeit</span><span class="ops-st on">Verlauf</span></li>
+<li><span>Peilstrahlen zweier Stationen auf ein Ziel</span><span class="ops-st on">Peilung</span></li>
+<li><span>Schnittpunkt der Strahlen als Fix</span><span class="ops-st on">Fix</span></li>
+<li><span>Verbindungen zwischen den Stationen</span><span class="ops-st">Link</span></li>
+</ul>
+</div>
+</section>
+<section class="ops-sec" id="potenzial" aria-labelledby="h-potenzial">
+<div class="wrap">
+<span class="sec-num" aria-hidden="true">03</span><h2 id="h-potenzial">Potenzial</h2>
+<p class="lead">Was ein solcher Verbund leisten kann. Wo wir heute stehen, steht im Abschnitt Stand.</p>
+<div class="ops-grid mt34">
+<div class="ops-cell"><span class="code">P-01</span><h3>Reichweite im Verbund</h3><p>Stationen an verschiedenen, auch erhöhten Standorten sehen, was eine einzelne hinter dem Gelände verpasst. Aus vielen kleinen Sichtfeldern wird ein grosses.</p></div>
+<div class="ops-cell"><span class="code">P-02</span><h3>Breitband, rund um die Uhr</h3><p>Grosse Teile des Spektrums gleichzeitig. Die Belegung der Bänder wird über Tage und Wochen zur Statistik, aus der man Gewohnheiten ablesen kann.</p></div>
+<div class="ops-cell"><span class="code">P-03</span><h3>Ortung aus Zeitunterschieden</h3><p>Dasselbe Signal erreicht verschiedene Stationen zu leicht verschiedenen Zeiten. Aus den Differenzen lässt sich die Quelle eingrenzen, auch ohne dass sie ihre Position verrät.</p></div>
+<div class="ops-cell"><span class="code">P-04</span><h3>Peilung</h3><p>Richtungen mehrerer Stationen schneiden sich. Je länger die Abstände zwischen den Stationen, desto schärfer der Schnitt.</p></div>
+<div class="ops-cell"><span class="code">P-05</span><h3>Ereigniserkennung</h3><p>Ungewöhnliches fällt auf: neue Signale, Lücken, Muster, die sich ändern. Das System meldet, der Mensch beurteilt.</p></div>
+<div class="ops-cell"><span class="code">P-06</span><h3>Skalierbarkeit</h3><p>Jede weitere Station macht das Netz genauer und robuster. Der Aufbau ist modular gedacht, vom einzelnen Knoten bis zum ausgedehnten Netz.</p></div>
+</div>
+</div>
+</section>
+<section class="ops-sec alt2" id="zukunft" aria-labelledby="h-zukunft">
+<div class="wrap">
+<span class="sec-num" aria-hidden="true">04</span><h2 id="h-zukunft">Was möglich wäre</h2>
+<p class="lead">Ein Blick nach vorn. Das sind Ideen und Ziele, keine Leistungen, die heute laufen.</p>
+<div class="ops-vision mt34">
+<article><span class="code">V-01</span><h3>Das Spektrum als Archiv</h3><p>Nicht nur beobachten, sondern aufbewahren: das Spektrum über lange Zeit festhalten und später noch einmal abspielen. Wer eine Frage erst morgen stellt, könnte sie an den gestrigen Himmel richten. Eine Zeitmaschine für den Funkraum.</p></article>
+<article><span class="code">V-02</span><h3>Ein Netz, das seinen Alltag kennt</h3><p>Wenn über Wochen genug Daten zusammenkommen, lernt das System, was normal ist. Abweichungen müssen dann nicht mehr von Hand gesucht werden. Sie fallen von selbst auf, mit einer Begründung, warum.</p></article>
+<article><span class="code">V-03</span><h3>Ausbreitung sichtbar machen</h3><p>Funkwellen laufen nicht überall gleich weit. Wetter, Tageszeit und die Hochatmosphäre verändern Reichweiten laufend. Ein Netz, das sich selbst abhört, könnte diese Veränderungen als Karte zeigen, fast in Echtzeit.</p></article>
+<article><span class="code">V-04</span><h3>Störungen finden</h3><p>Ein defektes Netzteil, ein falsch abgestrahltes Gerät, ein Störer: Quellen, die niemand sucht, aber alle spüren. Mit Peilung aus mehreren Richtungen liessen sie sich aufspüren und benennen.</p></article>
+<article><span class="code">V-05</span><h3>Eine gemeinsame Uhr</h3><p>Je genauer alle Stationen dieselbe Zeit teilen, desto feiner wird die Ortung aus Zeitunterschieden. Eine präzise gemeinsame Zeitbasis ist deshalb ein eigenes Ziel und der Schlüssel zu vielem anderen.</p></article>
+<article><span class="code">V-06</span><h3>Stationen, die sich bewegen</h3><p>Ein Knoten im Fahrzeug, im Rucksack oder irgendwo, wo es sonst keine Technik gibt. Das Netz bekäme bewegliche Augen und Ohren und könnte Lücken dort schliessen, wo es gerade darauf ankommt.</p></article>
+<article><span class="code">V-07</span><h3>Muster erkennen lernen</h3><p>Jedes Gerät hat einen Charakter, eine Art zu senden. Mit genug Beispielen lernt eine Auswertung, solche Handschriften wiederzuerkennen und zu sortieren, so wie ein geübtes Ohr einen Funkspruch erkennt, bevor es das Wort versteht.</p></article>
+<article><span class="code">V-08</span><h3>Wissen teilen</h3><p>Ein Netz dieser Art erzeugt Daten, die auch für andere interessant wären: Funkamateure, Schulen, Forschung. Ob und in welcher Form wir davon etwas teilen, entscheiden wir, wenn das Netz steht.</p></article>
+</div>
+</div>
+</section>
+<section class="ops-sec" id="stationsnetz" aria-labelledby="h-stationsnetz">
+<div class="wrap ops-cols">
+<div><span class="sec-num" aria-hidden="true">05</span><h2 id="h-stationsnetz">Stationsnetz</h2><p class="lead">Mehrere Stationen, ein gemeinsames Lagebild. Die Tabelle zeigt das Prinzip, nicht unser Netz.</p></div>
+<div>
+<table class="ops-table"><caption class="ops-note">Kennungen und Regionen sind bewusst verändert. Auch die Zahl der Stationen entspricht nicht der tatsächlichen.</caption>
+<thead><tr><th scope="col">Kennung</th><th scope="col">Region</th><th scope="col">Rolle</th></tr></thead>
+<tbody><tr><th scope="row">ST-A</th><td>Ostschweiz</td><td>Knoten</td></tr><tr><th scope="row">ST-B</th><td>Bündner Alpen</td><td>Aussenposten</td></tr><tr><th scope="row">ST-C</th><td>Tessin</td><td>Aussenposten</td></tr><tr><th scope="row">ST-D</th><td>Genferseeraum</td><td>Aussenposten</td></tr></tbody></table>
+</div>
+</div>
+</section>
+<section class="ops-sec alt2" id="konsole" aria-labelledby="h-konsole">
+<div class="wrap">
+<span class="sec-num" aria-hidden="true">06</span><h2 id="h-konsole">Die Konsole</h2>
+<p class="lead">Neben der Karte die Instrumente: Wasserfall, Spektrum und Bandbelegung. Alle Anzeigen sind simuliert, mit erzeugten Zufallsdaten. Es sind keine Aufnahmen eines laufenden Systems.</p>
+<div class="ops-console mt34" aria-hidden="true">
+<div class="ops-panel tall" data-t="Wasserfall" data-s="SIMULATION"><canvas data-sig="waterfall" width="160" height="120"></canvas></div>
+<div class="ops-stack">
+<div class="ops-panel" data-t="Spektrum" data-s="SIMULATION"><canvas data-sig="trace" width="320" height="90"></canvas></div>
+<div class="ops-panel" data-t="Bandbelegung" data-s="SIMULATION"><canvas data-sig="bars" width="160" height="40"></canvas></div>
+<div class="ops-panel" data-t="Ereignisse" data-s="GESCHWÄRZT"><ul class="ops-log"><li><b>EREIGNIS</b><span class="redact r3"></span></li><li><b>QUELLE</b><span class="redact r1"></span></li><li><b>STATION</b><span class="redact r2"></span></li><li><b>STATUS</b><span class="redact r1"></span></li></ul></div>
+</div>
+</div>
+</div>
+</section>
+<section class="ops-sec" id="stand" aria-labelledby="h-stand">
+<div class="wrap ops-cols">
+<div><span class="sec-num" aria-hidden="true">07</span><h2 id="h-stand">Stand</h2><p class="lead">Im Aufbau. Die Auswertung und die Konsole stehen weitgehend, sie laufen zurzeit mit simulierten Daten. Die Stationen gehen schrittweise in den Livebetrieb.</p></div>
+<ul class="ops-list">
+<li><span>Konsole und Auswertung</span><span class="ops-st on">Weit fortgeschritten</span></li>
+<li><span>Erste Stationen</span><span class="ops-st on">In Arbeit</span></li>
+<li><span>Verbund mit langen Abständen</span><span class="ops-st">Geplant</span></li>
+<li><span>Weiterer Ausbau des Netzes</span><span class="ops-st">Geplant</span></li>
+</ul>
+</div>
+</section>
+<section class="ops-sec alt2" id="rahmen" aria-labelledby="h-rahmen">
+<div class="wrap ops-cols">
+<div><span class="sec-num" aria-hidden="true">08</span><h2 id="h-rahmen">Rahmen und Diskretion</h2></div>
+<div>
+<p class="lead">Ein sauberes Projekt: Wir empfangen nur dort, wo es erlaubt ist, und wir entschlüsseln keine fremden Signale. Inhalte von Gesprächen werden nicht aufgezeichnet. Eigene Funkverbindungen betreiben wir im zulässigen Rahmen und gegen Fälschung gesichert.</p>
+<p>Standorte, Stückzahlen und Technik im Einzelnen bleiben eingestuft. Standortangaben auf dieser Seite sind unscharf und teils verändert.</p>
+<p><a class="sig-more" href="/kontakt.html">Kontakt aufnehmen</a></p>
+</div>
+</div>
+</section>
+</main>
+<section class="cta-band" aria-labelledby="h-cta">
+<div class="wrap">
+<p class="eyebrow">Nächster Schritt</p>
+<h2 id="h-cta">Sprechen wir über Ihr Projekt.</h2>
+<p>Beschreiben Sie uns in ein paar Sätzen, worum es geht. Sie erhalten eine ehrliche Einschätzung und eine Offerte, ohne Folgekosten.</p>
+<div class="cta"><a class="btn primary" href="/kontakt.html">Projekt anfragen</a><a class="btn" href="tel:+41779217136">+41 77 921 71 36</a></div>
+</div>
+</section>
+<footer class="site-footer">
+<div class="wrap foot-grid">
+<div>
+<p class="foot-brand">Under Pressure</p>
+<p>Software für Unternehmen in der Schweiz: die Produkte ARGUS und KAIROS, Websites, Web-Apps und Betriebssoftware. Sitz in Luzern.</p>
+</div>
+<div><p class="foot-h">Seiten</p><ul><li><a href="/">Start</a></li><li><a href="/produkte.html">Produkte</a></li><li><a href="/software.html">Software</a></li><li><a href="/pentesting.html">Pentesting</a></li><li><a href="/demos/">Demos</a></li><li><a href="/fpv.html">Drohnen</a></li><li><a href="/aerospace.html">Aerospace</a></li><li><a href="/rf-spektrum.html">RF-Spektrum</a></li><li><a href="/k705.html">U-Boote</a></li><li><a href="/unternehmen.html">Unternehmen</a></li><li><a href="/kontakt.html">Kontakt</a></li></ul></div>
+<div><p class="foot-h">Kontakt</p><ul><li><a href="tel:+41779217136">+41 77 921 71 36</a></li><li><a href="mailto:info@underpressure.ch">info@underpressure.ch</a></li><li>Luzern, Schweiz</li><li><a href="/intern/">Kunden-Login</a></li></ul></div>
+</div>
+<div class="wrap foot-base">
+<span>&copy; 2026 Under Pressure</span>
+<span><a href="/impressum.html">Impressum</a> &middot; <a href="/datenschutz.html">Datenschutz</a></span>
+</div>
+</footer>
+<div class="alt-readout" aria-hidden="true">Höhe <b id="alt-value">0</b> m</div>
+</body>
+</html>
