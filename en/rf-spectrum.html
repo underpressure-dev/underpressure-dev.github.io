@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>RF spectrum: semi-private SDR network | Under Pressure</title>
+<meta name="description" content="Under Pressure has built a semi-private SDR network: several of its own receiving stations that capture the radio spectrum across a wide band and analyse it jointly. Details stay classified.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b0e12">
+<link rel="canonical" href="https://underpressure.ch/en/rf-spectrum.html">
+<link rel="alternate" hreflang="en" href="https://underpressure.ch/en/rf-spectrum.html">
+<link rel="alternate" hreflang="de" href="https://underpressure.ch/rf-spektrum.html">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RF spectrum: semi-private SDR network | Under Pressure">
+<meta property="og:description" content="Under Pressure has built a semi-private SDR network: several of its own receiving stations that capture the radio spectrum across a wide band and analyse it jointly. Details stay classified.">
+<meta property="og:url" content="https://underpressure.ch/en/">
+<meta property="og:image" content="https://underpressure.ch/assets/img/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/css/style.css?v=2f39352e">
+<link rel="stylesheet" href="/assets/css/signal.css?v=11">
+<script src="/assets/js/main.js?v=78a8e4cc" defer></script>
+<script src="/assets/js/signal.js?v=11" defer></script>
+</head>
+<body class="ops">
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/en/" aria-label="Under Pressure, Home">Under Pressure</a>
+<nav class="nav-desktop" aria-label="Main navigation">
+<ul><li><a href="/en/">Home</a></li><li><a href="/en/products.html">Products</a></li><li><a href="/en/software.html">Software</a></li><li><a href="/en/pentesting.html">Pentesting</a></li><li><a href="/en/demos/">Demos</a></li><li><a href="/en/fpv.html">Drones</a></li><li><a href="/en/aerospace.html">Aerospace</a></li><li><a href="/en/rf-spectrum.html" aria-current="page">RF Spectrum</a></li><li><a href="/en/k705.html">Submarines</a></li><li><a href="/en/about.html">Company</a></li><li><a href="/en/contact.html">Contact</a></li><li><a class="login" href="/intern/" title="Protected client area">Login</a></li><li><a class="lang" href="/" hreflang="de" lang="de" title="Deutsche Version">DE</a></li></ul>
+</nav>
+<details class="nav-mobile">
+<summary>Menu</summary>
+<nav aria-label="Main navigation"><ul><li><a href="/en/">Home</a></li><li><a href="/en/products.html">Products</a></li><li><a href="/en/software.html">Software</a></li><li><a href="/en/pentesting.html">Pentesting</a></li><li><a href="/en/demos/">Demos</a></li><li><a href="/en/fpv.html">Drones</a></li><li><a href="/en/aerospace.html">Aerospace</a></li><li><a href="/en/rf-spectrum.html" aria-current="page">RF Spectrum</a></li><li><a href="/en/k705.html">Submarines</a></li><li><a href="/en/about.html">Company</a></li><li><a href="/en/contact.html">Contact</a></li><li><a href="/intern/">Client login</a></li><li><a href="/" hreflang="de" lang="de">Deutsche Version</a></li></ul></nav>
+</details>
+</div>
+</header>
+<main id="main">
+<section class="ops-hero map-hero" id="top" aria-labelledby="h1">
+<canvas class="map-bg" data-sig="map" aria-hidden="true"></canvas>
+<div class="map-shade" aria-hidden="true"></div>
+<div class="wrap">
+<div class="map-copy">
+<p class="eyebrow">// Under Pressure &middot; RF spectrum</p>
+<h1 id="h1">The spectrum, networked.</h1>
+<p class="lead">We have built a semi-private SDR network: several of our own receiving stations that capture the radio spectrum across a wide band, bring it together in one place and analyse it jointly. In our assessment probably the most capable of its kind in Switzerland.</p>
+<ul class="ops-tags" aria-label="Key points"><li>SDR network</li><li>Semi-private</li><li>Under construction</li></ul>
+</div>
+</div>
+<div class="map-hud" aria-hidden="true"><span>SITUATION PICTURE</span><span class="on">SIMULATION &middot; NO REAL DATA</span></div>
+<ul class="map-legend" aria-hidden="true"><li><i class="k-st"></i>Station</li><li><i class="k-ko"></i>Contact</li><li><i class="k-pi"></i>Reception event</li><li><i class="k-fx"></i>Bearing and fix</li></ul>
+</section>
+<section class="ops-sec" id="network" aria-labelledby="h-net">
+<div class="wrap ops-cols">
+<div><span class="sec-num" aria-hidden="true">01</span><h2 id="h-net">The network</h2><p class="ops-quote">One station sees a slice. A network sees the pattern.</p></div>
+<div>
+<p class="lead">The radio spectrum is an invisible landscape. It is densely populated, constantly moving and completely empty to the eye. To see it you need receivers that hear enough, computers that understand enough and patience that lasts long enough.</p>
+<p>A software defined radio is a receiver whose behaviour lives in software instead of components. The same device hears very different things depending on the program. That makes it the ideal building block for a network that is meant to keep evolving.</p>
+<p>Semi-private means: not a public service and not a single device, but a self-built, privately operated group of stations. Our own hardware, our own code, our own analysis. What counts is the interplay: what one station cannot reliably detect on its own becomes a picture in the network.</p>
+</div>
+</div>
+</section>
+<section class="ops-sec alt2" id="map" aria-labelledby="h-map">
+<div class="wrap ops-cols">
+<div><span class="sec-num" aria-hidden="true">02</span><h2 id="h-map">Reading the situation picture</h2><p class="lead">Above, the map: real relief of Switzerland, but invented stations and generated movement. The elements of the display are real, the data is not. Relief: Federal Office of Topography swisstopo.</p></div>
+<ul class="ops-list">
+<li><span>Stations with range rings</span><span class="ops-st on">Node</span></li>
+<li><span>Pings: every signal a station picks up</span><span class="ops-st on">Event</span></li>
+<li><span>Tracks of contacts over time</span><span class="ops-st on">History</span></li>
+<li><span>Bearing lines from two stations onto a target</span><span class="ops-st on">Bearing</span></li>
+<li><span>Intersection of the lines as a fix</span><span class="ops-st on">Fix</span></li>
+<li><span>Links between the stations</span><span class="ops-st">Link</span></li>
+</ul>
+</div>
+</section>
+<section class="ops-sec" id="potential" aria-labelledby="h-pot">
+<div class="wrap">
+<span class="sec-num" aria-hidden="true">03</span><h2 id="h-pot">Potential</h2>
+<p class="lead">What a network like this can do.</p>
+<div class="ops-grid mt34">
+<div class="ops-cell"><span class="code">P-01</span><h3>Range through the network</h3><p>Stations at different, also elevated, sites see what a single one misses behind the terrain. Many small fields of view add up to a large one.</p></div>
+<div class="ops-cell"><span class="code">P-02</span><h3>Wideband, around the clock</h3><p>Large parts of the spectrum at once. Band occupancy turns into statistics over days and weeks, from which habits can be read.</p></div>
+<div class="ops-cell"><span class="code">P-03</span><h3>Location from time differences</h3><p>The same signal reaches different stations at slightly different times. The differences narrow down the source, even when it does not give away its position.</p></div>
+<div class="ops-cell"><span class="code">P-04</span><h3>Direction finding</h3><p>Bearings from several stations intersect. The longer the distances between stations, the sharper the result.</p></div>
+<div class="ops-cell"><span class="code">P-05</span><h3>Event detection</h3><p>The unusual stands out: new signals, gaps, patterns that change. The system reports, a person judges.</p></div>
+<div class="ops-cell"><span class="code">P-06</span><h3>Scalability</h3><p>Every additional station makes the network more precise and more robust. The design is modular, from a single node to an extended network.</p></div>
+</div>
+</div>
+</section>
+<section class="ops-sec alt2" id="future" aria-labelledby="h-future">
+<div class="wrap">
+<span class="sec-num" aria-hidden="true">04</span><h2 id="h-future">What would be possible</h2>
+<p class="lead">A look ahead. These are ideas and goals, not capabilities that run today.</p>
+<div class="ops-vision mt34">
+<article><span class="code">V-01</span><h3>The spectrum as an archive</h3><p>Not just observing but keeping: record the spectrum over a long time and replay it later. Whoever asks a question tomorrow could put it to yesterday's sky. A time machine for the radio space.</p></article>
+<article><span class="code">V-02</span><h3>A network that knows its everyday</h3><p>Once enough data has accumulated over weeks, the system learns what is normal. Deviations no longer have to be searched for by hand. They stand out by themselves, with a reason why.</p></article>
+<article><span class="code">V-03</span><h3>Making propagation visible</h3><p>Radio waves do not travel equally far everywhere. Weather, time of day and the upper atmosphere change ranges all the time. A network that listens to itself could show these changes as a map, almost in real time.</p></article>
+<article><span class="code">V-04</span><h3>Finding interference</h3><p>A faulty power supply, a badly radiating device, a jammer: sources nobody looks for but everybody feels. With bearings from several directions they could be tracked down and named.</p></article>
+<article><span class="code">V-05</span><h3>A shared clock</h3><p>The more precisely all stations share the same time, the finer the location from time differences becomes. A precise common time base is therefore a goal of its own and the key to much else.</p></article>
+<article><span class="code">V-06</span><h3>Stations that move</h3><p>A node in a vehicle, in a backpack, or anywhere there is otherwise no technology. The network would get mobile eyes and ears and could close gaps where it matters.</p></article>
+<article><span class="code">V-07</span><h3>Learning to recognise patterns</h3><p>Every device has a character, a way of transmitting. With enough examples an analysis learns to recognise and sort such handwriting, the way a trained ear recognises a radio call before it understands the word.</p></article>
+<article><span class="code">V-08</span><h3>Sharing knowledge</h3><p>A network like this produces data that would also interest others: radio amateurs, schools, research. Whether and in what form we share any of it, we will decide once the network stands.</p></article>
+</div>
+</div>
+</section>
+<section class="ops-sec" id="stations" aria-labelledby="h-st">
+<div class="wrap ops-cols">
+<div><span class="sec-num" aria-hidden="true">05</span><h2 id="h-st">Station network</h2><p class="lead">Several stations, one shared picture. The table shows the principle, not our network.</p></div>
+<div>
+<table class="ops-table"><caption class="ops-note">Identifiers and regions are deliberately altered. The number of stations does not match the real one either.</caption>
+<thead><tr><th scope="col">Identifier</th><th scope="col">Region</th><th scope="col">Role</th></tr></thead>
+<tbody><tr><th scope="row">ST-A</th><td>Eastern Switzerland</td><td>Node</td></tr><tr><th scope="row">ST-B</th><td>Grisons Alps</td><td>Outpost</td></tr><tr><th scope="row">ST-C</th><td>Ticino</td><td>Outpost</td></tr><tr><th scope="row">ST-D</th><td>Lake Geneva area</td><td>Outpost</td></tr></tbody></table>
+</div>
+</div>
+</section>
+<section class="ops-sec alt2" id="console" aria-labelledby="h-con">
+<div class="wrap">
+<span class="sec-num" aria-hidden="true">06</span><h2 id="h-con">The control room</h2>
+<p class="lead">This is how the operator interface feels, in a deliberately altered version: invented data, blacked-out fields, no real names. It shows the style of presentation, not the state or design of our system.</p>
+<div class="cons mt34">
+<div class="cons-bar" aria-hidden="true"><span class="cons-id">CONTROL ROOM <span class="redact r2"></span></span><span class="cons-chip warn">SIM</span><span class="cons-chip">RX ACTIVE</span><span class="cons-chip">LINK READY</span><span class="cons-clock"><span class="redact r1"></span></span></div>
+<div class="cons-tabs" role="tablist" aria-label="Views of the control room, simulated">
+<button type="button" role="tab" id="t-lage" aria-controls="p-lage" aria-selected="true">01 Situation</button>
+<button type="button" role="tab" id="t-betrieb" aria-controls="p-betrieb" aria-selected="false" tabindex="-1">02 Operation</button>
+<button type="button" role="tab" id="t-peilung" aria-controls="p-peilung" aria-selected="false" tabindex="-1">03 Bearing</button>
+<button type="button" role="tab" id="t-spektrum" aria-controls="p-spektrum" aria-selected="false" tabindex="-1">04 Spectrum</button>
+<button type="button" role="tab" id="t-ereignisse" aria-controls="p-ereignisse" aria-selected="false" tabindex="-1">05 Events</button>
+</div>
+<div class="cons-body">
+<div class="cons-panel cons-lage" role="tabpanel" id="p-lage" aria-labelledby="t-lage">
+<div class="cons-map" aria-hidden="true"><canvas data-sig="map" class="map-cons"></canvas><span class="cons-tag">MAP &middot; STATIONS INVENTED</span></div>
+<div class="cons-side"><h3>Situation</h3>
+<ul class="cons-list" aria-hidden="true"><li><b>K-14</b><span class="redact r1"></span><i class="lv m"></i></li><li><b>K-27</b><span class="redact r2"></span><i class="lv l"></i></li><li><b>K-31</b><span class="redact r1"></span><i class="lv h"></i></li><li><b>K-46</b><span class="redact r3"></span><i class="lv m"></i></li><li><b>K-52</b><span class="redact r2"></span><i class="lv l"></i></li></ul>
+<p class="ops-note">Contacts with identifier, class and quality. Classes and values are blacked out.</p></div>
+</div>
+<div class="cons-panel cons-betrieb" role="tabpanel" id="p-betrieb" aria-labelledby="t-betrieb" hidden>
+<div class="rx-grid" aria-hidden="true">
+<div class="rx"><h3>Receiver A</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Active</span></div>
+<div class="rx"><h3>Receiver B</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Active</span></div>
+<div class="rx"><h3>Receiver C</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st wait">Waiting</span></div>
+<div class="rx"><h3>Receiver D</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Active</span></div>
+</div>
+<p class="ops-note">Allocation of the receivers and hardware temperature. All values are invented, the scales removed.</p>
+</div>
+<div class="cons-panel cons-peilung" role="tabpanel" id="p-peilung" aria-labelledby="t-peilung" hidden>
+<div class="polar-wrap" aria-hidden="true"><canvas data-sig="polar" width="360" height="360"></canvas></div>
+<div class="cons-side"><h3>Bearing</h3>
+<ul class="cons-bars" aria-hidden="true"><li><span>Quality</span><i class="bar b1"></i></li><li><span>Baseline</span><i class="bar b4"></i></li><li><span>Spread</span><i class="bar b3"></i></li></ul>
+<p class="ops-note">All-round display with bearing lines from several stations and their intersection. Direction, angles and values are invented.</p></div>
+</div>
+<div class="cons-panel cons-spektrum" role="tabpanel" id="p-spektrum" aria-labelledby="t-spektrum" hidden>
+<div class="spec-main" aria-hidden="true"><canvas data-sig="trace" width="320" height="90"></canvas><canvas data-sig="waterfall" width="160" height="120"></canvas></div>
+<div class="cons-side"><h3>Band occupancy</h3><div class="heat-wrap" aria-hidden="true"><canvas data-sig="heat" width="192" height="96"></canvas></div>
+<p class="ops-note">Band occupancy over one day, the spectrum above, the waterfall below. Random data, frequency axis removed.</p></div>
+</div>
+<div class="cons-panel cons-ereignisse" role="tabpanel" id="p-ereignisse" aria-labelledby="t-ereignisse" hidden>
+<div class="ev-main"><h3>Events</h3><ul class="ops-log ev-feed" data-feed aria-hidden="true"></ul></div>
+<div class="cons-side"><h3>History</h3><div class="tl-wrap" aria-hidden="true"><canvas data-sig="timeline" width="320" height="120"></canvas></div>
+<p class="ops-note">Event log with timeline. Content fully blacked out, times removed.</p></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="ops-sec" id="framework" aria-labelledby="h-fw">
+<div class="wrap ops-cols">
+<div><span class="sec-num" aria-hidden="true">07</span><h2 id="h-fw">Framework and discretion</h2></div>
+<div>
+<p class="lead">A clean project: we only receive where it is permitted, and we do not decrypt other people's signals. The content of conversations is not recorded. We run our own radio links within the permitted framework and secured against forgery.</p>
+<p>Locations, quantities and technical details stay classified. Location information on this page is blurred and partly altered.</p>
+<p><a class="sig-more" href="/en/contact.html">Get in touch</a></p>
+</div>
+</div>
+</section>
+</main>
+<section class="cta-band" aria-labelledby="h-cta">
+<div class="wrap">
+<p class="eyebrow">Next step</p>
+<h2 id="h-cta">Let&#x27;s talk about your project.</h2>
+<p>Tell us in a few sentences what it is about. You get an honest assessment and a quote, with no follow-up costs.</p>
+<div class="cta"><a class="btn primary" href="/en/contact.html">Request a project</a><a class="btn" href="tel:+41779217136">+41 77 921 71 36</a></div>
+</div>
+</section>
+<footer class="site-footer">
+<div class="wrap foot-grid">
+<div>
+<p class="foot-brand">Under Pressure</p>
+<p>Software for companies in Switzerland: the products ARGUS and KAIROS, websites, web apps and business software. Based in Lucerne.</p>
+</div>
+<div><p class="foot-h">Pages</p><ul><li><a href="/en/">Home</a></li><li><a href="/en/products.html">Products</a></li><li><a href="/en/software.html">Software</a></li><li><a href="/en/pentesting.html">Pentesting</a></li><li><a href="/en/demos/">Demos</a></li><li><a href="/en/fpv.html">Drones</a></li><li><a href="/en/aerospace.html">Aerospace</a></li><li><a href="/en/rf-spectrum.html">RF Spectrum</a></li><li><a href="/en/k705.html">Submarines</a></li><li><a href="/en/about.html">Company</a></li><li><a href="/en/contact.html">Contact</a></li></ul></div>
+<div><p class="foot-h">Contact</p><ul><li><a href="tel:+41779217136">+41 77 921 71 36</a></li><li><a href="mailto:info@underpressure.ch">info@underpressure.ch</a></li><li>Lucerne, Switzerland</li><li><a href="/intern/">Client login</a></li></ul></div>
+</div>
+<div class="wrap foot-base">
+<span>&copy; 2026 Under Pressure</span>
+<span><a href="/en/imprint.html">Imprint</a> &middot; <a href="/en/privacy.html">Privacy</a></span>
+</div>
+</footer>
+<div class="alt-readout" aria-hidden="true">Alt <b id="alt-value">0</b> m</div>
+</body>
+</html>

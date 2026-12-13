@@ -153,7 +153,7 @@ function step(t){x.fillStyle='#05070a';x.fillRect(0,0,W,H);
 x.strokeStyle='#1a232a';x.lineWidth=1;[1,.66,.33].forEach(function(f){x.beginPath();x.arc(cx,cy,R0*f,0,6.2832);x.stroke()});
 for(var d=0;d<360;d+=5){var a=d/360*6.2832-1.5708,l=d%30===0?12:5;x.strokeStyle=d%30===0?'#3a5a50':'#1f2a32';x.beginPath();x.moveTo(cx+Math.cos(a)*(R0+2),cy+Math.sin(a)*(R0+2));x.lineTo(cx+Math.cos(a)*(R0+2+l),cy+Math.sin(a)*(R0+2+l));x.stroke()}
 x.strokeStyle='#141a20';x.beginPath();x.moveTo(cx,cy-R0);x.lineTo(cx,cy+R0);x.moveTo(cx-R0,cy);x.lineTo(cx+R0,cy);x.stroke();
-x.fillStyle='#6f7c86';x.font='10px ui-monospace,Consolas,monospace';x.fillText('N',cx-3,12);x.fillText('S',cx-3,H-3);x.fillText('O',W-10,cy+3);x.fillText('W',2,cy+3);
+x.fillStyle='#6f7c86';x.font='10px ui-monospace,Consolas,monospace';x.fillText('N',cx-3,12);x.fillText('S',cx-3,H-3);x.fillText(document.documentElement.lang==='en'?'E':'O',W-10,cy+3);x.fillText('W',2,cy+3);
 sw+=.03;for(var k=0;k<34;k++){var aa=sw-k*.03;x.strokeStyle='rgba(79,217,142,'+(.34*(1-k/34))+')';x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(aa)*R0,cy+Math.sin(aa)*R0);x.stroke()}
 tg.forEach(function(g){g.a+=g.da;var d=((sw-g.a)%6.2832+6.2832)%6.2832;if(d<.06)g.lit=1;g.lit*=.985;var px=cx+Math.cos(g.a)*R0*g.r,py=cy+Math.sin(g.a)*R0*g.r;
 x.fillStyle='rgba(255,196,110,'+(.25+g.lit*.75)+')';x.fillRect(px-2.5,py-2.5,6,6);x.strokeStyle='rgba(255,196,110,'+(g.lit*.7)+')';x.beginPath();x.arc(px,py,5+(1-g.lit)*14,0,6.2832);x.stroke()});
@@ -179,7 +179,7 @@ ev.forEach(function(e){e.x-=.7;x.strokeStyle=e.a?'#ffc46e':'#4fd98e';x.beginPath
 ev=ev.filter(function(e){return e.x>-4});if(t-last>900&&Math.random()<.6){last=t;ev.push({x:W+2,h:12+Math.random()*70,a:Math.random()>.8})}}
 step(0);return step}
 function feed(ul){
-var tags=['SIGNAL NEU','BELEGUNG','MUSTER','LÜCKE','LINK','PEILUNG','ABGLEICH'],ws=['r1','r2','r3'];
+var tags=document.documentElement.lang==='en'?['NEW SIGNAL','OCCUPANCY','PATTERN','GAP','LINK','BEARING','MATCH']:['SIGNAL NEU','BELEGUNG','MUSTER','LÜCKE','LINK','PEILUNG','ABGLEICH'],ws=['r1','r2','r3'];
 function add(){var li=document.createElement('li'),b=document.createElement('b'),sp=document.createElement('span'),rd=document.createElement('span');
 b.textContent='E-'+(10+Math.floor(Math.random()*89));sp.className='tag';sp.textContent=tags[Math.floor(Math.random()*tags.length)];rd.className='redact '+ws[Math.floor(Math.random()*3)];
 li.appendChild(b);li.appendChild(sp);li.appendChild(rd);ul.appendChild(li);while(ul.children.length>11)ul.removeChild(ul.firstChild)}
