@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>RF-Spektrum: semi-privates SDR-Netzwerk | Under Pressure</title>
-<meta name="description" content="Under Pressure hat ein semi-privates SDR-Netzwerk gebaut: mehrere eigene Empfangsstationen, die das Funkspektrum breitbandig erfassen und gemeinsam auswerten. Im Aufbau, Einzelheiten bleiben eingestuft.">
+<title>RF-Spektrum: SDR-Empfangsnetz im Aufbau | Under Pressure</title>
+<meta name="description" content="Under Pressure baut ein eigenes, passives Funk-Empfangsnetz auf Basis von Software Defined Radios: selbst gebaute Stationen, eigene Software, eigene Darstellung. Eine Station läuft, der Ausbau ist in Arbeit.">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0e12">
 <link rel="canonical" href="https://underpressure.ch/rf-spektrum.html">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RF-Spektrum: semi-privates SDR-Netzwerk | Under Pressure">
-<meta property="og:description" content="Under Pressure hat ein semi-privates SDR-Netzwerk gebaut: mehrere eigene Empfangsstationen, die das Funkspektrum breitbandig erfassen und gemeinsam auswerten. Im Aufbau, Einzelheiten bleiben eingestuft.">
+<meta property="og:title" content="RF-Spektrum: SDR-Empfangsnetz im Aufbau | Under Pressure">
+<meta property="og:description" content="Under Pressure baut ein eigenes, passives Funk-Empfangsnetz auf Basis von Software Defined Radios: selbst gebaute Stationen, eigene Software, eigene Darstellung. Eine Station läuft, der Ausbau ist in Arbeit.">
 <meta property="og:url" content="https://underpressure.ch/rf-spektrum.html">
 <meta property="og:image" content="https://underpressure.ch/assets/img/og.jpg">
 <meta property="og:locale" content="de_CH">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/css/style.css?v=02f72d7c">
+<link rel="stylesheet" href="/assets/css/style.css?v=c4907562">
 <link rel="stylesheet" href="/assets/css/signal.css?v=8">
 <script src="/assets/js/main.js?v=78a8e4cc" defer></script>
 <script src="/assets/js/signal.js?v=11" defer></script>
@@ -46,9 +46,9 @@
 <div class="wrap">
 <div class="map-copy">
 <p class="eyebrow">// Under Pressure &middot; RF-Spektrum</p>
-<h1 id="h1">Das Spektrum, vernetzt.</h1>
-<p class="lead">Wir haben ein semi-privates SDR-Netzwerk gebaut: mehrere eigene Empfangsstationen, die das Funkspektrum breitbandig erfassen, an einer Stelle zusammenführen und gemeinsam auswerten. Nach unserer Einschätzung wohl das leistungsfähigste seiner Art in der Schweiz.</p>
-<ul class="ops-tags" aria-label="Eckpunkte"><li>SDR-Netzwerk</li><li>Semi-privat</li><li>Im Aufbau</li></ul>
+<h1 id="h1">Das Spektrum sichtbar machen.</h1>
+<p class="lead">Wir bauen ein eigenes, passives Funk-Empfangsnetz auf Basis von Software Defined Radios (SDR): selbst gebaute Stationen, eigene Software, eigene Darstellung. Eine erste Empfangsstation läuft, der Ausbau auf mehrere Stationen ist in Arbeit.</p>
+<ul class="ops-tags" aria-label="Eckpunkte"><li>SDR-Empfang</li><li>Passiv</li><li>Im Aufbau</li></ul>
 </div>
 </div>
 <div class="map-hud" aria-hidden="true"><span>LAGEBILD</span><span class="on">SIMULATION &middot; KEINE ECHTDATEN</span></div>
@@ -56,11 +56,12 @@
 </section>
 <section class="ops-sec" id="netz" aria-labelledby="h-netz">
 <div class="wrap ops-cols">
-<div><span class="sec-num" aria-hidden="true">01</span><h2 id="h-netz">Das Netzwerk</h2><p class="ops-quote">Eine Station sieht einen Ausschnitt. Ein Netz sieht das Muster.</p></div>
+<div><span class="sec-num" aria-hidden="true">01</span><h2 id="h-netz">Was wir tun</h2><p class="ops-quote">Ein Empfänger sieht einen Ausschnitt. Mehrere sehen das Muster.</p></div>
 <div>
-<p class="lead">Das Funkspektrum ist eine unsichtbare Landschaft. Sie ist dicht bevölkert, dauernd in Bewegung und für das Auge vollkommen leer. Wer sie sehen will, braucht Empfänger, die genug hören, Rechner, die genug verstehen, und Geduld, die genug lang dauert.</p>
-<p>Ein Software Defined Radio ist ein Funkempfänger, dessen Verhalten in Software liegt statt in Bauteilen. Dasselbe Gerät hört, je nach Programm, ganz Verschiedenes. Das macht es zum idealen Baustein für ein Netz, das sich weiterentwickeln soll.</p>
-<p>Semi-privat heisst: kein öffentlicher Dienst und kein Einzelgerät, sondern ein selbst gebauter, privat betriebener Verbund von Stationen. Eigene Hardware, eigener Code, eigene Auswertung. Entscheidend ist das Zusammenspiel: Was eine Station allein nicht sicher erkennt, ergibt im Verbund ein Bild.</p>
+<p class="lead">Das Funkspektrum ist eine unsichtbare Landschaft. Um sie zu lesen, braucht es Empfänger, die genug hören, Software, die genug versteht, und Geduld.</p>
+<p>Ein Software Defined Radio ist ein Funkempfänger, dessen Verhalten in Software liegt statt in Bauteilen. Dasselbe Gerät hört, je nach Programm, ganz Verschiedenes. Das macht es zum passenden Baustein für ein Netz, das sich weiterentwickeln soll.</p>
+<p>Unser Schwerpunkt ist der passive Empfang offener Signale und die Auswertung dessen, was sie über die Ausbreitung verraten. Dazu gehört der Empfang von Reflexionen bekannter Sender, zum Beispiel am Weltraumradar GRAVES, an Satelliten und Meteoren.</p>
+<p>Stand: Die Bediensoftware (der Leitstand) ist weit entwickelt und läuft mit Testdaten. Die Empfangsstation ist im Aufbau, weitere Stationen sind geplant. Standorte und Stückzahlen nennen wir hier bewusst nicht.</p>
 </div>
 </div>
 </section>
@@ -77,50 +78,10 @@
 </ul>
 </div>
 </section>
-<section class="ops-sec" id="potenzial" aria-labelledby="h-potenzial">
-<div class="wrap">
-<span class="sec-num" aria-hidden="true">03</span><h2 id="h-potenzial">Potenzial</h2>
-<p class="lead">Was ein solcher Verbund leisten kann.</p>
-<div class="ops-grid mt34">
-<div class="ops-cell"><span class="code">P-01</span><h3>Reichweite im Verbund</h3><p>Stationen an verschiedenen, auch erhöhten Standorten sehen, was eine einzelne hinter dem Gelände verpasst. Aus vielen kleinen Sichtfeldern wird ein grosses.</p></div>
-<div class="ops-cell"><span class="code">P-02</span><h3>Breitband, rund um die Uhr</h3><p>Grosse Teile des Spektrums gleichzeitig. Die Belegung der Bänder wird über Tage und Wochen zur Statistik, aus der man Gewohnheiten ablesen kann.</p></div>
-<div class="ops-cell"><span class="code">P-03</span><h3>Ortung aus Zeitunterschieden</h3><p>Dasselbe Signal erreicht verschiedene Stationen zu leicht verschiedenen Zeiten. Aus den Differenzen lässt sich die Quelle eingrenzen, auch ohne dass sie ihre Position verrät.</p></div>
-<div class="ops-cell"><span class="code">P-04</span><h3>Peilung</h3><p>Richtungen mehrerer Stationen schneiden sich. Je länger die Abstände zwischen den Stationen, desto schärfer der Schnitt.</p></div>
-<div class="ops-cell"><span class="code">P-05</span><h3>Ereigniserkennung</h3><p>Ungewöhnliches fällt auf: neue Signale, Lücken, Muster, die sich ändern. Das System meldet, der Mensch beurteilt.</p></div>
-<div class="ops-cell"><span class="code">P-06</span><h3>Skalierbarkeit</h3><p>Jede weitere Station macht das Netz genauer und robuster. Der Aufbau ist modular gedacht, vom einzelnen Knoten bis zum ausgedehnten Netz.</p></div>
-</div>
-</div>
-</section>
-<section class="ops-sec alt2" id="zukunft" aria-labelledby="h-zukunft">
-<div class="wrap">
-<span class="sec-num" aria-hidden="true">04</span><h2 id="h-zukunft">Was möglich wäre</h2>
-<p class="lead">Ein Blick nach vorn. Das sind Ideen und Ziele, keine Leistungen, die heute laufen.</p>
-<div class="ops-vision mt34">
-<article><span class="code">V-01</span><h3>Das Spektrum als Archiv</h3><p>Nicht nur beobachten, sondern aufbewahren: das Spektrum über lange Zeit festhalten und später noch einmal abspielen. Wer eine Frage erst morgen stellt, könnte sie an den gestrigen Himmel richten. Eine Zeitmaschine für den Funkraum.</p></article>
-<article><span class="code">V-02</span><h3>Ein Netz, das seinen Alltag kennt</h3><p>Wenn über Wochen genug Daten zusammenkommen, lernt das System, was normal ist. Abweichungen müssen dann nicht mehr von Hand gesucht werden. Sie fallen von selbst auf, mit einer Begründung, warum.</p></article>
-<article><span class="code">V-03</span><h3>Ausbreitung sichtbar machen</h3><p>Funkwellen laufen nicht überall gleich weit. Wetter, Tageszeit und die Hochatmosphäre verändern Reichweiten laufend. Ein Netz, das sich selbst abhört, könnte diese Veränderungen als Karte zeigen, fast in Echtzeit.</p></article>
-<article><span class="code">V-04</span><h3>Störungen finden</h3><p>Ein defektes Netzteil, ein falsch abgestrahltes Gerät, ein Störer: Quellen, die niemand sucht, aber alle spüren. Mit Peilung aus mehreren Richtungen liessen sie sich aufspüren und benennen.</p></article>
-<article><span class="code">V-05</span><h3>Eine gemeinsame Uhr</h3><p>Je genauer alle Stationen dieselbe Zeit teilen, desto feiner wird die Ortung aus Zeitunterschieden. Eine präzise gemeinsame Zeitbasis ist deshalb ein eigenes Ziel und der Schlüssel zu vielem anderen.</p></article>
-<article><span class="code">V-06</span><h3>Stationen, die sich bewegen</h3><p>Ein Knoten im Fahrzeug, im Rucksack oder irgendwo, wo es sonst keine Technik gibt. Das Netz bekäme bewegliche Augen und Ohren und könnte Lücken dort schliessen, wo es gerade darauf ankommt.</p></article>
-<article><span class="code">V-07</span><h3>Muster erkennen lernen</h3><p>Jedes Gerät hat einen Charakter, eine Art zu senden. Mit genug Beispielen lernt eine Auswertung, solche Handschriften wiederzuerkennen und zu sortieren, so wie ein geübtes Ohr einen Funkspruch erkennt, bevor es das Wort versteht.</p></article>
-<article><span class="code">V-08</span><h3>Wissen teilen</h3><p>Ein Netz dieser Art erzeugt Daten, die auch für andere interessant wären: Funkamateure, Schulen, Forschung. Ob und in welcher Form wir davon etwas teilen, entscheiden wir, wenn das Netz steht.</p></article>
-</div>
-</div>
-</section>
-<section class="ops-sec" id="stationsnetz" aria-labelledby="h-stationsnetz">
-<div class="wrap ops-cols">
-<div><span class="sec-num" aria-hidden="true">05</span><h2 id="h-stationsnetz">Stationsnetz</h2><p class="lead">Mehrere Stationen, ein gemeinsames Lagebild. Die Tabelle zeigt das Prinzip, nicht unser Netz.</p></div>
-<div>
-<table class="ops-table"><caption class="ops-note">Kennungen und Regionen sind bewusst verändert. Auch die Zahl der Stationen entspricht nicht der tatsächlichen.</caption>
-<thead><tr><th scope="col">Kennung</th><th scope="col">Region</th><th scope="col">Rolle</th></tr></thead>
-<tbody><tr><th scope="row">ST-A</th><td>Ostschweiz</td><td>Knoten</td></tr><tr><th scope="row">ST-B</th><td>Bündner Alpen</td><td>Aussenposten</td></tr><tr><th scope="row">ST-C</th><td>Tessin</td><td>Aussenposten</td></tr><tr><th scope="row">ST-D</th><td>Genferseeraum</td><td>Aussenposten</td></tr></tbody></table>
-</div>
-</div>
-</section>
 <section class="ops-sec alt2" id="konsole" aria-labelledby="h-konsole">
 <div class="wrap">
-<span class="sec-num" aria-hidden="true">06</span><h2 id="h-konsole">Der Leitstand</h2>
-<p class="lead">So wirkt die Bedienoberfläche, in einer bewusst verfremdeten Fassung: erfundene Daten, geschwärzte Felder, keine echten Namen. Sie zeigt die Art der Darstellung, nicht Stand oder Auslegung unseres Systems.</p>
+<span class="sec-num" aria-hidden="true">03</span><h2 id="h-konsole">Der Leitstand</h2>
+<p class="lead">So sieht die Bedienoberfläche aus, hier mit erfundenen Beispieldaten. Geschwärzte Felder sind Platzhalter, es steht nichts dahinter. Die Darstellung zeigt die Art der Anzeige, nicht den Stand unseres Systems.</p>
 <div class="cons mt34">
 <div class="cons-bar" aria-hidden="true"><span class="cons-id">LEITSTAND <span class="redact r2"></span></span><span class="cons-chip warn">SIM</span><span class="cons-chip">RX AKTIV</span><span class="cons-chip">LINK BEREIT</span><span class="cons-clock"><span class="redact r1"></span></span></div>
 <div class="cons-tabs" role="tablist" aria-label="Ansichten des Leitstands, simuliert">
@@ -168,10 +129,10 @@
 </section>
 <section class="ops-sec alt2" id="rahmen" aria-labelledby="h-rahmen">
 <div class="wrap ops-cols">
-<div><span class="sec-num" aria-hidden="true">07</span><h2 id="h-rahmen">Rahmen und Diskretion</h2></div>
+<div><span class="sec-num" aria-hidden="true">04</span><h2 id="h-rahmen">Rahmen</h2></div>
 <div>
-<p class="lead">Ein sauberes Projekt: Wir empfangen nur dort, wo es erlaubt ist, und wir entschlüsseln keine fremden Signale. Inhalte von Gesprächen werden nicht aufgezeichnet. Eigene Funkverbindungen betreiben wir im zulässigen Rahmen und gegen Fälschung gesichert.</p>
-<p>Standorte, Stückzahlen und Technik im Einzelnen bleiben eingestuft. Standortangaben auf dieser Seite sind unscharf und teils verändert.</p>
+<p class="lead">Wir empfangen ausschliesslich passiv. Wir entschlüsseln keine fremden Signale und zeichnen keine Gesprächsinhalte auf. Eigene Funkverbindungen betreiben wir im zulässigen Rahmen.</p>
+<p>Standorte und Stückzahlen nennen wir auf dieser Seite nicht.</p>
 <p><a class="sig-more" href="/kontakt.html">Kontakt aufnehmen</a></p>
 </div>
 </div>

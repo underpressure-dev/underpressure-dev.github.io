@@ -511,3 +511,5 @@ a.tile:hover, .demo-card:hover { transform: none; box-shadow: none; }
 .hero img.bg.relief { object-position: 62% 42%; opacity: 0.9; }
 @media (max-width: 700px) { .hero img.bg.relief { object-position: 66% 50%; } }
 .hero img.bg.relief { filter: hue-rotate(75deg) saturate(0.75); }
+
+.fn { margin: 18px 0 0; max-width: 62ch; font-size: 0.86rem; line-height: 1.55; opacity: 0.85; }
