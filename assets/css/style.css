@@ -507,3 +507,7 @@ a.tile:hover, .demo-card:hover { transform: none; box-shadow: none; }
 .prod::before { height: 1px; background: var(--line); }
 .prod-mark { border-radius: 0; width: 44px; height: 44px; background: transparent; color: var(--prod); border: 1px solid var(--prod); }
 @media (prefers-color-scheme: dark) { .prod.argus, .prod.kairos { --prod: var(--accent); } }
+
+.hero img.bg.relief { object-position: 62% 42%; opacity: 0.9; }
+@media (max-width: 700px) { .hero img.bg.relief { object-position: 66% 50%; } }
+.hero img.bg.relief { filter: hue-rotate(75deg) saturate(0.75); }
