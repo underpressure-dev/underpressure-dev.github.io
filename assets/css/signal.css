@@ -148,3 +148,7 @@ canvas.map-bg,canvas.map-cons,canvas.map-sm{image-rendering:auto}
 .ev-feed .tag{color:#aab5bd;font-size:.7rem;letter-spacing:.14em;min-width:9em}
 .tl-wrap canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
 @media (max-width:900px){.cons-lage,.cons-peilung,.cons-spektrum,.cons-ereignisse{grid-template-columns:1fr}.cons-lage .cons-map{border-right:0;border-bottom:1px solid #1a232a;min-height:280px}.rx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.spec-main,.ev-main{border-right:0;border-bottom:1px solid #1a232a}}
+
+.ops-fig{margin:40px 0 0;border:1px solid #1a232a;background:#05070a}
+.ops-fig img{display:block;width:100%;height:auto}
+.ops-fig figcaption{padding:10px 14px;border-top:1px solid #1a232a;font:12px/1.5 var(--mono);color:#93a29b}
