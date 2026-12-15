@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/css/style.css?v=c4907562">
 <link rel="stylesheet" href="/assets/css/signal.css?v=11">
 <script src="/assets/js/main.js?v=78a8e4cc" defer></script>
-<script src="/assets/js/signal.js?v=11" defer></script>
+<script src="/assets/js/signal.js?v=12" defer></script>
 </head>
 <body class="ops">
 <div class="progress" aria-hidden="true"></div>
@@ -62,14 +62,56 @@
 <div>
 <p class="lead">The radio spectrum is an invisible landscape. To read it you need receivers that hear enough, software that understands enough and patience.</p>
 <p>A software defined radio is a receiver whose behaviour lives in software instead of components. The same device hears very different things depending on the program. That makes it a fitting building block for a system that is meant to keep evolving.</p>
-<p>We use passive radar: we transmit nothing and instead analyse reflections of existing transmitters, for example the GRAVES space surveillance radar and DAB+ transmitters. In addition we receive open signals passively and analyse what they reveal about propagation.</p>
+<p>We use passive radar: we transmit nothing and instead analyse reflections of existing transmitters. In addition we receive open signals passively and analyse what they reveal about propagation.</p>
 <p>Status: the operator software (the control room) is well advanced and runs on test data. The project is under construction. We make no statements about locations or quantities.</p>
 </div>
 </div>
 </section>
+<section class="ops-sec alt2" id="space" aria-labelledby="h-space">
+<div class="wrap ops-cols">
+<div><span class="sec-num" aria-hidden="true">02</span><h2 id="h-space">Our space radar</h2><p class="ops-quote">We listen for the echo from space.</p></div>
+<div>
+<p class="lead">The heart of the project is a passive space radar: we do not transmit a single watt and still make visible what passes hundreds of kilometres above us.</p>
+<p>The principle is as simple as it is demanding. A distant, existing transmitter illuminates the sky. When a satellite crosses that field or a meteor burns up in the upper atmosphere, it throws a tiny part of the energy back for a moment. That echo is what we catch on the ground.</p>
+<p>A meteor leaves an ionised trail that acts like a mirror for fractions of a second up to seconds. A satellite travels at around eight kilometres per second, and its motion writes itself into the signal as a Doppler shift: a fine line wandering through frequency on the waterfall. Its course tells how the object moved relative to transmitter and receiver.</p>
+<p>The difficulty lies in the orders of magnitude. What comes back is extremely weak and almost drowns in noise, interference and strong neighbouring signals. Antennas, receive chain, time base, filtering and detection have to fit together, otherwise the sky stays silent. That chain is what we work on, from antenna building to algorithm.</p>
+<p>The goal is a system that observes on its own, detects echoes, separates them from interference and cross-checks them against known orbital data. It gets interesting where an echo appears that no entry matches.</p>
+</div>
+</div>
+</section>
+<section class="ops-sec" id="capabilities" aria-labelledby="h-capabilities">
+<div class="wrap">
+<span class="sec-num" aria-hidden="true">03</span><h2 id="h-capabilities">What we can do</h2>
+<p class="lead">We track jets without ever illuminating them. A conventional radar gives itself away the moment it searches, and an active lock even more so. We transmit nothing. For the aircraft there is nothing to notice.</p>
+<div class="ops-grid mt34">
+<div class="ops-cell"><span class="code">K-01</span><h3>Tracking jets, no lock</h3><p>Aircraft transmit on their own all the time. We receive these emissions passively and turn them into tracks: who is moving, where and how.</p></div>
+<div class="ops-cell"><span class="code">K-02</span><h3>Finding targets by their echo</h3><p>Passive radar goes one step further: an object does not need to transmit, it is enough that it reflects the signal of somebody else’s transmitter. This is what we are developing.</p></div>
+<div class="ops-cell"><span class="code">K-03</span><h3>Listening to the sky, up into space</h3><p>Satellites and meteors leave echoes and Doppler traces. Our space radar is designed to find exactly those.</p></div>
+<div class="ops-cell"><span class="code">K-04</span><h3>Monitoring the spectrum</h3><p>Waterfall, scanning, occupancy over time: what is transmitting, since when, how often, and what of it is new.</p></div>
+<div class="ops-cell"><span class="code">K-05</span><h3>Narrowing down sources</h3><p>Bearings and the cross-check of several observations can determine where something comes from. We are extending this too.</p></div>
+<div class="ops-cell"><span class="code">K-06</span><h3>All in one hand</h3><p>We design and program antennas, receiving technology, signal processing, radio links and the control room ourselves. If something is missing, we build it.</p></div>
+</div>
+<p class="ops-note mt34">The capabilities are at different stages: some are running, others are in development or being tested with test data.</p>
+</div>
+</section>
+<section class="ops-sec" id="processing" aria-labelledby="h-processing">
+<div class="wrap">
+<span class="sec-num" aria-hidden="true">04</span><h2 id="h-processing">Data processing</h2>
+<p class="lead">From noise to situation picture, the real work is in the software. We develop the processing chain ourselves.</p>
+<div class="ops-grid mt34">
+<div class="ops-cell"><span class="code">D-01</span><h3>Capture</h3><p>The receivers digitise a slice of the spectrum. A large part of the signal processing runs in real time on small computers right next to the receiver.</p></div>
+<div class="ops-cell"><span class="code">D-02</span><h3>Clean</h3><p>The direct signal of the transmitter and fixed echoes from terrain and buildings are orders of magnitude stronger than what matters. They are removed computationally.</p></div>
+<div class="ops-cell"><span class="code">D-03</span><h3>Detect</h3><p>Comparing reference signal and echo over delay and Doppler shift makes moving objects visible. An adaptive threshold separates hits from noise.</p></div>
+<div class="ops-cell"><span class="code">D-04</span><h3>Track</h3><p>Individual hits are linked into tracks over time. Whatever flashes up only once stays marked as uncertain.</p></div>
+<div class="ops-cell"><span class="code">D-05</span><h3>Fuse</h3><p>Observations from different sources are cross-checked. Origin and uncertainty of every statement remain traceable.</p></div>
+<div class="ops-cell"><span class="code">D-06</span><h3>Display</h3><p>At the end there is a situation picture in the control room: map, spectrum, events and history. Measured and simulated data are labelled separately.</p></div>
+</div>
+<p class="ops-note mt34">The chain is under development and is currently also being tested with test data.</p>
+</div>
+</section>
 <section class="ops-sec alt2" id="map" aria-labelledby="h-map">
 <div class="wrap ops-cols">
-<div><span class="sec-num" aria-hidden="true">02</span><h2 id="h-map">Reading the situation picture</h2><p class="lead">Above, the map: real relief of Switzerland, but invented stations and generated movement. The elements of the display are real, the data is not. Relief: Federal Office of Topography swisstopo.</p></div>
+<div><span class="sec-num" aria-hidden="true">05</span><h2 id="h-map">Reading the situation picture</h2><p class="lead">Above, the map: real relief of Switzerland, but invented stations and generated movement. The elements of the display are real, the data is not. Relief: Federal Office of Topography swisstopo.</p></div>
 <ul class="ops-list">
 <li><span>Stations with range rings</span><span class="ops-st on">Node</span></li>
 <li><span>Pings: every signal a station picks up</span><span class="ops-st on">Event</span></li>
@@ -82,7 +124,7 @@
 </section>
 <section class="ops-sec alt2" id="console" aria-labelledby="h-con">
 <div class="wrap">
-<span class="sec-num" aria-hidden="true">03</span><h2 id="h-con">The control room</h2>
+<span class="sec-num" aria-hidden="true">06</span><h2 id="h-con">The control room</h2>
 <p class="lead">This is what the operator interface looks like, here with invented sample data. Blacked-out fields are placeholders, there is nothing behind them. The display shows the style of presentation, not the state of our system.</p>
 <div class="cons mt34">
 <div class="cons-bar" aria-hidden="true"><span class="cons-id">CONTROL ROOM <span class="redact r2"></span></span><span class="cons-chip warn">SIM</span><span class="cons-chip">RX ACTIVE</span><span class="cons-chip">LINK READY</span><span class="cons-clock"><span class="redact r1"></span></span></div>
@@ -106,6 +148,10 @@
 <div class="rx"><h3>Receiver B</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Active</span></div>
 <div class="rx"><h3>Receiver C</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st wait">Waiting</span></div>
 <div class="rx"><h3>Receiver D</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Active</span></div>
+<div class="rx"><h3>Receiver E</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Active</span></div>
+<div class="rx"><h3>Receiver F</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Active</span></div>
+<div class="rx"><h3>Receiver G</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Active</span></div>
+<div class="rx"><h3>Receiver H</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Active</span></div>
 </div>
 <p class="ops-note">Allocation of the receivers and hardware temperature. All values are invented, the scales removed.</p>
 </div>
@@ -131,7 +177,7 @@
 </section>
 <section class="ops-sec alt2" id="framework" aria-labelledby="h-fw">
 <div class="wrap ops-cols">
-<div><span class="sec-num" aria-hidden="true">04</span><h2 id="h-fw">Framework</h2></div>
+<div><span class="sec-num" aria-hidden="true">07</span><h2 id="h-fw">Framework</h2></div>
 <div>
 <p class="lead">We receive passively only. We do not decrypt other people's signals and we do not record the content of conversations. We run our own radio links within the permitted framework.</p>
 <p>We make no statements about locations or quantities.</p>

@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/assets/css/style.css?v=c4907562">
 <link rel="stylesheet" href="/assets/css/signal.css?v=8">
 <script src="/assets/js/main.js?v=78a8e4cc" defer></script>
-<script src="/assets/js/signal.js?v=11" defer></script>
+<script src="/assets/js/signal.js?v=12" defer></script>
 </head>
 <body class="ops">
 <div class="progress" aria-hidden="true"></div>
@@ -60,14 +60,56 @@
 <div>
 <p class="lead">Das Funkspektrum ist eine unsichtbare Landschaft. Um sie zu lesen, braucht es Empfänger, die genug hören, Software, die genug versteht, und Geduld.</p>
 <p>Ein Software Defined Radio ist ein Funkempfänger, dessen Verhalten in Software liegt statt in Bauteilen. Dasselbe Gerät hört, je nach Programm, ganz Verschiedenes. Das macht es zum passenden Baustein für ein System, das sich weiterentwickeln soll.</p>
-<p>Wir nutzen passives Radar: Wir senden nichts, sondern werten Reflexionen bestehender Sender aus, zum Beispiel des Weltraumradars GRAVES und von DAB+-Sendern. Dazu kommt der passive Empfang offener Signale und die Auswertung dessen, was sie über die Ausbreitung verraten.</p>
+<p>Wir nutzen passives Radar: Wir senden nichts, sondern werten Reflexionen bestehender Sender aus. Dazu kommt der passive Empfang offener Signale und die Auswertung dessen, was sie über die Ausbreitung verraten.</p>
 <p>Stand: Die Bediensoftware (der Leitstand) ist weit entwickelt und läuft mit Testdaten. Das Projekt ist im Aufbau. Zu Standorten und Anzahl machen wir keine Angaben.</p>
 </div>
 </div>
 </section>
+<section class="ops-sec alt2" id="weltraum" aria-labelledby="h-weltraum">
+<div class="wrap ops-cols">
+<div><span class="sec-num" aria-hidden="true">02</span><h2 id="h-weltraum">Unser Weltraumradar</h2><p class="ops-quote">Wir lauschen dem Echo aus dem All.</p></div>
+<div>
+<p class="lead">Das Herzstück des Projekts ist ein passives Weltraumradar: Wir senden kein einziges Watt und machen trotzdem sichtbar, was Hunderte Kilometer über uns vorbeizieht.</p>
+<p>Das Prinzip ist so einfach wie anspruchsvoll. Ein weit entfernter, bestehender Sender leuchtet den Himmel aus. Zieht ein Satellit durch dieses Feld oder verglüht ein Meteor in der Hochatmosphäre, wirft er für einen Moment einen winzigen Teil der Energie zurück. Dieses Echo fangen wir am Boden auf.</p>
+<p>Ein Meteor hinterlässt für Sekundenbruchteile bis Sekunden eine ionisierte Spur, die wie ein Spiegel wirkt. Ein Satellit zieht mit rund acht Kilometern pro Sekunde, und seine Bewegung schreibt sich als Dopplerverschiebung in das Signal: eine feine Linie, die im Wasserfall durch die Frequenz wandert. Aus ihrem Verlauf lässt sich lesen, wie sich das Objekt relativ zu Sender und Empfänger bewegt hat.</p>
+<p>Die Schwierigkeit liegt in der Grössenordnung. Was zurückkommt, ist extrem schwach und geht im Rauschen, in Störungen und in starken Nachbarsignalen beinahe unter. Antennen, Empfangskette, Zeitbasis, Filterung und Detektion müssen zusammenpassen, sonst bleibt der Himmel stumm. Genau an dieser Kette arbeiten wir, vom Antennenbau bis zum Algorithmus.</p>
+<p>Das Ziel ist ein System, das selbständig beobachtet, Echos erkennt, sie von Störungen trennt und mit bekannten Bahndaten abgleicht. Interessant wird es dort, wo ein Echo auftaucht, zu dem kein Eintrag passt.</p>
+</div>
+</div>
+</section>
+<section class="ops-sec" id="koennen" aria-labelledby="h-koennen">
+<div class="wrap">
+<span class="sec-num" aria-hidden="true">03</span><h2 id="h-koennen">Was wir können</h2>
+<p class="lead">Wir verfolgen Jets, ohne sie je anzustrahlen. Ein klassisches Radar verrät sich in dem Moment, in dem es sucht, und ein aktives Lock erst recht. Wir senden nichts. Für das Flugzeug gibt es nichts zu bemerken.</p>
+<div class="ops-grid mt34">
+<div class="ops-cell"><span class="code">K-01</span><h3>Jets verfolgen, ohne Lock</h3><p>Flugzeuge senden laufend selbst. Wir empfangen diese Aussendungen passiv und machen daraus Spuren: wer sich bewegt, wohin und wie.</p></div>
+<div class="ops-cell"><span class="code">K-02</span><h3>Ziele über ihr Echo finden</h3><p>Mit passivem Radar geht es einen Schritt weiter: Ein Objekt muss nichts senden, es genügt, dass es das Signal eines fremden Senders zurückwirft. Daran entwickeln wir.</p></div>
+<div class="ops-cell"><span class="code">K-03</span><h3>Den Himmel bis ins All abhören</h3><p>Satelliten und Meteore hinterlassen Echos und Dopplerspuren. Unser Weltraumradar ist darauf ausgelegt, genau diese zu finden.</p></div>
+<div class="ops-cell"><span class="code">K-04</span><h3>Das Spektrum überwachen</h3><p>Wasserfall, Suchlauf, Belegung über die Zeit: was funkt, seit wann, wie oft, und was davon neu ist.</p></div>
+<div class="ops-cell"><span class="code">K-05</span><h3>Quellen eingrenzen</h3><p>Aus Peilung und dem Abgleich mehrerer Beobachtungen lässt sich bestimmen, woher etwas kommt. Auch das bauen wir aus.</p></div>
+<div class="ops-cell"><span class="code">K-06</span><h3>Alles aus einer Hand</h3><p>Antennen, Empfangstechnik, Signalverarbeitung, Funkstrecken und Leitstand entwerfen und programmieren wir selbst. Wenn etwas fehlt, bauen wir es.</p></div>
+</div>
+<p class="ops-note mt34">Die Fähigkeiten sind unterschiedlich weit: Einiges läuft, anderes ist in Entwicklung oder wird mit Testdaten erprobt.</p>
+</div>
+</section>
+<section class="ops-sec" id="verarbeitung" aria-labelledby="h-verarbeitung">
+<div class="wrap">
+<span class="sec-num" aria-hidden="true">04</span><h2 id="h-verarbeitung">Datenverarbeitung</h2>
+<p class="lead">Vom Rauschen bis zum Lagebild liegt die eigentliche Arbeit in der Software. Die Verarbeitungskette entwickeln wir selbst.</p>
+<div class="ops-grid mt34">
+<div class="ops-cell"><span class="code">D-01</span><h3>Erfassen</h3><p>Die Empfänger digitalisieren einen Ausschnitt des Spektrums. Ein grosser Teil der Signalverarbeitung läuft in Echtzeit auf kleinen Rechnern direkt beim Empfänger.</p></div>
+<div class="ops-cell"><span class="code">D-02</span><h3>Bereinigen</h3><p>Das direkte Signal des Senders und feste Echos aus Gelände und Bebauung sind um Grössenordnungen stärker als das, was interessiert. Sie werden herausgerechnet.</p></div>
+<div class="ops-cell"><span class="code">D-03</span><h3>Erkennen</h3><p>Der Vergleich von Referenzsignal und Echo über Laufzeit und Dopplerverschiebung macht bewegte Objekte sichtbar. Eine adaptive Schwelle trennt Treffer vom Rauschen.</p></div>
+<div class="ops-cell"><span class="code">D-04</span><h3>Verfolgen</h3><p>Einzelne Treffer werden über die Zeit zu Spuren verbunden. Was nur einmal aufblitzt, bleibt als unsicher markiert.</p></div>
+<div class="ops-cell"><span class="code">D-05</span><h3>Zusammenführen</h3><p>Beobachtungen aus verschiedenen Quellen werden abgeglichen. Herkunft und Unsicherheit jeder Aussage bleiben nachvollziehbar.</p></div>
+<div class="ops-cell"><span class="code">D-06</span><h3>Darstellen</h3><p>Am Ende steht ein Lagebild im Leitstand: Karte, Spektrum, Ereignisse und Verlauf. Gemessene und simulierte Daten werden getrennt gekennzeichnet.</p></div>
+</div>
+<p class="ops-note mt34">Die Kette ist in Entwicklung und wird derzeit auch mit Testdaten erprobt.</p>
+</div>
+</section>
 <section class="ops-sec alt2" id="karte" aria-labelledby="h-karte">
 <div class="wrap ops-cols">
-<div><span class="sec-num" aria-hidden="true">02</span><h2 id="h-karte">Das Lagebild lesen</h2><p class="lead">Oben die Karte: echtes Relief der Schweiz, aber erfundene Stationen und erzeugte Bewegung. Die Elemente der Darstellung sind echt, die Daten nicht. Relief: Bundesamt für Landestopografie swisstopo.</p></div>
+<div><span class="sec-num" aria-hidden="true">05</span><h2 id="h-karte">Das Lagebild lesen</h2><p class="lead">Oben die Karte: echtes Relief der Schweiz, aber erfundene Stationen und erzeugte Bewegung. Die Elemente der Darstellung sind echt, die Daten nicht. Relief: Bundesamt für Landestopografie swisstopo.</p></div>
 <ul class="ops-list">
 <li><span>Stationen mit Reichweitenringen</span><span class="ops-st on">Knoten</span></li>
 <li><span>Pings: jedes Signal, das eine Station erfasst</span><span class="ops-st on">Ereignis</span></li>
@@ -80,7 +122,7 @@
 </section>
 <section class="ops-sec alt2" id="konsole" aria-labelledby="h-konsole">
 <div class="wrap">
-<span class="sec-num" aria-hidden="true">03</span><h2 id="h-konsole">Der Leitstand</h2>
+<span class="sec-num" aria-hidden="true">06</span><h2 id="h-konsole">Der Leitstand</h2>
 <p class="lead">So sieht die Bedienoberfläche aus, hier mit erfundenen Beispieldaten. Geschwärzte Felder sind Platzhalter, es steht nichts dahinter. Die Darstellung zeigt die Art der Anzeige, nicht den Stand unseres Systems.</p>
 <div class="cons mt34">
 <div class="cons-bar" aria-hidden="true"><span class="cons-id">LEITSTAND <span class="redact r2"></span></span><span class="cons-chip warn">SIM</span><span class="cons-chip">RX AKTIV</span><span class="cons-chip">LINK BEREIT</span><span class="cons-clock"><span class="redact r1"></span></span></div>
@@ -104,6 +146,10 @@
 <div class="rx"><h3>Empfänger B</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Aktiv</span></div>
 <div class="rx"><h3>Empfänger C</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st wait">Wartet</span></div>
 <div class="rx"><h3>Empfänger D</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Aktiv</span></div>
+<div class="rx"><h3>Empfänger E</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Aktiv</span></div>
+<div class="rx"><h3>Empfänger F</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Aktiv</span></div>
+<div class="rx"><h3>Empfänger G</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Aktiv</span></div>
+<div class="rx"><h3>Empfänger H</h3><canvas data-sig="waterfall" width="160" height="120"></canvas><canvas data-sig="gauge" class="gauge" width="120" height="70"></canvas><span class="rx-st">Aktiv</span></div>
 </div>
 <p class="ops-note">Zuteilung der Empfänger und Temperatur der Hardware. Alle Werte sind erfunden, die Skalen entfernt.</p>
 </div>
@@ -129,7 +175,7 @@
 </section>
 <section class="ops-sec alt2" id="rahmen" aria-labelledby="h-rahmen">
 <div class="wrap ops-cols">
-<div><span class="sec-num" aria-hidden="true">04</span><h2 id="h-rahmen">Rahmen</h2></div>
+<div><span class="sec-num" aria-hidden="true">07</span><h2 id="h-rahmen">Rahmen</h2></div>
 <div>
 <p class="lead">Wir empfangen ausschliesslich passiv. Wir entschlüsseln keine fremden Signale und zeichnen keine Gesprächsinhalte auf. Eigene Funkverbindungen betreiben wir im zulässigen Rahmen.</p>
 <p>Zu Standorten und Anzahl machen wir keine Angaben.</p>
