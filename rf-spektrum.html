@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>RF-Spektrum: SDR-Empfangsnetz im Aufbau | Under Pressure</title>
-<meta name="description" content="Under Pressure baut ein eigenes, passives Funk-Empfangsnetz auf Basis von Software Defined Radios: selbst gebaute Stationen, eigene Software, eigene Darstellung. Eine Station läuft, der Ausbau ist in Arbeit.">
+<title>RF-Spektrum: passives Radar und SDR-Empfang | Under Pressure</title>
+<meta name="description" content="Under Pressure entwickelt ein eigenes, passives Funkempfangssystem auf Basis von Software Defined Radios und nutzt dabei passives Radar: eigene Hardware, eigene Software, eigene Darstellung.">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0e12">
 <link rel="canonical" href="https://underpressure.ch/rf-spektrum.html">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RF-Spektrum: SDR-Empfangsnetz im Aufbau | Under Pressure">
-<meta property="og:description" content="Under Pressure baut ein eigenes, passives Funk-Empfangsnetz auf Basis von Software Defined Radios: selbst gebaute Stationen, eigene Software, eigene Darstellung. Eine Station läuft, der Ausbau ist in Arbeit.">
+<meta property="og:title" content="RF-Spektrum: passives Radar und SDR-Empfang | Under Pressure">
+<meta property="og:description" content="Under Pressure entwickelt ein eigenes, passives Funkempfangssystem auf Basis von Software Defined Radios und nutzt dabei passives Radar: eigene Hardware, eigene Software, eigene Darstellung.">
 <meta property="og:url" content="https://underpressure.ch/rf-spektrum.html">
 <meta property="og:image" content="https://underpressure.ch/assets/img/og.jpg">
 <meta property="og:locale" content="de_CH">
@@ -47,8 +47,8 @@
 <div class="map-copy">
 <p class="eyebrow">// Under Pressure &middot; RF-Spektrum</p>
 <h1 id="h1">Das Spektrum sichtbar machen.</h1>
-<p class="lead">Wir bauen ein eigenes, passives Funk-Empfangsnetz auf Basis von Software Defined Radios (SDR): selbst gebaute Stationen, eigene Software, eigene Darstellung. Eine erste Empfangsstation läuft, der Ausbau auf mehrere Stationen ist in Arbeit.</p>
-<ul class="ops-tags" aria-label="Eckpunkte"><li>SDR-Empfang</li><li>Passiv</li><li>Im Aufbau</li></ul>
+<p class="lead">Wir entwickeln ein eigenes, passives Funkempfangssystem auf Basis von Software Defined Radios (SDR) und nutzen dabei passives Radar: eigene Hardware, eigene Software, eigene Darstellung.</p>
+<ul class="ops-tags" aria-label="Eckpunkte"><li>SDR-Empfang</li><li>Passives Radar</li><li>Im Aufbau</li></ul>
 </div>
 </div>
 <div class="map-hud" aria-hidden="true"><span>LAGEBILD</span><span class="on">SIMULATION &middot; KEINE ECHTDATEN</span></div>
@@ -56,12 +56,12 @@
 </section>
 <section class="ops-sec" id="netz" aria-labelledby="h-netz">
 <div class="wrap ops-cols">
-<div><span class="sec-num" aria-hidden="true">01</span><h2 id="h-netz">Was wir tun</h2><p class="ops-quote">Ein Empfänger sieht einen Ausschnitt. Mehrere sehen das Muster.</p></div>
+<div><span class="sec-num" aria-hidden="true">01</span><h2 id="h-netz">Was wir tun</h2><p class="ops-quote">Das Spektrum verrät mehr, als man hört.</p></div>
 <div>
 <p class="lead">Das Funkspektrum ist eine unsichtbare Landschaft. Um sie zu lesen, braucht es Empfänger, die genug hören, Software, die genug versteht, und Geduld.</p>
-<p>Ein Software Defined Radio ist ein Funkempfänger, dessen Verhalten in Software liegt statt in Bauteilen. Dasselbe Gerät hört, je nach Programm, ganz Verschiedenes. Das macht es zum passenden Baustein für ein Netz, das sich weiterentwickeln soll.</p>
-<p>Unser Schwerpunkt ist der passive Empfang offener Signale und die Auswertung dessen, was sie über die Ausbreitung verraten. Dazu gehört der Empfang von Reflexionen bekannter Sender, zum Beispiel am Weltraumradar GRAVES, an Satelliten und Meteoren.</p>
-<p>Stand: Die Bediensoftware (der Leitstand) ist weit entwickelt und läuft mit Testdaten. Die Empfangsstation ist im Aufbau, weitere Stationen sind geplant. Standorte und Stückzahlen nennen wir hier bewusst nicht.</p>
+<p>Ein Software Defined Radio ist ein Funkempfänger, dessen Verhalten in Software liegt statt in Bauteilen. Dasselbe Gerät hört, je nach Programm, ganz Verschiedenes. Das macht es zum passenden Baustein für ein System, das sich weiterentwickeln soll.</p>
+<p>Wir nutzen passives Radar: Wir senden nichts, sondern werten Reflexionen bestehender Sender aus, zum Beispiel des Weltraumradars GRAVES und von DAB+-Sendern. Dazu kommt der passive Empfang offener Signale und die Auswertung dessen, was sie über die Ausbreitung verraten.</p>
+<p>Stand: Die Bediensoftware (der Leitstand) ist weit entwickelt und läuft mit Testdaten. Das Projekt ist im Aufbau. Zu Standorten und Anzahl machen wir keine Angaben.</p>
 </div>
 </div>
 </section>
@@ -132,7 +132,7 @@
 <div><span class="sec-num" aria-hidden="true">04</span><h2 id="h-rahmen">Rahmen</h2></div>
 <div>
 <p class="lead">Wir empfangen ausschliesslich passiv. Wir entschlüsseln keine fremden Signale und zeichnen keine Gesprächsinhalte auf. Eigene Funkverbindungen betreiben wir im zulässigen Rahmen.</p>
-<p>Standorte und Stückzahlen nennen wir auf dieser Seite nicht.</p>
+<p>Zu Standorten und Anzahl machen wir keine Angaben.</p>
 <p><a class="sig-more" href="/kontakt.html">Kontakt aufnehmen</a></p>
 </div>
 </div>
