@@ -1,32 +1,97 @@
 <!doctype html>
 <html lang="de-CH">
+<head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kundenportal: Projektansicht (Demo)</title>
-<link rel="stylesheet" href="app.css">
-<link rel="icon" href="data:,">
-<div class="demo-hinweis">Demo mit Beispieldaten. Alle Firmen und Zahlen sind erfunden. Daten bleiben in Ihrem Browser. Die Projektansicht ist ein Konzept und so noch nicht verfügbar.</div>
-<header class="kopf" id="kopf" hidden>
-  <a class="marke" href="#/">Kundenportal: Projektansicht</a>
-  <nav aria-label="Hauptnavigation" id="nav"></nav>
-  <label class="wechsel"><span>Rolle in der Demo</span><select id="benutzer"></select></label>
-  <button type="button" id="reset">Zurücksetzen</button>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Kundenportal: Projektansicht (Live-Demo) | Under Pressure</title>
+<meta name="description" content="Eine Erweiterung für das Kundenportal: Anfrage, Richtpreis, Auftrag, Meilensteine und Freigaben an einem Ort.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b0e12">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=c4907562">
+<link rel="stylesheet" href="/assets/css/demo.css?v=c8d8fde1">
+<link rel="stylesheet" href="app.css?v=2">
+<script src="/assets/js/main.js?v=78a8e4cc" defer></script>
+<script src="/assets/js/demo-common.js?v=a6336182" defer></script>
+<script src="rahmen.js?v=2" defer></script>
+<script type="module" src="app.js?v=2"></script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/" aria-label="Under Pressure, Startseite">Under Pressure</a>
+<nav class="nav-desktop" aria-label="Hauptnavigation">
+<ul><li><a href="/">Start</a></li><li><a href="/produkte.html">Produkte</a></li><li><a href="/software.html">Software</a></li><li><a href="/pentesting.html">Pentesting</a></li><li><a href="/demos/" aria-current="page">Demos</a></li><li><a href="/fpv.html">Drohnen</a></li><li><a href="/aerospace.html">Aerospace</a></li><li><a href="/rf-spektrum.html">RF-Spektrum</a></li><li><a href="/k705.html">U-Boote</a></li><li><a href="/unternehmen.html">Unternehmen</a></li><li><a href="/kontakt.html">Kontakt</a></li><li><a class="login" href="/intern/" title="Geschützter Kundenbereich">Login</a></li><li><a class="lang" href="/en/demos/" hreflang="en" lang="en" title="English version">EN</a></li></ul>
+</nav>
+<details class="nav-mobile">
+<summary>Menü</summary>
+<nav aria-label="Hauptnavigation"><ul><li><a href="/">Start</a></li><li><a href="/produkte.html">Produkte</a></li><li><a href="/software.html">Software</a></li><li><a href="/pentesting.html">Pentesting</a></li><li><a href="/demos/" aria-current="page">Demos</a></li><li><a href="/fpv.html">Drohnen</a></li><li><a href="/aerospace.html">Aerospace</a></li><li><a href="/rf-spektrum.html">RF-Spektrum</a></li><li><a href="/k705.html">U-Boote</a></li><li><a href="/unternehmen.html">Unternehmen</a></li><li><a href="/kontakt.html">Kontakt</a></li><li><a href="/intern/">Kunden-Login</a></li><li><a href="/en/demos/" hreflang="en" lang="en">English version</a></li></ul></nav>
+</details>
+</div>
 </header>
-<main id="inhalt" tabindex="-1"></main>
+<main id="main">
+<div class="page-head demo-head"><div class="wrap"><p class="eyebrow">Live-Demo &middot; Konzept &middot; <a href="/demos/">Alle Demos</a></p><h1>Kundenportal: Projektansicht</h1><p class="lead">Eine Erweiterung für das Kundenportal: Anfrage, Richtpreis, Auftrag, Meilensteine und Freigaben an einem Ort.</p></div></div>
+<div class="demo-wrap">
+<div class="wrap demo-bar">
+<div class="tabs" role="tablist" aria-label="Demo oder Handbuch">
+<button role="tab" id="tab-demo" aria-controls="panel-demo" aria-selected="true" type="button">Demo</button>
+<button role="tab" id="tab-man" aria-controls="panel-man" aria-selected="false" type="button" tabindex="-1">Handbuch</button>
+</div>
+<p class="demo-note"><span>Konzept mit erfundenen Beispieldaten. Alles bleibt in Ihrem Browser.</span> <button type="button" class="linkish" id="demo-reset">Demo zurücksetzen</button></p>
+</div>
+<div role="tabpanel" id="panel-demo" aria-labelledby="tab-demo" class="panel"><div class="wrap wide">
+<div id="app" class="appframe t-portal t-projekt" data-lang="de">
+<div class="win-chrome" aria-hidden="true"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-url"><b>https://</b>portal.beispiel-ag.ch/projekte</span></div>
+<div class="app-shell"><div class="app-bg" aria-hidden="true"></div>
+<header class="p-head"><div class="p-head-inner kopf" id="kopf">
+<div class="p-brand"><b>Kundenportal</b><span>Beispiel AG</span></div>
+<nav aria-label="App-Navigation" id="nav"></nav>
+<div class="p-actions" id="aktionen"><select id="benutzer" aria-label="Rollenwahl der Demo"></select></div>
+</div></header>
+<div id="inhalt" tabindex="-1" data-kicker="Projekte"><p class="noscript">Die Demo benötigt JavaScript.</p></div>
+</div>
 <div id="meldung" role="status" aria-live="polite"></div>
 <dialog id="dialog">
-  <form method="dialog">
-    <h2 id="dialog-titel"></h2>
-    <p id="dialog-text"></p>
-    <div id="dialog-felder"></div>
-    <p class="fehler" id="dialog-fehler" role="alert"></p>
-    <div class="knoepfe">
-      <button value="nein" formnovalidate>Abbrechen</button>
-      <button value="ja" class="primaer" id="dialog-ok"></button>
-    </div>
-  </form>
+<form method="dialog">
+<h2 id="dialog-titel"></h2>
+<p id="dialog-text"></p>
+<div id="dialog-felder"></div>
+<p class="fehler" id="dialog-fehler" role="alert"></p>
+<div class="knoepfe"><button value="nein" formnovalidate>Abbrechen</button><button value="ja" class="primaer" id="dialog-ok"></button></div>
+</form>
 </dialog>
-<script type="module" src="app.js"></script>
+</div>
+</div></div>
+<div role="tabpanel" id="panel-man" aria-labelledby="tab-man" class="panel" hidden><div class="wrap"><div class="prose manual"><h2>Handbuch: Projektansicht</h2><h3>Zweck</h3><p>Die Projektansicht zeigt, wie ein bestehendes Kundenportal um Projekte erweitert werden kann. Sie ist ein Konzept und so noch nicht verfügbar. Dateiablage und Freigabe-Links bleiben im Kundenportal.</p><h3>In zwei Minuten ausprobieren</h3><ul class="ticks"><li>Rolle «Kunde A» wählen und unter «Neue Anfrage» etwas einreichen.</li><li>Als «Engineering-Team» die Anfrage in Prüfung nehmen, Richtpreis erfassen und zur Freigabe vorlegen.</li><li>Als «Projektleitung» den Richtpreis an den Kunden freigeben. Erst jetzt sieht der Kunde eine Zahl.</li><li>Als «Kunde A» beauftragen, danach als «Projektleitung» in ein Projekt überführen.</li><li>Unter «System» sehen Sie, was an andere Systeme ginge, den Notfallschalter und das Protokoll.</li></ul><h3>Hinweis zur Demo</h3><p>Es gibt kein Login. Die Auswahl oben rechts ist die Rollenwahl der Demo. Rechte und Kundentrennung sind hier im Browser nachgebildet, die Umsysteme sind simuliert.</p><h3>Echte Lösung</h3><p>Rollen und Kundentrennung prüft der Server, Projekte liegen in einer Datenbank, und die Anbindung an ERP oder Zeiterfassung wird pro Firma gebaut.</p></div></div></div>
+</div>
+</main>
+<section class="cta-band" aria-labelledby="h-cta">
+<div class="wrap">
+<p class="eyebrow">Nächster Schritt</p>
+<h2 id="h-cta">Soll so etwas bei Ihnen laufen?</h2>
+<p>Beschreiben Sie uns in ein paar Sätzen, worum es geht. Sie erhalten eine ehrliche Einschätzung und eine Offerte, ohne Folgekosten.</p>
+<div class="cta"><a class="btn primary" href="/kontakt.html">Projekt anfragen</a><a class="btn" href="tel:+41779217136">+41 77 921 71 36</a></div>
+</div>
+</section>
+<footer class="site-footer">
+<div class="wrap foot-grid">
+<div>
+<p class="foot-brand">Under Pressure</p>
+<p>Software für Unternehmen in der Schweiz: die Produkte ARGUS und KAIROS, Websites, Web-Apps und Betriebssoftware. Sitz in Luzern.</p>
+</div>
+<div><p class="foot-h">Seiten</p><ul><li><a href="/">Start</a></li><li><a href="/produkte.html">Produkte</a></li><li><a href="/software.html">Software</a></li><li><a href="/pentesting.html">Pentesting</a></li><li><a href="/demos/">Demos</a></li><li><a href="/fpv.html">Drohnen</a></li><li><a href="/aerospace.html">Aerospace</a></li><li><a href="/rf-spektrum.html">RF-Spektrum</a></li><li><a href="/k705.html">U-Boote</a></li><li><a href="/unternehmen.html">Unternehmen</a></li><li><a href="/kontakt.html">Kontakt</a></li></ul></div>
+<div><p class="foot-h">Kontakt</p><ul><li><a href="tel:+41779217136">+41 77 921 71 36</a></li><li><a href="mailto:info@underpressure.ch">info@underpressure.ch</a></li><li>Luzern, Schweiz</li><li><a href="/intern/">Kunden-Login</a></li></ul></div>
+</div>
+<div class="wrap foot-base">
+<span>&copy; 2026 Under Pressure</span>
+<span><a href="/impressum.html">Impressum</a> &middot; <a href="/datenschutz.html">Datenschutz</a></span>
+</div>
+</footer>
+<div class="alt-readout" aria-hidden="true">Höhe <b id="alt-value">0</b> m</div>
+</body>
 </html>
