@@ -5,25 +5,25 @@
   if (!sim) return;
   var de = (document.documentElement.lang || 'de').slice(0, 2) === 'de';
   var T = de ? {
-    pause: 'Pause', play: 'Fortsetzen', sim: 'SIMULATION', freq: 'Frequenz (MHz)', noise: 'Rauschboden',
-    level: 'Pegel', now: 'jetzt', bc: 'Rundfunksignal', nb: 'Schmalbandträger', off: 'zurzeit nicht aktiv', on: 'aktiv',
-    range: 'Frequenzbereich', time: 'Zeit', dur: 'Dauer', peak: 'Spitzenpegel', snr: 'SNR', cls: 'Klassifikations\u00advorschlag',
-    show: 'Im Spektrum anzeigen', cont: 'dauerhaft', example: 'Synthetischer Ausschnitt',
-    speed: 'Geschwindigkeit', course: 'Kurs', extra: 'Mehrweglänge', delay: 'Laufzeitdifferenz', dopp: 'Dopplerablage', post: 'Spitze nach Integration',
-    overNoise: 'dB über Rauschen', corrX: 'Mehrweglänge (km)', corrY: 'dB über Rauschen', rdX: 'Mehrweglänge (km)', rdY: 'Doppler (Hz)',
-    offs: 'Ablage von 227.360 MHz (kHz)', tx: 'Beispielsender', rx: 'Empfänger', obj: 'Objekt ',
-    st: 'Beispielstation ', brg: 'Peilung ', fix: 'Schnittpunkt', nofix: 'Kein Schnittpunkt: mindestens zwei Stationen nötig', event: 'Ereignis', hidden: 'ausgeblendet',
-    spread: 'Sektoren: angenommener Winkelfehler ±3°', fixed: 'aus den sichtbaren Peilungen berechnet', simulated: 'simuliert', freqL: 'Frequenz'
+    pause: 'Pause', play: 'Fortsetzen', sim: 'SIMULATION', freq: 'Band K (kU)', noise: 'Nullton',
+    level: 'Pegel', now: 'jetzt', bc: 'Träger', nb: 'Schmalbandträger', off: 'schweigt', on: 'aktiv',
+    range: 'Bandbereich', time: 'Zeit', dur: 'Dauer', peak: 'Spitzenpegel', snr: 'Klarheit', cls: 'Deutungs\u00advorschlag',
+    show: 'Im Spektrum anzeigen', cont: 'dauerhaft', example: 'Erfundener Ausschnitt',
+    speed: 'Unruhe', course: 'Neigung', extra: 'Gitterabstand', delay: 'Phasenversatz', dopp: 'Schattendrift', post: 'Kohärenz nach Faltung',
+    overNoise: 'über Nullton', corrX: 'Gitterabstand (\u0393)', corrY: 'Kohärenz', rdX: 'Versatz (\u03ba)', rdY: 'Drift (\u03b8)',
+    offs: 'Ablage vom Nullton', tx: 'Quelle', rx: 'Resonator', obj: 'Störkörper ',
+    st: 'Beispielstation ', brg: 'Resonanz ', fix: 'Verdacht', nofix: 'Kein Verdacht: mindestens zwei Stationen nötig', event: 'Ereignis', hidden: 'ausgeblendet',
+    spread: 'Sektoren: angenommenes Unbehagen', fixed: 'aus den sichtbaren Linien erahnt', simulated: 'erfunden', freqL: 'Band'
   } : {
-    pause: 'Pause', play: 'Resume', sim: 'SIMULATION', freq: 'Frequency (MHz)', noise: 'Noise floor',
-    level: 'Level', now: 'now', bc: 'Broadcast signal', nb: 'Narrowband carrier', off: 'currently inactive', on: 'active',
-    range: 'Frequency range', time: 'Time', dur: 'Duration', peak: 'Peak level', snr: 'SNR', cls: 'Suggested classification',
-    show: 'Show in spectrum', cont: 'continuous', example: 'Synthetic excerpt',
-    speed: 'Speed', course: 'Course', extra: 'Extra path length', delay: 'Delay', dopp: 'Doppler offset', post: 'Peak after integration',
-    overNoise: 'dB above noise', corrX: 'Extra path length (km)', corrY: 'dB above noise', rdX: 'Extra path length (km)', rdY: 'Doppler (Hz)',
-    offs: 'Offset from 227.360 MHz (kHz)', tx: 'Example transmitter', rx: 'Receiver', obj: 'Object ',
-    st: 'Example station ', brg: 'Bearing ', fix: 'Intersection', nofix: 'No intersection: at least two stations needed', event: 'Event', hidden: 'hidden',
-    spread: 'Sectors: assumed angular error ±3°', fixed: 'computed from the visible bearings', simulated: 'simulated', freqL: 'Frequency'
+    pause: 'Pause', play: 'Resume', sim: 'SIMULATION', freq: 'Band K (kU)', noise: 'Null tone',
+    level: 'Level', now: 'now', bc: 'Carrier', nb: 'Narrowband carrier', off: 'silent', on: 'active',
+    range: 'Band range', time: 'Time', dur: 'Duration', peak: 'Peak level', snr: 'Clarity', cls: 'Suggested reading',
+    show: 'Show in spectrum', cont: 'continuous', example: 'Invented excerpt',
+    speed: 'Restlessness', course: 'Tilt', extra: 'Lattice distance', delay: 'Phase offset', dopp: 'Shadow drift', post: 'Coherence after folding',
+    overNoise: 'above null tone', corrX: 'Lattice distance (\u0393)', corrY: 'Coherence', rdX: 'Offset (\u03ba)', rdY: 'Drift (\u03b8)',
+    offs: 'Offset from null tone', tx: 'Source', rx: 'Resonator', obj: 'Body ',
+    st: 'Example station ', brg: 'Resonance ', fix: 'Suspicion', nofix: 'No suspicion: at least two stations needed', event: 'Event', hidden: 'hidden',
+    spread: 'Sectors: assumed unease', fixed: 'guessed from the visible lines', simulated: 'invented', freqL: 'Band'
   };
   var $ = function (s) { return sim.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(sim.querySelectorAll(s)); };
@@ -76,12 +76,12 @@
     return { X: X, Y: Y, m: m, pw: pw, ph: ph };
   }
 
-  /* ---------- Szenario A: UKW-Band ---------- */
-  var F0 = 209, F1 = 230, N = 1024, FLOOR = -95;
+  /* ---------- Szenario A: erfundenes Band ---------- */
+  var F0 = 211, F1 = 347, N = 1024, FLOOR = -95;
   var SIG = [
-    { f: 209.936, p: -38 }, { f: 211.648, p: -52 }, { f: 213.36, p: -29 }, { f: 215.072, p: -46 }, { f: 216.928, p: -34 },
-    { f: 220.352, p: -43 }, { f: 222.064, p: -57 }, { f: 223.936, p: -36 }, { f: 227.36, p: -31 },
-    { f: 218.64, p: -68, nb: true }
+    { f: 219.4, p: -38 }, { f: 231.9, p: -52 }, { f: 243.3, p: -29 }, { f: 256.1, p: -46 }, { f: 289.7, p: -34 },
+    { f: 301.2, p: -43 }, { f: 313.6, p: -57 }, { f: 324.4, p: -36 }, { f: 337.1, p: -31 },
+    { f: 273.313, p: -68, nb: true }
   ];
   function nbOn(t) { var s = ((t % 30) + 30) % 30; return s < 8; }
   function levelOf(s, t) { return s.p + 1.6 * Math.sin(t * 0.7 + s.f) + 0.9 * Math.sin(t * 2.3 + s.f * 3); }
@@ -90,7 +90,7 @@
     for (i = 0; i < N; i++) row[i] = FLOOR + 2.3 * gauss();
     SIG.forEach(function (s) {
       if (s.nb && !nbOn(t)) return;
-      var lv = levelOf(s, t), hw = s.nb ? 0.013 : 0.768, c = (s.f - F0) / df, span = Math.ceil(hw * 1.8 / df);
+      var lv = levelOf(s, t), hw = s.nb ? 0.085 : 4.4, c = (s.f - F0) / df, span = Math.ceil(hw * 1.8 / df);
       for (i = Math.max(0, Math.floor(c - span)); i <= Math.min(N - 1, Math.ceil(c + span)); i++) {
         var d = Math.abs((i + .5) * df + F0 - s.f) / hw, v = lv - 6 * Math.pow(d, 4) + 1.5 * gauss();
         if (s.nb && Math.abs(i + .5 - c) <= 1) v = lv + .6 * gauss();
@@ -133,13 +133,13 @@
   }
 
   var cSpec = $('[data-c="spec"]'), cWf = $('[data-c="wf"]'), cTime = $('[data-c="time"]');
-  var FT = [210, 214, 218, 222, 226, 230], FTS = [210, 220, 230];
+  var FT = [220, 245, 270, 295, 320, 345], FTS = [230, 280, 330];
   function idxOf(f) { return Math.max(0, Math.min(N - 1, Math.floor((f - F0) / (F1 - F0) * N))); }
   function levelAt(v, f) { var i = idxOf(f), m = v[i]; if (i > 0) m = Math.max(m, v[i - 1]); if (i < N - 1) m = Math.max(m, v[i + 1]); return m; }
   function drawA() {
     var s = SIG[markerIdx], last = hist[hist.length - 1].v, c, a, g;
     if ((c = ctx2d(cSpec))) {
-      g = c.g; a = axes(c, { x0: F0, x1: F1, y0: -110, y1: -10, xt: FT, xtS: FTS, yt: [-100, -80, -60, -40, -20], ylabel: 'dBFS', xlabel: T.freq });
+      g = c.g; a = axes(c, { x0: F0, x1: F1, y0: -110, y1: -10, xt: FT, xtS: FTS, yt: [-100, -80, -60, -40, -20], ylabel: T.level, xlabel: T.freq });
       g.setLineDash([3, 4]); g.strokeStyle = C.dim; g.beginPath(); g.moveTo(a.m.l, a.Y(FLOOR)); g.lineTo(a.m.l + a.pw, a.Y(FLOOR)); g.stroke(); g.setLineDash([]);
       g.strokeStyle = C.trace; g.beginPath();
       var cols = Math.floor(a.pw), x, i;
@@ -165,20 +165,20 @@
       mark(c);
     }
     if ((c = ctx2d(cTime))) {
-      g = c.g; a = axes(c, { x0: -60, x1: 0, y0: -110, y1: -10, xt: [-60, -45, -30, -15, 0], xtS: [-60, -30, 0], yt: [-100, -60, -20], ylabel: 'dBFS', xf: function (v) { return v ? fx(v, 0) + ' s' : T.now; } });
+      g = c.g; a = axes(c, { x0: -60, x1: 0, y0: -110, y1: -10, xt: [-60, -45, -30, -15, 0], xtS: [-60, -30, 0], yt: [-100, -60, -20], ylabel: T.level, xf: function (v) { return v ? fx(v, 0) + ' s' : T.now; } });
       g.strokeStyle = C.acc; g.beginPath();
       var t1 = hist[hist.length - 1].t;
       hist.forEach(function (h, k) { var px = a.X(Math.max(-60, h.t - t1)), py = a.Y(levelAt(h.v, s.f)); if (k) g.lineTo(px, py); else g.moveTo(px, py); });
       g.stroke(); mark(c);
     }
     var lv = levelAt(last, s.f), act = !s.nb || nbOn(hist[hist.length - 1].t);
-    var txt = fx(s.f, 3) + ' MHz  |  ' + fx(lv, 0) + ' dBFS  |  ' + (act ? T.snr + ' ' + fx(lv - FLOOR, 0) + ' dB' : T.off);
+    var txt = fx(s.f, 3) + ' kU  |  ' + fx(lv, 0) + ' ρ  |  ' + (act ? T.snr + ' ' + fx(lv - FLOOR, 0) + '' : T.off);
     var out = $('[data-read-a]');
     if (out.textContent !== txt) out.textContent = txt;
   }
   var sel = $('[data-marker]');
   SIG.map(function (s, i) { return { s: s, i: i }; }).sort(function (a, b) { return a.s.f - b.s.f; }).forEach(function (o) {
-    var op = el('option', null, fx(o.s.f, 3) + ' MHz, ' + (o.s.nb ? T.nb : T.bc)); op.value = o.i; if (o.i === markerIdx) op.selected = true; sel.appendChild(op);
+    var op = el('option', null, fx(o.s.f, 3) + ' kU, ' + (o.s.nb ? T.nb : T.bc)); op.value = o.i; if (o.i === markerIdx) op.selected = true; sel.appendChild(op);
   });
   sel.addEventListener('change', function () { markerIdx = +sel.value; drawA(); });
   [cSpec, cWf].forEach(function (cv) {
@@ -198,19 +198,19 @@
 
   /* ---------- Szenario B: Ereignisse ---------- */
   var EV = [
-    { a: '09:13:30', d: 8, f0: 218.627, f1: 218.653, p: -68, m: 9, k: de ? 'Schmalbandträger, zeitweise aktiv, nicht zugeordnet' : 'Narrowband carrier, intermittent, unassigned', shape: 'line' },
-    { a: '09:13:00', d: 8, f0: 218.627, f1: 218.653, p: -68, m: 9, k: de ? 'Schmalbandträger, Wiederholung nach 30 s' : 'Narrowband carrier, repeats after 30 s', shape: 'line' },
-    { a: '09:12:41', d: 0, f0: 226.592, f1: 228.128, p: -31, m: 4, k: de ? 'DAB+-Ensemble, dauerhaft' : 'DAB+ ensemble, continuous', shape: 'fm' },
-    { a: '09:11:57', d: 0.4, f0: 212.1, f1: 215.3, p: -78, k: de ? 'Kurzer breitbandiger Impuls, mögliche Störung' : 'Short broadband pulse, possible interference', shape: 'pulse' },
-    { a: '09:10:15', d: 115, f0: 221.296, f1: 222.832, p: -57, m: 7, k: de ? 'Pegelanstieg um 9 dB, mögliche Ausbreitungsänderung' : 'Level rise of 9 dB, possible change in propagation', shape: 'rise' },
-    { a: '09:09:03', d: 0.7, f0: 225.548, f1: 225.748, p: -81, k: de ? 'Kurzzeitiges Signal auf sonst freiem Kanal, unklar (Störung oder Nebenaussendung)' : 'Short signal on an otherwise empty channel, unclear (interference or spurious emission)', shape: 'burst' }
+    { a: '09:13:30', d: 8, f0: 273.23, f1: 273.4, p: -68, m: 9, k: de ? 'Schmalbandträger. Wieder da, acht Sekunden, wie immer' : 'Narrowband carrier. Back again, eight seconds, as always', shape: 'line' },
+    { a: '09:13:00', d: 8, f0: 273.23, f1: 273.4, p: -68, m: 9, k: de ? 'Schmalbandträger. Auf die Sekunde pünktlich' : 'Narrowband carrier. On time to the second', shape: 'line' },
+    { a: '09:12:41', d: 0, f0: 332.7, f1: 341.5, p: -31, m: 8, k: de ? 'Dauerträger. Verdächtig unauffällig' : 'Continuous carrier. Suspiciously unremarkable', shape: 'fm' },
+    { a: '09:11:57', d: 0.4, f0: 238, f1: 259, p: -78, k: de ? 'Kurzer Impuls, verstummte sobald jemand hinsah' : 'Short pulse, stopped as soon as someone looked', shape: 'pulse' },
+    { a: '09:10:15', d: 115, f0: 309.2, f1: 318, p: -57, m: 6, k: de ? 'Der Dienstagston. Heute ist Mittwoch' : 'The Tuesday tone. Today is Wednesday', shape: 'rise' },
+    { a: '09:09:03', d: 0.7, f0: 327.1, f1: 328.6, p: -81, k: de ? 'Antwort auf eine Frage, die wir nicht gestellt haben' : 'Reply to a question we did not ask', shape: 'burst' }
   ];
   var evSel = 0, evList = $('[data-events]'), evDet = $('[data-evdetail]'), evCanvas = null;
   function evDur(e) { return e.d === 0 ? T.cont : fx(e.d, e.d < 1 ? 1 : 0) + ' s'; }
   function evDraw() {
     if (!evCanvas) return;
     var c = ctx2d(evCanvas); if (!c) return;
-    var e = EV[evSel], wide = e.shape === 'pulse' ? 8 : (e.shape === 'line' ? .2 : Math.max(1, (e.f1 - e.f0) * 2));
+    var e = EV[evSel], wide = e.shape === 'line' ? 1.4 : Math.max(6, (e.f1 - e.f0) * 2);
     var mid = (e.f0 + e.f1) / 2, x0 = mid - wide / 2, x1 = mid + wide / 2;
     var dec = wide > 2 ? 0 : (wide < .5 ? 2 : 1);
     var tk = [x0 + wide * .1, mid, x1 - wide * .1];
@@ -242,8 +242,8 @@
     EV.forEach(function (e, i) {
       var b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', i === evSel ? 'true' : 'false');
       b.appendChild(el('span', 't', e.a));
-      b.appendChild(el('span', 'f', fx((e.f0 + e.f1) / 2, 2) + ' MHz'));
-      b.appendChild(el('span', 's', fx(e.p, 0) + ' dBFS'));
+      b.appendChild(el('span', 'f', fx((e.f0 + e.f1) / 2, 2) + ' kU'));
+      b.appendChild(el('span', 's', fx(e.p, 0) + ' ρ'));
       b.appendChild(el('span', 'k', e.k));
       b.addEventListener('click', function () {
         evSel = i;
@@ -260,7 +260,7 @@
     evCanvas = el('canvas', 'rf-c rf-c-ev'); evCanvas.setAttribute('role', 'img'); evCanvas.setAttribute('aria-label', T.example + ': ' + e.k);
     evDet.appendChild(evCanvas);
     var dl = el('dl', 'rf-kv');
-    kv(dl, [[T.time, e.a], [T.dur, evDur(e)], [T.range, fx(e.f0, 3) + ' – ' + fx(e.f1, 3) + ' MHz'], [T.peak, fx(e.p, 0) + ' dBFS'], [T.snr, fx(e.p - FLOOR, 0) + ' dB'], [T.cls, e.k]]);
+    kv(dl, [[T.time, e.a], [T.dur, evDur(e)], [T.range, fx(e.f0, 3) + ' – ' + fx(e.f1, 3) + ' kU'], [T.peak, fx(e.p, 0) + ' ρ'], [T.snr, fx(e.p - FLOOR, 0) + ''], [T.cls, e.k]]);
     evDet.appendChild(dl);
     if (e.m !== undefined) {
       var b = el('button', null, T.show); b.type = 'button';
@@ -271,26 +271,21 @@
   }
 
   /* ---------- Szenario C: passives Radar ---------- */
-  var LIGHT = 299792458, FC = 227.36e6, LAMBDA = LIGHT / FC;
-  var TX = { x: -18, y: 12 }, RX = { x: 0, y: 0 };
   var OBJ = [
-    { x: 6, y: 18, v: 230, c: 250, snr: 22 },
-    { x: -6, y: -16, v: 140, c: 40, snr: 17 },
-    { x: 18, y: 4, v: 70, c: 330, snr: 14 }
+    { v: 31, c: 112, snr: 22, p: 0.3 },
+    { v: 17, c: 48, snr: 17, p: 2.4 },
+    { v: 8, c: 301, snr: 14, p: 4.4 }
   ];
   function state(o, t) {
-    var r = o.c * Math.PI / 180, vx = o.v * Math.sin(r), vy = o.v * Math.cos(r);
-    var x = o.x + vx * t / 1000, y = o.y + vy * t / 1000;
-    var dt = Math.hypot(x - TX.x, y - TX.y), dr = Math.hypot(x - RX.x, y - RX.y);
-    var rate = ((x - TX.x) * vx + (y - TX.y) * vy) / dt + ((x - RX.x) * vx + (y - RX.y) * vy) / dr;
-    var L = Math.hypot(TX.x - RX.x, TX.y - RX.y), dR = dt + dr - L;
-    return { x: x, y: y, sum: dt + dr, L: L, dR: dR, tau: dR * 1e9 / LIGHT, fd: -rate / LAMBDA };
+    var u = o.p + t * 0.021;
+    return { x: 19 * Math.cos(u * 1.7), y: 17 * Math.sin(u * 2.3), dR: 31 + 21 * Math.sin(u), tau: 140 + 90 * Math.cos(u * 1.3), fd: 300 * Math.sin(u * 0.83 + o.p) };
   }
+  var TX = { x: -18, y: 12 }, RX = { x: 0, y: 0 };
   var objSel = 0, tSel = 0;
   function seeded(seed) { return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; }
   function drawChannel(cv, top, seed) {
     var c = ctx2d(cv); if (!c) return;
-    var a = axes(c, { x0: -1200, x1: 1200, y0: -110, y1: -10, xt: [-800, 0, 800], yt: [-100, -60, -20], ylabel: 'dBFS', xlabel: T.offs });
+    var a = axes(c, { x0: -1200, x1: 1200, y0: -110, y1: -10, xt: [-800, 0, 800], yt: [-100, -60, -20], ylabel: T.level, xlabel: T.offs });
     var rnd = seeded(seed), sh = seeded(5), g = c.g, i, n = 260;
     g.strokeStyle = C.trace; g.beginPath();
     for (i = 0; i <= n; i++) {
@@ -317,7 +312,7 @@
     var px = a.X(s.dR);
     g.strokeStyle = C.acc; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(px, a.m.t); g.lineTo(px, a.m.t + a.ph); g.stroke(); g.setLineDash([]);
     g.fillStyle = C.acc; g.textAlign = px > c.w * .65 ? 'right' : 'left';
-    g.fillText(fx(s.dR, 1) + ' km / ' + fx(s.tau, 1) + ' µs', px + (px > c.w * .65 ? -7 : 7), a.m.t + 11);
+    g.fillText(fx(s.dR, 1) + ' \u0393 / ' + fx(s.tau, 1) + ' \u03ba', px + (px > c.w * .65 ? -7 : 7), a.m.t + 11);
     mark(c);
   }
   function drawRD() {
@@ -349,12 +344,14 @@
       g.beginPath(); g.moveTo(X(k), 0); g.lineTo(X(k), c.h); g.stroke();
       g.beginPath(); g.moveTo(0, Y(k)); g.lineTo(c.w, Y(k)); g.stroke();
     }
-    var s = state(OBJ[objSel], tSel), A = s.sum / 2, f = s.L / 2, B = Math.sqrt(Math.max(0, A * A - f * f));
-    g.save(); g.translate(X((TX.x + RX.x) / 2), Y((TX.y + RX.y) / 2)); g.rotate(-Math.atan2(RX.y - TX.y, RX.x - TX.x));
-    g.strokeStyle = 'rgba(255,122,89,.6)'; g.setLineDash([4, 4]); g.beginPath(); g.ellipse(0, 0, A * sc, B * sc, 0, 0, 2 * Math.PI); g.stroke(); g.restore();
-    g.setLineDash([]);
-    g.strokeStyle = C.dim; g.beginPath(); g.moveTo(X(TX.x), Y(TX.y)); g.lineTo(X(RX.x), Y(RX.y)); g.stroke();
-    g.strokeStyle = C.acc; g.beginPath(); g.moveTo(X(TX.x), Y(TX.y)); g.lineTo(X(s.x), Y(s.y)); g.lineTo(X(RX.x), Y(RX.y)); g.stroke();
+    var s = state(OBJ[objSel], tSel);
+    g.strokeStyle = 'rgba(255,122,89,.6)'; g.setLineDash([4, 4]); g.beginPath();
+    for (k = 0; k <= 240; k++) {
+      var w = k / 240 * 2 * Math.PI, rr = 21 + 5 * Math.sin(3 * w + objSel);
+      g[k ? 'lineTo' : 'moveTo'](X(rr * Math.cos(w)), Y(rr * Math.sin(w)));
+    }
+    g.stroke(); g.setLineDash([]);
+    g.strokeStyle = C.acc; g.beginPath(); g.moveTo(X(TX.x), Y(TX.y)); g.quadraticCurveTo(X(s.y), Y(-s.x), X(s.x), Y(s.y)); g.quadraticCurveTo(X(-s.y), Y(s.x), X(RX.x), Y(RX.y)); g.stroke();
     g.fillStyle = C.fg;
     g.fillRect(X(TX.x) - 4, Y(TX.y) - 4, 8, 8); g.textAlign = 'left'; g.fillText(T.tx, X(TX.x) - 10, Y(TX.y) - 9);
     g.beginPath(); g.moveTo(X(0), Y(0) - 6); g.lineTo(X(0) + 6, Y(0) + 5); g.lineTo(X(0) - 6, Y(0) + 5); g.fill(); g.fillText(T.rx, X(0) + 10, Y(0) + 14);
@@ -365,7 +362,7 @@
       g.beginPath(); g.moveTo(X(p.x), Y(p.y)); g.lineTo(X(p.x) + 18 * Math.sin(r), Y(p.y) - 18 * Math.cos(r)); g.stroke();
       g.fillText(String(i + 1), X(p.x) + 8, Y(p.y) - 8);
     });
-    g.fillStyle = C.txt; g.fillText('10 km', 8, c.h - 14);
+    g.fillStyle = C.txt; g.fillText('10 \u0393', 8, c.h - 14);
     g.strokeStyle = C.txt; g.beginPath(); g.moveTo(8, c.h - 8); g.lineTo(8 + 10 * sc, c.h - 8); g.stroke();
     mark(c);
   }
@@ -375,8 +372,8 @@
     drawChannel($('[data-c="surv"]'), -41, 23);
     drawCorr(s, o); drawRD(); drawGeo();
     kv($('[data-read-c]'), [
-      [T.speed, o.v + ' m/s'], [T.course, o.c + '°'], [T.extra, fx(s.dR, 2) + ' km'],
-      [T.delay, fx(s.tau, 1) + ' µs'], [T.dopp, sgn(s.fd, 0) + ' Hz'], [T.post, o.snr + ' ' + T.overNoise]
+      [T.speed, o.v + ' \u03a9'], [T.course, o.c + '°'], [T.extra, fx(s.dR, 2) + ' \u0393'],
+      [T.delay, fx(s.tau, 1) + ' \u03ba'], [T.dopp, sgn(s.fd, 0) + ' \u03b8'], [T.post, o.snr + ' ' + T.overNoise]
     ]);
   }
   $$('[data-obj]').forEach(function (b) {
@@ -415,7 +412,7 @@
   function drawD() {
     loadRelief();
     var vis = ST.filter(function (s) { return s.on; }), fix = fixOf(vis);
-    var rows = [[T.freqL, '218.640 MHz'], [T.time, '09:13:30, 8 s']];
+    var rows = [[T.freqL, '273.313 kU'], [T.time, '09:13:30, 8 s']];
     ST.forEach(function (s) { rows.push([T.brg + s.n, s.on ? fx(bearing(s), 1) + '°' : T.hidden]); });
     rows.push([T.fix, fix ? T.fixed : T.nofix]);
     kv($('[data-read-d]'), rows);
@@ -459,7 +456,7 @@
     g.lineWidth = 1;
     var bar = 50 * PXKM * sc;
     g.strokeStyle = C.txt; g.beginPath(); g.moveTo(10, c.h - 14); g.lineTo(10, c.h - 9); g.lineTo(10 + bar, c.h - 9); g.lineTo(10 + bar, c.h - 14); g.stroke();
-    g.fillStyle = C.txt; g.textAlign = 'left'; g.fillText('~50 km', 10, c.h - 19);
+    g.fillStyle = C.txt; g.textAlign = 'left'; g.fillText('~50 \u0393', 10, c.h - 19);
     g.fillText('N', 10, 16); g.beginPath(); g.moveTo(13, 38); g.lineTo(13, 21); g.moveTo(9, 26); g.lineTo(13, 21); g.lineTo(17, 26); g.stroke();
     if (!small) { g.textAlign = 'right'; g.fillText(T.spread, c.w - 8, c.h - 8); }
     mark(c);
@@ -471,13 +468,13 @@
 
   /* ---------- Szenario E: Systemstatus ---------- */
   var STATUS = de ? [
-    ['Empfänger', [['Beispielstation A, Referenzkanal', '227.360 MHz, 2.048 MS/s', 'Aktiv', 'ok'], ['Beispielstation A, Überwachungskanal', '227.360 MHz, 2.048 MS/s', 'Aktiv', 'ok'], ['Beispielstation B, Breitband', '209 bis 230 MHz, 25 MS/s', 'Aktiv', 'ok'], ['Beispielstation C, Breitband', 'keine Aufgabe zugeteilt', 'Bereit', 'wait']]],
-    ['Verbindungen', [['A zum Leitstand', 'Antwortzeit 38 ms', 'Verbunden', 'ok'], ['B zum Leitstand', 'Antwortzeit 54 ms', 'Verbunden', 'ok'], ['C zum Leitstand', 'Antwortzeit 47 ms', 'Verbunden', 'ok']]],
-    ['Verarbeitung, Auslastung', [['FFT und Wasserfall', 'Station B', 34], ['Korrelation', 'Station A', 71], ['Ereignisverarbeitung', 'Leitstand', 12], ['Darstellung', 'Leitstand', 18]]]
+    ['Empfänger', [['Beispielstation A, Kanal I', 'Ruhefeld', 'Aktiv', 'ok'], ['Beispielstation A, Kanal II', 'Nachhall', 'Aktiv', 'ok'], ['Beispielstation B', 'Band K, 211 bis 347 kU', 'Aktiv', 'ok'], ['Beispielstation C', 'lauscht dem Schmalbandträger', 'Bereit', 'wait']]],
+    ['Verbindungen', [['A zum Leitstand', 'Nullton stabil', 'Verbunden', 'ok'], ['B zum Leitstand', 'Nullton stabil', 'Verbunden', 'ok'], ['C zum Leitstand', 'Nullton leicht beleidigt', 'Verbunden', 'ok']]],
+    ['Verarbeitung, Auslastung', [['Phasenfaltung', 'Station B', 34], ['Schattenkorrelation', 'Station A', 71], ['Deutung', 'Leitstand', 12], ['Geheimhaltung', 'Leitstand', 98]]]
   ] : [
-    ['Receivers', [['Example station A, reference channel', '227.360 MHz, 2.048 MS/s', 'Active', 'ok'], ['Example station A, surveillance channel', '227.360 MHz, 2.048 MS/s', 'Active', 'ok'], ['Example station B, wideband', '209 to 230 MHz, 25 MS/s', 'Active', 'ok'], ['Example station C, wideband', 'no task assigned', 'Ready', 'wait']]],
-    ['Links', [['A to control room', 'Response time 38 ms', 'Connected', 'ok'], ['B to control room', 'Response time 54 ms', 'Connected', 'ok'], ['C to control room', 'Response time 47 ms', 'Connected', 'ok']]],
-    ['Processing, load', [['FFT and waterfall', 'Station B', 34], ['Correlation', 'Station A', 71], ['Event processing', 'Control room', 12], ['Display', 'Control room', 18]]]
+    ['Receivers', [['Example station A, channel I', 'Rest field', 'Active', 'ok'], ['Example station A, channel II', 'Reverb', 'Active', 'ok'], ['Example station B', 'Band K, 211 to 347 kU', 'Active', 'ok'], ['Example station C', 'listening to the narrowband carrier', 'Ready', 'wait']]],
+    ['Links', [['A to control room', 'Null tone stable', 'Connected', 'ok'], ['B to control room', 'Null tone stable', 'Connected', 'ok'], ['C to control room', 'Null tone slightly offended', 'Connected', 'ok']]],
+    ['Processing, load', [['Phase folding', 'Station B', 34], ['Shadow correlation', 'Station A', 71], ['Interpretation', 'Control room', 12], ['Secrecy', 'Control room', 98]]]
   ];
   (function () {
     var box = $('[data-status]'), NS = 'http://www.w3.org/2000/svg';

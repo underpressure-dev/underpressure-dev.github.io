@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>RF spectrum: passive radar and SDR reception | Under Pressure</title>
-<meta name="description" content="SDR reception, spectrum analysis and passive radar in development. With an interactive control room simulation on synthetic data.">
+<title>RF spectrum: passive radio reception | Under Pressure</title>
+<meta name="description" content="Passive radio reception developed in-house, with an interactive and deliberately altered control room simulation.">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0e12">
@@ -15,8 +15,8 @@
 <link rel="alternate" hreflang="de" href="https://underpressure.ch/rf-spektrum.html">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RF spectrum: passive radar and SDR reception | Under Pressure">
-<meta property="og:description" content="SDR reception, spectrum analysis and passive radar in development. With an interactive control room simulation on synthetic data.">
+<meta property="og:title" content="RF spectrum: passive radio reception | Under Pressure">
+<meta property="og:description" content="Passive radio reception developed in-house, with an interactive and deliberately altered control room simulation.">
 <meta property="og:url" content="https://underpressure.ch/en/">
 <meta property="og:image" content="https://underpressure.ch/assets/img/og.jpg">
 <meta property="og:locale" content="en_US">
@@ -44,21 +44,21 @@
 <h1 id="h1">Making the spectrum visible.</h1>
 <p class="lead">We are developing a passive radio receiving system: from the receiver through signal processing to the operator interface in the control room.</p>
 <ol class="rf-keys">
-<li><b>SDR-based reception</b><span>Software defined radio as the receiving platform</span></li>
+<li><b>Wideband reception</b><span>Our own reception platform</span></li>
 <li><b>Real-time spectrum analysis</b><span>Spectrum and waterfall in our own interface</span></li>
-<li><b>Passive radar</b><span>Analysis of reflections from existing transmitters, in development</span></li>
-<li><b>Own hardware and software</b><span>Setup, processing and display from one team</span></li>
+<li><b>Passive radar</b><span>In development. How, we keep to ourselves</span></li>
+<li><b>Our own hardware and software</b><span>Build, processing and display from one source</span></li>
 </ol>
 <div class="cta"><a class="btn primary" href="#simulation">Open the simulation</a><a class="btn" href="#status">Development status</a></div>
 </div>
 <figure class="rf-hero-fig">
 <div class="rf-hero-map"><img src="/assets/img/relief-ch.webp" width="1812" height="1280" alt="Shaded elevation relief of Switzerland on a dark background." fetchpriority="high"></div>
 <div class="rf-hero-spec">
-<svg viewBox="0 0 600 112" role="img" aria-label="Schematic spectrum of DAB+ in Band III from 209 to 230 MHz with several signals above the noise floor.">
+<svg viewBox="0 0 600 112" role="img" aria-label="Altered schematic drawing without technical meaning.">
 <path class="rf-g" d="M0 20H600M0 52H600M0 84H600"/>
 <path class="rf-t" d="M0 84 2 84 4 83 6 41 8 38 10 38 12 42 14 38 16 42 18 40 20 38 22 39 24 40 26 39 28 40 30 40 32 42 34 41 36 39 38 41 40 38 42 38 44 42 46 42 48 41 50 85 52 84 54 55 56 53 58 54 60 52 62 55 64 56 66 54 68 53 70 55 72 55 74 53 76 55 78 56 80 54 82 52 84 54 86 52 88 53 90 55 92 52 94 52 96 54 98 83 100 84 102 84 104 31 106 34 108 32 110 33 112 31 114 33 116 32 118 32 120 33 122 32 124 32 126 33 128 33 130 30 132 30 134 31 136 34 138 34 140 34 142 32 144 30 146 33 148 84 150 85 152 45 154 47 156 44 158 47 160 45 162 45 164 45 166 44 168 46 170 48 172 45 174 46 176 46 178 46 180 48 182 44 184 47 186 47 188 48 190 46 192 47 194 47 196 84 198 84 200 84 202 85 204 85 206 26 208 24 210 28 212 26 214 25 216 28 218 27 220 25 222 25 224 24 226 24 228 27 230 28 232 25 234 28 236 28 238 28 240 24 242 24 244 27 246 28 248 24 250 84 252 83 254 83 256 84 258 84 260 83 262 83 264 85 266 85 268 84 270 84 272 85 274 84 276 85 278 85 280 83 282 83 284 83 286 84 288 85 290 85 292 85 294 83 296 84 298 84 300 85 302 85 304 39 306 37 308 36 310 37 312 37 314 39 316 36 318 37 320 39 322 38 324 39 326 39 328 38 330 37 332 36 334 35 336 39 338 39 340 39 342 39 344 38 346 37 348 84 350 84 352 59 354 60 356 60 358 58 360 57 362 60 364 56 366 57 368 58 370 57 372 56 374 60 376 58 378 57 380 60 382 60 384 56 386 59 388 60 390 59 392 59 394 58 396 84 398 84 400 84 402 85 404 85 406 29 408 30 410 31 412 29 414 31 416 31 418 30 420 31 422 28 424 30 426 31 428 27 430 30 432 30 434 28 436 27 438 28 440 28 442 31 444 27 446 28 448 28 450 83 452 84 454 83 456 83 458 84 460 83 462 84 464 84 466 84 468 85 470 84 472 83 474 84 476 83 478 84 480 85 482 84 484 84 486 84 488 85 490 83 492 85 494 84 496 84 498 84 500 85 502 84 504 22 506 23 508 23 510 22 512 22 514 20 516 20 518 21 520 24 522 23 524 23 526 22 528 24 530 20 532 24 534 22 536 24 538 21 540 24 542 23 544 20 546 22 548 83 550 83 552 84 554 85 556 84 558 83 560 84 562 83 564 85 566 84 568 83 570 84 572 83 574 84 576 84 578 84 580 83 582 83 584 83 586 84 588 84 590 83 592 83 594 83 596 85 598 84 600 84"/>
 <path class="rf-a" d="M0 90H600"/>
-<text x="0" y="106">209 MHz</text><text x="300" y="106" text-anchor="middle">DAB+, Band III</text><text x="600" y="106" text-anchor="end">230 MHz</text>
+<text x="0" y="106">211 kU</text><text x="300" y="106" text-anchor="middle">Band K</text><text x="600" y="106" text-anchor="end">347 kU</text>
 </svg>
 </div>
 <figcaption>Illustration with a synthetic spectrum, no measured data and no station information. Relief: Federal Office of Topography swisstopo.</figcaption>
@@ -67,28 +67,28 @@
 </section>
 
 <section class="rd-sec" id="development" aria-labelledby="h-what"><div class="wrap">
-<div class="rd-head"><p class="rd-label">01 What we develop</p><div><h2 id="h-what">A receiving system that transmits nothing.</h2><p class="lead">A software defined radio (SDR) is a receiver whose behaviour is largely defined in software. Four areas of work build on it.</p></div></div>
+<div class="rd-head"><p class="rd-label">01 What we develop</p><div><h2 id="h-what">A receiving system that transmits nothing.</h2><p class="lead">We develop reception, processing and interface ourselves. This gives four areas of work.</p></div></div>
 <div class="rf-grid4">
-<div><i>A</i><h3>Reception</h3><p>Antenna, receive chain and SDR capture a slice of the spectrum and digitise it.</p></div>
-<div><i>B</i><h3>Processing</h3><p>Filter, align in time, detect, record as an event.</p></div>
-<div><i>C</i><h3>Passive radar</h3><p>Comparing a reference signal with what arrives after reflection off moving objects.</p></div>
+<div><i>A</i><h3>Reception</h3><p>A resonator picks up the carrier field and folds it into the working range.</p></div>
+<div><i>B</i><h3>Processing</h3><p>Unweave, counter-listen, fold, record as an event.</p></div>
+<div><i>C</i><h3>Passive radar</h3><p>Comparison of two reverb spaces. Whatever is missing from both was there.</p></div>
 <div><i>D</i><h3>Control room</h3><p>Our own interface for spectrum, events, map and system state.</p></div>
 </div>
 </div></section>
 
 <section class="rd-dark rd-sec" id="architecture" aria-labelledby="h-arch"><div class="wrap">
-<div class="rd-head"><p class="rd-label">02 Architecture</p><div><h2 id="h-arch">From field to display in seven stages.</h2><p class="lead">The intended architecture. Which parts run today is listed under <a href="#status">development status</a>.</p></div></div>
+<div class="rd-head"><p class="rd-label">02 Architecture</p><div><h2 id="h-arch">From field to display in seven stages.</h2><p class="lead">Deliberately altered: architecture, methods, formulas and values on this page are invented and do not describe our system. We are happy to discuss the state of our work in person.</p></div></div>
 <div class="rf-arch">
 <ol class="rf-chain">
-<li class="rf-k1"><span class="rf-kind">Passive reception</span><i>01</i><b>Antennas and reception</b><span>Capture of the electromagnetic field</span></li>
-<li class="rf-k1"><span class="rf-kind">Passive reception</span><i>02</i><b>SDR digitisation</b><span>Sampling as complex I/Q data</span></li>
-<li class="rf-k2"><span class="rf-kind">Signal processing</span><i>03</i><b>Conditioning</b><span>Levels, DC offset, channel selection</span></li>
-<li class="rf-k2"><span class="rf-kind">Signal processing</span><i>04</i><b>Filtering and synchronisation</b><span>Band limiting, common time base</span></li>
-<li class="rf-k3"><span class="rf-kind">Passive radar</span><i>05</i><b>Detection and correlation</b><span>Reference against surveillance, delay and Doppler</span></li>
-<li class="rf-k2"><span class="rf-kind">Signal processing</span><i>06</i><b>Event processing</b><span>Timestamp, frequency range, suggested classification</span></li>
-<li class="rf-k4"><span class="rf-kind">Presentation</span><i>07</i><b>Control room</b><span>Spectrum, events, map, system state</span></li>
+<li class="rf-k1"><span class="rf-kind">Passive reception</span><i>01</i><b>Resonator field</b><span>Capture of the carrier field</span></li>
+<li class="rf-k1"><span class="rf-kind">Passive reception</span><i>02</i><b>Phase folding</b><span>Transfer into K-space</span></li>
+<li class="rf-k2"><span class="rf-kind">Signal processing</span><i>03</i><b>Spectral unweaving</b><span>Separating rest from reverb</span></li>
+<li class="rf-k2"><span class="rf-kind">Signal processing</span><i>04</i><b>Coherence lattice</b><span>Alignment to the null tone</span></li>
+<li class="rf-k3"><span class="rf-kind">Passive radar</span><i>05</i><b>Shadow correlation</b><span>Channel I against channel II, drift and offset</span></li>
+<li class="rf-k2"><span class="rf-kind">Signal processing</span><i>06</i><b>Event processing</b><span>Timestamp, band, suggested reading</span></li>
+<li class="rf-k4"><span class="rf-kind">Display</span><i>07</i><b>Control room</b><span>Spectrum, events, map, system state</span></li>
 </ol>
-<p class="rf-arch-note">Stage 05 is the radar branch. For spectrum observation alone, the path leads from 04 straight to 06.</p>
+
 </div>
 </div></section>
 
@@ -96,7 +96,7 @@
 <div class="rd-head"><p class="rd-label">03 Principle</p><div><h2 id="h-principle">Passive reception and passive radar.</h2><p class="lead">Neither needs a transmitter of its own. The difference lies in the question you ask of the signal.</p></div></div>
 <div class="rf-two">
 <figure class="rf-diag">
-<svg viewBox="0 0 460 220" role="img" aria-label="Diagram of passive reception: an existing transmitter radiates, an antenna receives directly, an SDR shows the spectrum.">
+<svg viewBox="0 0 460 220" role="img" aria-label="Altered schematic drawing without technical meaning.">
 <path class="rf-ground" d="M10 190H450"/>
 <path class="rf-l" d="M60 190V70M42 190L60 70L78 190"/><circle class="rf-dot" cx="60" cy="66" r="5"/>
 <path class="rf-wave" d="M84 44a34 34 0 0 1 0 48M100 30a54 54 0 0 1 0 76"/>
@@ -105,54 +105,54 @@
 <rect class="rf-box" x="366" y="136" width="78" height="44"/>
 <path class="rf-l" d="M340 158H366"/>
 <path class="rf-acc" d="M374 168h10l6-22 6 22h12l5-13 5 13h18"/>
-<text x="68" y="210" text-anchor="middle">Existing transmitter</text>
-<text x="222" y="56" text-anchor="middle">Transmitted signal</text>
-<text x="390" y="210" text-anchor="middle">Antenna and SDR</text>
+<text x="68" y="210" text-anchor="middle">Existing source</text>
+<text x="222" y="56" text-anchor="middle">Carrier field</text>
+<text x="390" y="210" text-anchor="middle">Resonator</text>
 </svg>
-<figcaption><b>Passive reception.</b> The question: what is present on which frequency, how strong and when?</figcaption>
+<figcaption><b>Passive reception.</b> Question: in which phase does the field go quiet?</figcaption>
 </figure>
 <figure class="rf-diag">
-<svg viewBox="0 0 460 220" role="img" aria-label="Diagram of passive radar: the signal of an existing transmitter reaches the reference antenna directly and the surveillance antenna via a reflection off a moving object.">
+<svg viewBox="0 0 460 220" role="img" aria-label="Altered schematic drawing without technical meaning.">
 <path class="rf-ground" d="M10 190H450"/>
 <path class="rf-l" d="M60 190V100M42 190L60 100L78 190"/><circle class="rf-dot" cx="60" cy="96" r="5"/>
 <path class="rf-ray" d="M74 112L312 146"/>
 <path class="rf-echo" d="M72 90L238 42L382 120"/>
 <circle class="rf-obj" cx="240" cy="40" r="9"/><path class="rf-acc" d="M254 33h38m-9-7l9 7l-9 7"/>
 <path class="rf-l" d="M320 190V150M308 138L320 154L332 138M320 154V134M392 190V128M380 116L392 132L404 116M392 132V112"/>
-<text x="240" y="16" text-anchor="middle">Moving object</text>
-<text x="70" y="210" text-anchor="middle">Existing transmitter</text>
-<text x="176" y="152" text-anchor="middle">Direct path</text>
-<text x="166" y="55" text-anchor="end">Echo path</text>
-<text x="300" y="210" text-anchor="middle">Reference</text>
-<text x="398" y="210" text-anchor="middle">Surveillance</text>
+<text x="240" y="16" text-anchor="middle">Perturbing body</text>
+<text x="70" y="210" text-anchor="middle">Source</text>
+<text x="176" y="152" text-anchor="middle">Rest field</text>
+<text x="166" y="55" text-anchor="end">Reverb</text>
+<text x="300" y="210" text-anchor="middle">Channel I</text>
+<text x="398" y="210" text-anchor="middle">Channel II</text>
 </svg>
-<figcaption><b>Passive radar.</b> The question: does a delayed, frequency-shifted copy of the reference signal appear?</figcaption>
+<figcaption><b>Passive radar.</b> Question: what shadow does a perturbing body cast into the reverb?</figcaption>
 </figure>
 </div>
 <dl class="rf-defs">
-<div><dt>Reference channel</dt><dd>Receives the transmitter signal as directly and cleanly as possible. It provides the template.</dd></div>
-<div><dt>Surveillance channel</dt><dd>Receives from the observed area. It contains the direct signal, fixed echoes, noise and possibly very weak echoes from moving objects.</dd></div>
-<div><dt>Delay</dt><dd>The detour via the object delays the echo. One kilometre of extra path corresponds to about 3.3 µs.</dd></div>
-<div><dt>Doppler shift</dt><dd>When the path length changes, the echo frequency shifts. At a wavelength of 1.3 m, a change of 300 m/s gives about 230 Hz.</dd></div>
+<div><dt>Rest field</dt><dd>The part of the carrier field that refuses to do anything. It provides the template.</dd></div>
+<div><dt>Reverb</dt><dd>What remains once the rest field has been subtracted. Usually more than expected.</dd></div>
+<div><dt>Phase offset &kappa;</dt><dd>The time a shadow needs to make up its mind. Given in kappa.</dd></div>
+<div><dt>Shadow drift &theta;</dt><dd>When the perturbing body moves, its shadow drifts against the null tone. Above 300 &theta; it gets philosophical.</dd></div>
 </dl>
 </div></section>
 
 <section class="rd-sec rd-line" id="processing" aria-labelledby="h-proc"><div class="wrap">
 <div class="rd-head"><p class="rd-label">04 Signal processing</p><div><h2 id="h-proc">The work lies between noise and a statement.</h2></div></div>
 <div class="rf-steps">
-<div><i>01</i><h3>Filter</h3><p>Isolate the channel of interest and limit strong neighbouring signals.</p></div>
-<div><i>02</i><h3>Suppress</h3><p>Remove the direct signal and fixed echoes from the surveillance channel. They are orders of magnitude stronger than moving echoes.</p></div>
-<div><i>03</i><h3>Correlate</h3><p>For every delay &tau; and every frequency offset f, test how well the two channels match.</p><p class="rf-formula">&chi;(&tau;, f) = &Sigma;<sub>t</sub> s<sub>S</sub>(t) · s<sub>R</sub>*(t &minus; &tau;) · e<sup>&minus;j2&pi;ft</sup></p></div>
-<div><i>04</i><h3>Assess</h3><p>Test maxima against the local noise environment (CFAR principle) and check them for plausibility over time.</p></div>
+<div><i>01</i><h3>Unweave</h3><p>Loosen the thread of interest from the carrier field without waking the neighbouring threads.</p></div>
+<div><i>02</i><h3>Fold</h3><p>Lay the reverb onto itself twice along the coherence lattice.</p></div>
+<div><i>03</i><h3>Counter-listen</h3><p>For every offset &kappa; and every drift &theta;, check how loudly both channels are silent together.</p><p class="rf-formula">&Psi;(&kappa;, &theta;) = &#8750; &Lambda;(t) · &nabla;&zeta;(t &minus; &kappa;) · e<sup>i&theta;/&Omega;</sup> dt</p></div>
+<div><i>04</i><h3>Assess</h3><p>Check shadows against the null tone and discard anything that looks too plausible.</p></div>
 </div>
 </div></section>
 
 <section class="rd-dark rd-sec" id="simulation" aria-labelledby="h-sim"><div class="wrap">
-<div class="rd-head"><p class="rd-label">05 Control room</p><div><h2 id="h-sim">The control room, as a simulation.</h2><p class="lead">Five views of one shared example scenario using DAB+ in Band III (209 to 230 MHz). Frequencies, transmitters and methods are deliberately chosen at random and do not match our setup. All signals, stations, objects and values are generated in your browser. They show the kind of display and are no evidence of the performance of our system.</p></div></div>
+<div class="rd-head"><p class="rd-label">05 Control room</p><div><h2 id="h-sim">The control room, as a simulation.</h2><p class="lead">Five views of an entirely invented scenario in Band K (211 to 347 kU). Units, frequencies, methods and values are intentionally wrong and do not match our setup. Everything is generated in your browser and is no evidence of the performance of our system.</p></div></div>
 <div class="rf-sim">
 <div class="rf-bar">
 <span class="rf-badge">Simulation &middot; synthetic data</span>
-<span class="rf-scn">DAB+ example scenario</span>
+<span class="rf-scn">Band K example scenario</span>
 <span class="rf-clock" data-clock aria-hidden="true">09:14:00</span>
 <button type="button" class="rf-btn" data-pause>Pause</button>
 </div>
@@ -165,7 +165,7 @@
 </div>
 
 <div class="rf-panel" role="tabpanel" id="rf-p-a" aria-labelledby="rf-t-a">
-<div class="rf-head"><h3>Spectrum analyser</h3><p>Band III with nine DAB+ blocks in an invented allocation and an intermittent narrowband carrier at 218.640 MHz. Sample rate 25 MS/s, 4096-point FFT (6.1 kHz per bin), levels in dBFS, noise floor around &minus;95 dBFS.</p></div>
+<div class="rf-head"><h3>Spectrum analyser</h3><p>Band K with nine invented carriers and a narrowband carrier at 273.313 kU that appears every 30 seconds for eight seconds. Nobody ordered it.</p></div>
 <div class="rf-ui">
 <div class="rf-ctl">
 <div class="rf-seg" role="group" aria-label="Display">
@@ -177,7 +177,7 @@
 <span class="rf-read" data-read-a aria-live="polite"></span>
 </div>
 <div class="rf-specwrap" data-specwrap data-view-is="both">
-<canvas class="rf-c rf-c-spec" data-c="spec" role="img" aria-label="Simulated spectrum: level over frequency from 209 to 230 MHz."></canvas>
+<canvas class="rf-c rf-c-spec" data-c="spec" role="img" aria-label="Altered simulation of a spectrum."></canvas>
 <canvas class="rf-c rf-c-wf" data-c="wf" role="img" aria-label="Simulated waterfall: level over frequency and time for the last 60 seconds."></canvas>
 </div>
 <h4>Time course at marker, last 60 s</h4>
@@ -186,7 +186,7 @@
 </div>
 
 <div class="rf-panel" role="tabpanel" id="rf-p-b" aria-labelledby="rf-t-b">
-<div class="rf-head"><h3>Signal monitoring</h3><p>Events derived from the spectrum, with timestamp, frequency range, strength and a suggested classification. Technical features are analysed, not communication content.</p></div>
+<div class="rf-head"><h3>Signal monitoring</h3><p>Events derived from the spectrum with timestamp, band, strength and a suggested reading. Technical characteristics are evaluated, no communication content.</p></div>
 <div class="rf-ui rf-split">
 <div class="rf-evlist" data-events role="group" aria-label="Events"></div>
 <div class="rf-detail" data-evdetail aria-live="polite"></div>
@@ -194,31 +194,31 @@
 </div>
 
 <div class="rf-panel" role="tabpanel" id="rf-p-c" aria-labelledby="rf-t-c">
-<div class="rf-head"><h3>Passive radar</h3><p>Example transmitter: DAB+ block 12C at 227.360 MHz (wavelength 1.32 m), baseline to the receiver 21.6 km, three invented objects at 230, 140 and 70 m/s in simplified planar geometry. Delay and Doppler are computed from this geometry. Idealised: reference reconstructed from the OFDM symbols, 1.536 MHz channel bandwidth (195 m per cell), 1 s integration time (1 Hz). Correlation and map show the result after suppression of the direct signal.</p></div>
+<div class="rf-head"><h3>Passive radar</h3><p>Three invented perturbing bodies in K-space. Offset and drift are aligned to the null tone, coherence is folded twice. Correlation and map show the shadow after subtracting the rest field.</p></div>
 <div class="rf-ui">
 <div class="rf-ctl">
 <div class="rf-seg" role="group" aria-label="Select object">
-<button type="button" data-obj="0" aria-pressed="true">Object 1</button>
-<button type="button" data-obj="1" aria-pressed="false">Object 2</button>
-<button type="button" data-obj="2" aria-pressed="false">Object 3</button>
+<button type="button" data-obj="0" aria-pressed="true">Body 1</button>
+<button type="button" data-obj="1" aria-pressed="false">Body 2</button>
+<button type="button" data-obj="2" aria-pressed="false">Body 3</button>
 </div>
 <label class="rf-range">Time <input type="range" min="0" max="60" step="1" value="0" data-t> <output data-t-out>0 s</output></label>
 </div>
 <dl class="rf-kv" data-read-c aria-live="polite"></dl>
 <div class="rf-radar">
-<figure><figcaption>Reference channel, spectrum</figcaption><canvas class="rf-c rf-c-ch" data-c="ref" role="img" aria-label="Simulated spectrum of the reference channel: strong DAB+ signal."></canvas></figure>
-<figure><figcaption>Surveillance channel before suppression (echo not visible)</figcaption><canvas class="rf-c rf-c-ch" data-c="surv" role="img" aria-label="Simulated spectrum of the surveillance channel: weaker direct signal, the echo cannot be seen."></canvas></figure>
-<figure class="rf-wide"><figcaption>Cross-correlation at the Doppler offset of the selected object</figcaption><canvas class="rf-c rf-c-corr" data-c="corr" role="img" aria-label="Simulated cross-correlation: maximum at the extra path length of the selected object."></canvas></figure>
-<figure><figcaption>Range-Doppler map with simulated detections</figcaption><canvas class="rf-c rf-c-rd" data-c="rd" role="img" aria-label="Simulated range-Doppler map with three detections."></canvas></figure>
-<figure><figcaption>Geometry, ellipse of constant delay</figcaption><canvas class="rf-c rf-c-rd" data-c="geo" role="img" aria-label="Geometry of the example: transmitter, receiver, three objects and the ellipse of constant delay for the selected object."></canvas></figure>
+<figure><figcaption>Channel I, rest field</figcaption><canvas class="rf-c rf-c-ch" data-c="ref" role="img" aria-label="Altered simulation."></canvas></figure>
+<figure><figcaption>Channel II before folding (shadow not visible)</figcaption><canvas class="rf-c rf-c-ch" data-c="surv" role="img" aria-label="Altered simulation."></canvas></figure>
+<figure class="rf-wide"><figcaption>Shadow correlation at the drift of the selected body</figcaption><canvas class="rf-c rf-c-corr" data-c="corr" role="img" aria-label="Altered simulation."></canvas></figure>
+<figure><figcaption>Kappa-theta map with simulated shadows</figcaption><canvas class="rf-c rf-c-rd" data-c="rd" role="img" aria-label="Altered simulation."></canvas></figure>
+<figure><figcaption>K-space, curve of equal silence</figcaption><canvas class="rf-c rf-c-rd" data-c="geo" role="img" aria-label="Altered simulation."></canvas></figure>
 </div>
 </div>
 </div>
 
 <div class="rf-panel" role="tabpanel" id="rf-p-d" aria-labelledby="rf-t-d">
-<div class="rf-head"><h3>Situation picture</h3><p>The relief of Switzerland serves only as a base map. The three example stations, their positions and the source of the signal are entirely invented. The bearings to the narrowband carrier at 218.640 MHz carry assumed errors of a few degrees. Two or more bearings produce an intersection.</p></div>
+<div class="rf-head"><h3>Situation picture</h3><p>The relief of Switzerland serves only as a base map. Stations, positions and lines are entirely invented. The resonance lines show where the narrowband carrier at 273.313 kU would probably like to be.</p></div>
 <div class="rf-ui rf-split rf-split-map">
-<canvas class="rf-c rf-c-map" data-c="map" role="img" aria-label="Simulated overview map with example stations, bearing lines and intersection."></canvas>
+<canvas class="rf-c rf-c-map" data-c="map" role="img" aria-label="Altered simulation of an overview map."></canvas>
 <div>
 <fieldset class="rf-checks"><legend>Stations</legend>
 <label><input type="checkbox" data-st="0" checked> Example station A</label>
@@ -250,9 +250,9 @@
 <li><b>Development and teaching</b><span>Testing and explaining signal processing on visible examples.</span></li>
 </ul></div>
 <div><h3>Research goals</h3><ul class="rf-list">
-<li><b>Satellites</b><span>Whether, and under which conditions, reflections or Doppler traces of satellites can be detected.</span></li>
-<li><b>Meteors</b><span>Detecting short reflections off ionised meteor trails and separating them from interference.</span></li>
-<li><b>Aircraft by passive radar</b><span>Connecting detections over time into tracks, from reflections of existing transmitters alone.</span></li>
+<li><b>Ionospheric tides</b><span>Whether the reverb shifts with the phase of the moon.</span></li>
+<li><b>Quiet zones</b><span>Areas where there is suspiciously little of nothing to hear.</span></li>
+<li><b>Recurring carriers</b><span>Where the narrowband carrier comes from, and why it is punctual.</span></li>
 </ul></div>
 </div>
 </div></section>
@@ -260,9 +260,9 @@
 <section class="rd-sec rd-line" id="status" aria-labelledby="h-status"><div class="wrap">
 <div class="rd-head"><p class="rd-label">07 Status</p><div><h2 id="h-status">Development status.</h2><p class="lead">We separate what runs from what we are working on and from what we want to achieve. We currently make no promises on range, accuracy or performance.</p></div></div>
 <div class="rf-tiers">
-<div class="t1"><p class="rf-tier">Tier 1</p><h3>Implemented and tested</h3><ul><li>SDR-based reception with spectrum and waterfall display</li><li>Our own operator interface for the control room</li></ul></div>
-<div class="t2"><p class="rf-tier">Tier 2</p><h3>In development</h3><ul><li>Passive radar processing: reference and surveillance channel, correlation, range-Doppler</li><li>Event classification</li><li>Operation with multiple receivers</li><li>Cross bearing</li></ul></div>
-<div class="t3"><p class="rf-tier">Tier 3</p><h3>Research goal</h3><ul><li>Satellite detection</li><li>Meteor detection</li><li>Aircraft tracking by passive radar</li></ul></div>
+<div class="t1"><p class="rf-tier">Tier 1</p><h3>Implemented and tested</h3><ul><li>Passive reception with spectrum and waterfall display</li><li>Our own operator interface for the control room</li></ul></div>
+<div class="t2"><p class="rf-tier">Tier 2</p><h3>In development</h3><ul><li>Coherence lattice and shadow correlation</li><li>Interpretation of events</li><li>Stabilising the null tone</li><li>Resonance mapping</li></ul></div>
+<div class="t3"><p class="rf-tier">Tier 3</p><h3>Research goal</h3><ul><li>Ionospheric tides</li><li>Mapping quiet zones</li><li>Making contact with the narrowband carrier</li></ul></div>
 </div>
 </div></section>
 
@@ -270,7 +270,7 @@
 <div class="rd-head"><p class="rd-label">08 Framework</p><div><h2 id="h-fw">Technical framework and data protection.</h2></div></div>
 <dl class="rf-defs rf-defs-rows">
 <div><dt>Reception only</dt><dd>The system described here receives. For passive radar we transmit nothing, we use existing transmitters.</dd></div>
-<div><dt>No content</dt><dd>We do not decode communication content, do not decrypt third-party signals and do not record conversations. We analyse technical features such as frequency, level, time and delay.</dd></div>
+<div><dt>No content</dt><dd>We do not decode communication content, do not decrypt third-party signals and do not record conversations. Only technical characteristics are evaluated.</dd></div>
 <div><dt>No location details</dt><dd>We do not publish information on the locations or the extent of our setup.</dd></div>
 <div><dt>This page</dt><dd>The simulation runs entirely in your browser and transmits no data. More under <a href="/en/privacy.html">privacy</a>.</dd></div>
 </dl>
@@ -298,6 +298,6 @@
 <span><a href="/en/imprint.html">Imprint</a> &middot; <a href="/en/privacy.html">Privacy</a></span>
 </div>
 </footer>
-<script src="/assets/js/rf-sim.js?v=2" defer></script>
+<script src="/assets/js/rf-sim.js?v=3" defer></script>
 </body>
 </html>
