@@ -11,7 +11,7 @@
     show: 'Im Spektrum anzeigen', cont: 'dauerhaft', example: 'Erfundener Ausschnitt',
     speed: 'Unruhe', course: 'Neigung', extra: 'Gitterabstand', delay: 'Phasenversatz', dopp: 'Schattendrift', post: 'Kohärenz nach Faltung',
     overNoise: 'über Nullton', corrX: 'Gitterabstand (\u0393)', corrY: 'Kohärenz', rdX: 'Versatz (\u03ba)', rdY: 'Drift (\u03b8)',
-    offs: 'Ablage vom Nullton', tx: 'Quelle', rx: 'Resonator', obj: 'Störkörper ',
+    offs: 'Ablage vom Nullton', tx: 'Urknall', rx: 'Resonator', obj: 'Störkörper ',
     st: 'Beispielstation ', brg: 'Resonanz ', fix: 'Verdacht', nofix: 'Kein Verdacht: mindestens zwei Stationen nötig', event: 'Ereignis', hidden: 'ausgeblendet',
     spread: 'Sektoren: angenommenes Unbehagen', fixed: 'aus den sichtbaren Linien erahnt', simulated: 'erfunden', freqL: 'Band'
   } : {
@@ -21,7 +21,7 @@
     show: 'Show in spectrum', cont: 'continuous', example: 'Invented excerpt',
     speed: 'Restlessness', course: 'Tilt', extra: 'Lattice distance', delay: 'Phase offset', dopp: 'Shadow drift', post: 'Coherence after folding',
     overNoise: 'above null tone', corrX: 'Lattice distance (\u0393)', corrY: 'Coherence', rdX: 'Offset (\u03ba)', rdY: 'Drift (\u03b8)',
-    offs: 'Offset from null tone', tx: 'Source', rx: 'Resonator', obj: 'Body ',
+    offs: 'Offset from null tone', tx: 'Big Bang', rx: 'Resonator', obj: 'Body ',
     st: 'Example station ', brg: 'Resonance ', fix: 'Suspicion', nofix: 'No suspicion: at least two stations needed', event: 'Event', hidden: 'hidden',
     spread: 'Sectors: assumed unease', fixed: 'guessed from the visible lines', simulated: 'invented', freqL: 'Band'
   };
@@ -468,11 +468,11 @@
 
   /* ---------- Szenario E: Systemstatus ---------- */
   var STATUS = de ? [
-    ['Empfänger', [['Beispielstation A, Kanal I', 'Ruhefeld', 'Aktiv', 'ok'], ['Beispielstation A, Kanal II', 'Nachhall', 'Aktiv', 'ok'], ['Beispielstation B', 'Band K, 211 bis 347 kU', 'Aktiv', 'ok'], ['Beispielstation C', 'lauscht dem Schmalbandträger', 'Bereit', 'wait']]],
+    ['Empfänger', [['Beispielstation A, Kanal I', 'Urknall, direkt', 'Aktiv', 'ok'], ['Beispielstation A, Kanal II', 'Nachhall', 'Aktiv', 'ok'], ['Beispielstation B', 'Band K, 211 bis 347 kU', 'Aktiv', 'ok'], ['Beispielstation C', 'lauscht dem Schmalbandträger', 'Bereit', 'wait']]],
     ['Verbindungen', [['A zum Leitstand', 'Nullton stabil', 'Verbunden', 'ok'], ['B zum Leitstand', 'Nullton stabil', 'Verbunden', 'ok'], ['C zum Leitstand', 'Nullton leicht beleidigt', 'Verbunden', 'ok']]],
     ['Verarbeitung, Auslastung', [['Phasenfaltung', 'Station B', 34], ['Schattenkorrelation', 'Station A', 71], ['Deutung', 'Leitstand', 12], ['Geheimhaltung', 'Leitstand', 98]]]
   ] : [
-    ['Receivers', [['Example station A, channel I', 'Rest field', 'Active', 'ok'], ['Example station A, channel II', 'Reverb', 'Active', 'ok'], ['Example station B', 'Band K, 211 to 347 kU', 'Active', 'ok'], ['Example station C', 'listening to the narrowband carrier', 'Ready', 'wait']]],
+    ['Receivers', [['Example station A, channel I', 'Big Bang, direct', 'Active', 'ok'], ['Example station A, channel II', 'Reverb', 'Active', 'ok'], ['Example station B', 'Band K, 211 to 347 kU', 'Active', 'ok'], ['Example station C', 'listening to the narrowband carrier', 'Ready', 'wait']]],
     ['Links', [['A to control room', 'Null tone stable', 'Connected', 'ok'], ['B to control room', 'Null tone stable', 'Connected', 'ok'], ['C to control room', 'Null tone slightly offended', 'Connected', 'ok']]],
     ['Processing, load', [['Phase folding', 'Station B', 34], ['Shadow correlation', 'Station A', 71], ['Interpretation', 'Control room', 12], ['Secrecy', 'Control room', 98]]]
   ];
