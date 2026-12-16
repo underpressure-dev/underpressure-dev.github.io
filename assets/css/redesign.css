@@ -219,3 +219,4 @@
 .rd .up-field h3, .rd .up-field h3 + p { min-height: 0 !important; }
 @media (min-width: 900px) { .rd .up-field h3 + p { min-height: 3.6em !important; } }
 .rd .site-footer .foot-h, .rd .eyebrow, .rd .rd-label, .rd .k { font-size: max(.78rem, 12.5px); }
+.rd .up-work:nth-child(2) img { object-fit: cover; object-position: left top; background: #0c0f13; }
