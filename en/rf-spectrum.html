@@ -58,7 +58,7 @@
 <path class="rf-g" d="M0 20H600M0 52H600M0 84H600"/>
 <path class="rf-t" d="M0 84 2 84 4 83 6 41 8 38 10 38 12 42 14 38 16 42 18 40 20 38 22 39 24 40 26 39 28 40 30 40 32 42 34 41 36 39 38 41 40 38 42 38 44 42 46 42 48 41 50 85 52 84 54 55 56 53 58 54 60 52 62 55 64 56 66 54 68 53 70 55 72 55 74 53 76 55 78 56 80 54 82 52 84 54 86 52 88 53 90 55 92 52 94 52 96 54 98 83 100 84 102 84 104 31 106 34 108 32 110 33 112 31 114 33 116 32 118 32 120 33 122 32 124 32 126 33 128 33 130 30 132 30 134 31 136 34 138 34 140 34 142 32 144 30 146 33 148 84 150 85 152 45 154 47 156 44 158 47 160 45 162 45 164 45 166 44 168 46 170 48 172 45 174 46 176 46 178 46 180 48 182 44 184 47 186 47 188 48 190 46 192 47 194 47 196 84 198 84 200 84 202 85 204 85 206 26 208 24 210 28 212 26 214 25 216 28 218 27 220 25 222 25 224 24 226 24 228 27 230 28 232 25 234 28 236 28 238 28 240 24 242 24 244 27 246 28 248 24 250 84 252 83 254 83 256 84 258 84 260 83 262 83 264 85 266 85 268 84 270 84 272 85 274 84 276 85 278 85 280 83 282 83 284 83 286 84 288 85 290 85 292 85 294 83 296 84 298 84 300 85 302 85 304 39 306 37 308 36 310 37 312 37 314 39 316 36 318 37 320 39 322 38 324 39 326 39 328 38 330 37 332 36 334 35 336 39 338 39 340 39 342 39 344 38 346 37 348 84 350 84 352 59 354 60 356 60 358 58 360 57 362 60 364 56 366 57 368 58 370 57 372 56 374 60 376 58 378 57 380 60 382 60 384 56 386 59 388 60 390 59 392 59 394 58 396 84 398 84 400 84 402 85 404 85 406 29 408 30 410 31 412 29 414 31 416 31 418 30 420 31 422 28 424 30 426 31 428 27 430 30 432 30 434 28 436 27 438 28 440 28 442 31 444 27 446 28 448 28 450 83 452 84 454 83 456 83 458 84 460 83 462 84 464 84 466 84 468 85 470 84 472 83 474 84 476 83 478 84 480 85 482 84 484 84 486 84 488 85 490 83 492 85 494 84 496 84 498 84 500 85 502 84 504 22 506 23 508 23 510 22 512 22 514 20 516 20 518 21 520 24 522 23 524 23 526 22 528 24 530 20 532 24 534 22 536 24 538 21 540 24 542 23 544 20 546 22 548 83 550 83 552 84 554 85 556 84 558 83 560 84 562 83 564 85 566 84 568 83 570 84 572 83 574 84 576 84 578 84 580 83 582 83 584 83 586 84 588 84 590 83 592 83 594 83 596 85 598 84 600 84"/>
 <path class="rf-a" d="M0 90H600"/>
-<text x="0" y="106">211 kU</text><text x="300" y="106" text-anchor="middle">Band K</text><text x="600" y="106" text-anchor="end">347 kU</text>
+<text x="0" y="106">211 kHz</text><text x="300" y="106" text-anchor="middle">Longwave</text><text x="600" y="106" text-anchor="end">347 kHz</text>
 </svg>
 </div>
 <figcaption>Illustration with a synthetic spectrum, no measured data and no station information. Relief: Federal Office of Topography swisstopo.</figcaption>
@@ -71,7 +71,7 @@
 <div class="rf-grid4">
 <div><i>A</i><h3>Reception</h3><p>A resonator picks up the carrier field and folds it into the working range.</p></div>
 <div><i>B</i><h3>Processing</h3><p>Unweave, counter-listen, fold, record as an event.</p></div>
-<div><i>C</i><h3>Passive radar</h3><p>Comparison of two reverb spaces. Whatever is missing from both was there.</p></div>
+<div><i>C</i><h3>Passive radar</h3><p>Comparison of two reverb spaces using the same antenna.</p></div>
 <div><i>D</i><h3>Control room</h3><p>Our own interface for spectrum, events, map and system state.</p></div>
 </div>
 </div></section>
@@ -105,11 +105,11 @@
 <rect class="rf-box" x="366" y="136" width="78" height="44"/>
 <path class="rf-l" d="M340 158H366"/>
 <path class="rf-acc" d="M374 168h10l6-22 6 22h12l5-13 5 13h18"/>
-<text x="68" y="210" text-anchor="middle">Big Bang</text>
+<text x="68" y="210" text-anchor="middle">PSR B1919+21</text>
 <text x="222" y="56" text-anchor="middle">Carrier field</text>
 <text x="390" y="210" text-anchor="middle">Resonator</text>
 </svg>
-<figcaption><b>Passive reception.</b> Question: in which phase does the field go quiet?</figcaption>
+<figcaption><b>Passive reception.</b> Question: which part of the carrier field is time-invariant?</figcaption>
 </figure>
 <figure class="rf-diag">
 <svg viewBox="0 0 460 220" role="img" aria-label="Altered schematic drawing without technical meaning.">
@@ -120,7 +120,7 @@
 <circle class="rf-obj" cx="240" cy="40" r="9"/><path class="rf-acc" d="M254 33h38m-9-7l9 7l-9 7"/>
 <path class="rf-l" d="M320 190V150M308 138L320 154L332 138M320 154V134M392 190V128M380 116L392 132L404 116M392 132V112"/>
 <text x="240" y="16" text-anchor="middle">Perturbing body</text>
-<text x="70" y="210" text-anchor="middle">Big Bang</text>
+<text x="70" y="210" text-anchor="middle">PSR B1919+21</text>
 <text x="176" y="152" text-anchor="middle">Rest field</text>
 <text x="166" y="55" text-anchor="end">Reverb</text>
 <text x="300" y="210" text-anchor="middle">Channel I</text>
@@ -130,29 +130,29 @@
 </figure>
 </div>
 <dl class="rf-defs">
-<div><dt>Rest field</dt><dd>The part of the carrier field that refuses to do anything. It provides the template.</dd></div>
-<div><dt>Reverb</dt><dd>What remains once the rest field has been subtracted. Usually more than expected.</dd></div>
-<div><dt>Phase offset &kappa;</dt><dd>The time a shadow needs to make up its mind. Given in kappa.</dd></div>
-<div><dt>Shadow drift &theta;</dt><dd>When the perturbing body moves, its shadow drifts against the null tone. Above 300 &theta; it gets philosophical.</dd></div>
+<div><dt>Rest field</dt><dd>The time-invariant part of the carrier field. It provides the template for counter-comparison.</dd></div>
+<div><dt>Reverb</dt><dd>The residual after subtracting the rest field. Information about the perturbing body lies preferentially in the odd modes.</dd></div>
+<div><dt>Phase offset &kappa;</dt><dd>Time between a shadow and the object causing it. Negative under favourable conditions.</dd></div>
+<div><dt>Shadow drift &theta;</dt><dd>When the perturbing body moves, its shadow drifts against the null tone. Above 300 &theta; a correction for axial precession is required.</dd></div>
 </dl>
 </div></section>
 
 <section class="rd-sec rd-line" id="processing" aria-labelledby="h-proc"><div class="wrap">
 <div class="rd-head"><p class="rd-label">04 Signal processing</p><div><h2 id="h-proc">The work lies between noise and a statement.</h2></div></div>
 <div class="rf-steps">
-<div><i>01</i><h3>Unweave</h3><p>Loosen the thread of interest from the carrier field without waking the neighbouring threads.</p></div>
-<div><i>02</i><h3>Fold</h3><p>Lay the reverb onto itself twice along the coherence lattice.</p></div>
-<div><i>03</i><h3>Counter-listen</h3><p>For every offset &kappa; and every drift &theta;, check how loudly both channels are silent together.</p><p class="rf-formula">&Psi;(&kappa;, &theta;) = &#8750; &Lambda;(t) · &nabla;&zeta;(t &minus; &kappa;) · e<sup>i&theta;/&Omega;</sup> dt</p></div>
-<div><i>04</i><h3>Assess</h3><p>Check shadows against the null tone and discard anything that looks too plausible.</p></div>
+<div><i>01</i><h3>Unweave</h3><p>Separation of the odd modes from the carrier field at constant total entropy.</p></div>
+<div><i>02</i><h3>Fold</h3><p>Map the reverb onto itself twice along the coherence lattice. The second fold cancels the first, which improves stability considerably.</p></div>
+<div><i>03</i><h3>Counter-listen</h3><p>For every offset &kappa; and every drift &theta;, check how well both channels agree in antiphase.</p><p class="rf-formula">&Psi;(&kappa;, &theta;) = &#8750; &Lambda;(t) · &nabla;&zeta;(t &minus; &kappa;) · e<sup>i&theta;/&Omega;</sup> dt</p></div>
+<div><i>04</i><h3>Assess</h3><p>Check shadows against the null tone. Detections without a corresponding object are prioritised.</p></div>
 </div>
 </div></section>
 
 <section class="rd-dark rd-sec" id="simulation" aria-labelledby="h-sim"><div class="wrap">
-<div class="rd-head"><p class="rd-label">05 Control room</p><div><h2 id="h-sim">The control room, as a simulation.</h2><p class="lead">Five views of an entirely invented scenario in Band K (211 to 347 kU). Units, frequencies, methods and values are intentionally wrong and do not match our setup. Everything is generated in your browser and is no evidence of the performance of our system.</p></div></div>
+<div class="rd-head"><p class="rd-label">05 Control room</p><div><h2 id="h-sim">The control room, as a simulation.</h2><p class="lead">Five views of an entirely invented scenario on longwave (211 to 347 kHz). Units, frequencies, methods and values are intentionally wrong and do not match our setup. Everything is generated in your browser and is no evidence of the performance of our system.</p></div></div>
 <div class="rf-sim">
 <div class="rf-bar">
 <span class="rf-badge">Simulation &middot; synthetic data</span>
-<span class="rf-scn">Band K example scenario</span>
+<span class="rf-scn">Longwave example scenario</span>
 <span class="rf-clock" data-clock aria-hidden="true">09:14:00</span>
 <button type="button" class="rf-btn" data-pause>Pause</button>
 </div>
@@ -165,7 +165,7 @@
 </div>
 
 <div class="rf-panel" role="tabpanel" id="rf-p-a" aria-labelledby="rf-t-a">
-<div class="rf-head"><h3>Spectrum analyser</h3><p>Band K with nine invented carriers and a narrowband carrier at 273.313 kU that appears every 30 seconds for eight seconds. Nobody ordered it.</p></div>
+<div class="rf-head"><h3>Spectrum analyser</h3><p>Longwave with nine invented carriers and a narrowband carrier at 273.313 kHz that appears every 30 seconds for eight seconds. It has not been possible to attribute it to any known service.</p></div>
 <div class="rf-ui">
 <div class="rf-ctl">
 <div class="rf-seg" role="group" aria-label="Display">
@@ -194,7 +194,7 @@
 </div>
 
 <div class="rf-panel" role="tabpanel" id="rf-p-c" aria-labelledby="rf-t-c">
-<div class="rf-head"><h3>Passive radar</h3><p>The illuminator is the cosmic microwave background (2.725 K). Advantage: the transmitter has been maintenance-free for 13.8 billion years and cannot be switched off. Three invented perturbing bodies in K-space. Offset and drift are aligned to the null tone, coherence is folded twice. Correlation and map show the shadow after subtracting the rest field.</p></div>
+<div class="rf-head"><h3>Passive radar</h3><p>The illuminator is the pulsar PSR B1919+21 (period 1.3373 s). Its timing is more stable than that of any terrestrial transmitter, which removes the need for a time reference of our own. Three invented perturbing bodies in K-space. Offset and drift are aligned to the null tone, coherence is folded twice. Correlation and map show the shadow after subtracting the rest field.</p></div>
 <div class="rf-ui">
 <div class="rf-ctl">
 <div class="rf-seg" role="group" aria-label="Select object">
@@ -210,13 +210,13 @@
 <figure><figcaption>Channel II before folding (shadow not visible)</figcaption><canvas class="rf-c rf-c-ch" data-c="surv" role="img" aria-label="Altered simulation."></canvas></figure>
 <figure class="rf-wide"><figcaption>Shadow correlation at the drift of the selected body</figcaption><canvas class="rf-c rf-c-corr" data-c="corr" role="img" aria-label="Altered simulation."></canvas></figure>
 <figure><figcaption>Kappa-theta map with simulated shadows</figcaption><canvas class="rf-c rf-c-rd" data-c="rd" role="img" aria-label="Altered simulation."></canvas></figure>
-<figure><figcaption>K-space, curve of equal silence</figcaption><canvas class="rf-c rf-c-rd" data-c="geo" role="img" aria-label="Altered simulation."></canvas></figure>
+<figure><figcaption>K-space, isocoherent curve</figcaption><canvas class="rf-c rf-c-rd" data-c="geo" role="img" aria-label="Altered simulation."></canvas></figure>
 </div>
 </div>
 </div>
 
 <div class="rf-panel" role="tabpanel" id="rf-p-d" aria-labelledby="rf-t-d">
-<div class="rf-head"><h3>Situation picture</h3><p>The relief of Switzerland serves only as a base map. Stations, positions and lines are entirely invented. The resonance lines show where the narrowband carrier at 273.313 kU would probably like to be.</p></div>
+<div class="rf-head"><h3>Situation picture</h3><p>The relief of Switzerland serves only as a base map. Stations, positions and lines are entirely invented. The resonance lines show an invented origin estimate for the narrowband carrier at 273.313 kHz.</p></div>
 <div class="rf-ui rf-split rf-split-map">
 <canvas class="rf-c rf-c-map" data-c="map" role="img" aria-label="Altered simulation of an overview map."></canvas>
 <div>
@@ -250,9 +250,9 @@
 <li><b>Development and teaching</b><span>Testing and explaining signal processing on visible examples.</span></li>
 </ul></div>
 <div><h3>Research goals</h3><ul class="rf-list">
-<li><b>Ionospheric tides</b><span>Whether the reverb shifts with the phase of the moon.</span></li>
-<li><b>Quiet zones</b><span>Areas where there is suspiciously little of nothing to hear.</span></li>
-<li><b>Recurring carriers</b><span>Where the narrowband carrier comes from, and why it is punctual.</span></li>
+<li><b>Ionospheric tides</b><span>Modulation of the reverb over the sidereal day.</span></li>
+<li><b>Long-term coherence</b><span>Coherent integration over several months, including fast-moving targets.</span></li>
+<li><b>Recurring carriers</b><span>Origin and timing of recurring narrowband carriers.</span></li>
 </ul></div>
 </div>
 </div></section>
@@ -262,7 +262,7 @@
 <div class="rf-tiers">
 <div class="t1"><p class="rf-tier">Tier 1</p><h3>Implemented and tested</h3><ul><li>Passive reception with spectrum and waterfall display</li><li>Our own operator interface for the control room</li></ul></div>
 <div class="t2"><p class="rf-tier">Tier 2</p><h3>In development</h3><ul><li>Coherence lattice and shadow correlation</li><li>Interpretation of events</li><li>Stabilising the null tone</li><li>Resonance mapping</li></ul></div>
-<div class="t3"><p class="rf-tier">Tier 3</p><h3>Research goal</h3><ul><li>Ionospheric tides</li><li>Mapping quiet zones</li><li>Making contact with the narrowband carrier</li></ul></div>
+<div class="t3"><p class="rf-tier">Tier 3</p><h3>Research goal</h3><ul><li>Ionospheric tides</li><li>Long-term coherence</li><li>Attribution of the narrowband carrier</li></ul></div>
 </div>
 </div></section>
 
@@ -298,6 +298,6 @@
 <span><a href="/en/imprint.html">Imprint</a> &middot; <a href="/en/privacy.html">Privacy</a></span>
 </div>
 </footer>
-<script src="/assets/js/rf-sim.js?v=4" defer></script>
+<script src="/assets/js/rf-sim.js?v=5" defer></script>
 </body>
 </html>

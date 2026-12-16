@@ -5,25 +5,25 @@
   if (!sim) return;
   var de = (document.documentElement.lang || 'de').slice(0, 2) === 'de';
   var T = de ? {
-    pause: 'Pause', play: 'Fortsetzen', sim: 'SIMULATION', freq: 'Band K (kU)', noise: 'Nullton',
-    level: 'Pegel', now: 'jetzt', bc: 'Träger', nb: 'Schmalbandträger', off: 'schweigt', on: 'aktiv',
+    pause: 'Pause', play: 'Fortsetzen', sim: 'SIMULATION', freq: 'Langwelle (kHz)', noise: 'Nullton',
+    level: 'Pegel', now: 'jetzt', bc: 'Träger', nb: 'Schmalbandträger', off: 'nicht aktiv', on: 'aktiv',
     range: 'Bandbereich', time: 'Zeit', dur: 'Dauer', peak: 'Spitzenpegel', snr: 'Klarheit', cls: 'Deutungs\u00advorschlag',
     show: 'Im Spektrum anzeigen', cont: 'dauerhaft', example: 'Erfundener Ausschnitt',
-    speed: 'Unruhe', course: 'Neigung', extra: 'Gitterabstand', delay: 'Phasenversatz', dopp: 'Schattendrift', post: 'Kohärenz nach Faltung',
+    speed: 'Modenindex', course: 'Neigung', extra: 'Gitterabstand', delay: 'Phasenversatz', dopp: 'Schattendrift', post: 'Kohärenz nach Faltung',
     overNoise: 'über Nullton', corrX: 'Gitterabstand (\u0393)', corrY: 'Kohärenz', rdX: 'Versatz (\u03ba)', rdY: 'Drift (\u03b8)',
-    offs: 'Ablage vom Nullton', tx: 'Urknall', rx: 'Resonator', obj: 'Störkörper ',
-    st: 'Beispielstation ', brg: 'Resonanz ', fix: 'Verdacht', nofix: 'Kein Verdacht: mindestens zwei Stationen nötig', event: 'Ereignis', hidden: 'ausgeblendet',
-    spread: 'Sektoren: angenommenes Unbehagen', fixed: 'aus den sichtbaren Linien erahnt', simulated: 'erfunden', freqL: 'Band'
+    offs: 'Ablage vom Nullton', tx: 'PSR B1919+21', rx: 'Resonator', obj: 'Störkörper ',
+    st: 'Beispielstation ', brg: 'Resonanz ', fix: 'Resonanzpunkt', nofix: 'Kein Resonanzpunkt: mindestens zwei Stationen nötig', event: 'Ereignis', hidden: 'ausgeblendet',
+    spread: 'Sektoren: angenommene Modenstreuung', fixed: 'aus den sichtbaren Linien geschätzt', simulated: 'erfunden', freqL: 'Band'
   } : {
-    pause: 'Pause', play: 'Resume', sim: 'SIMULATION', freq: 'Band K (kU)', noise: 'Null tone',
-    level: 'Level', now: 'now', bc: 'Carrier', nb: 'Narrowband carrier', off: 'silent', on: 'active',
+    pause: 'Pause', play: 'Resume', sim: 'SIMULATION', freq: 'Langwelle (kHz)', noise: 'Null tone',
+    level: 'Level', now: 'now', bc: 'Carrier', nb: 'Narrowband carrier', off: 'inactive', on: 'active',
     range: 'Band range', time: 'Time', dur: 'Duration', peak: 'Peak level', snr: 'Clarity', cls: 'Suggested reading',
     show: 'Show in spectrum', cont: 'continuous', example: 'Invented excerpt',
-    speed: 'Restlessness', course: 'Tilt', extra: 'Lattice distance', delay: 'Phase offset', dopp: 'Shadow drift', post: 'Coherence after folding',
+    speed: 'Mode index', course: 'Tilt', extra: 'Lattice distance', delay: 'Phase offset', dopp: 'Shadow drift', post: 'Coherence after folding',
     overNoise: 'above null tone', corrX: 'Lattice distance (\u0393)', corrY: 'Coherence', rdX: 'Offset (\u03ba)', rdY: 'Drift (\u03b8)',
-    offs: 'Offset from null tone', tx: 'Big Bang', rx: 'Resonator', obj: 'Body ',
-    st: 'Example station ', brg: 'Resonance ', fix: 'Suspicion', nofix: 'No suspicion: at least two stations needed', event: 'Event', hidden: 'hidden',
-    spread: 'Sectors: assumed unease', fixed: 'guessed from the visible lines', simulated: 'invented', freqL: 'Band'
+    offs: 'Offset from null tone', tx: 'PSR B1919+21', rx: 'Resonator', obj: 'Body ',
+    st: 'Example station ', brg: 'Resonance ', fix: 'Resonance point', nofix: 'No resonance point: at least two stations needed', event: 'Event', hidden: 'hidden',
+    spread: 'Sectors: assumed mode spread', fixed: 'estimated from the visible lines', simulated: 'invented', freqL: 'Band'
   };
   var $ = function (s) { return sim.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(sim.querySelectorAll(s)); };
@@ -172,13 +172,13 @@
       g.stroke(); mark(c);
     }
     var lv = levelAt(last, s.f), act = !s.nb || nbOn(hist[hist.length - 1].t);
-    var txt = fx(s.f, 3) + ' kU  |  ' + fx(lv, 0) + ' ρ  |  ' + (act ? T.snr + ' ' + fx(lv - FLOOR, 0) + '' : T.off);
+    var txt = fx(s.f, 3) + ' kHz  |  ' + fx(lv, 0) + ' ρ  |  ' + (act ? T.snr + ' ' + fx(lv - FLOOR, 0) + '' : T.off);
     var out = $('[data-read-a]');
     if (out.textContent !== txt) out.textContent = txt;
   }
   var sel = $('[data-marker]');
   SIG.map(function (s, i) { return { s: s, i: i }; }).sort(function (a, b) { return a.s.f - b.s.f; }).forEach(function (o) {
-    var op = el('option', null, fx(o.s.f, 3) + ' kU, ' + (o.s.nb ? T.nb : T.bc)); op.value = o.i; if (o.i === markerIdx) op.selected = true; sel.appendChild(op);
+    var op = el('option', null, fx(o.s.f, 3) + ' kHz, ' + (o.s.nb ? T.nb : T.bc)); op.value = o.i; if (o.i === markerIdx) op.selected = true; sel.appendChild(op);
   });
   sel.addEventListener('change', function () { markerIdx = +sel.value; drawA(); });
   [cSpec, cWf].forEach(function (cv) {
@@ -198,12 +198,12 @@
 
   /* ---------- Szenario B: Ereignisse ---------- */
   var EV = [
-    { a: '09:13:30', d: 8, f0: 273.23, f1: 273.4, p: -68, m: 9, k: de ? 'Schmalbandträger. Wieder da, acht Sekunden, wie immer' : 'Narrowband carrier. Back again, eight seconds, as always', shape: 'line' },
-    { a: '09:13:00', d: 8, f0: 273.23, f1: 273.4, p: -68, m: 9, k: de ? 'Schmalbandträger. Auf die Sekunde pünktlich' : 'Narrowband carrier. On time to the second', shape: 'line' },
-    { a: '09:12:41', d: 0, f0: 332.7, f1: 341.5, p: -31, m: 8, k: de ? 'Dauerträger. Verdächtig unauffällig' : 'Continuous carrier. Suspiciously unremarkable', shape: 'fm' },
-    { a: '09:11:57', d: 0.4, f0: 238, f1: 259, p: -78, k: de ? 'Kurzer Impuls, verstummte sobald jemand hinsah' : 'Short pulse, stopped as soon as someone looked', shape: 'pulse' },
-    { a: '09:10:15', d: 115, f0: 309.2, f1: 318, p: -57, m: 6, k: de ? 'Der Dienstagston. Heute ist Mittwoch' : 'The Tuesday tone. Today is Wednesday', shape: 'rise' },
-    { a: '09:09:03', d: 0.7, f0: 327.1, f1: 328.6, p: -81, k: de ? 'Antwort auf eine Frage, die wir nicht gestellt haben' : 'Reply to a question we did not ask', shape: 'burst' }
+    { a: '09:13:30', d: 8, f0: 273.23, f1: 273.4, p: -68, m: 9, k: de ? 'Schmalbandträger, Periode 30.000 s, nicht zugeordnet' : 'Narrowband carrier, period 30.000 s, unassigned', shape: 'line' },
+    { a: '09:13:00', d: 8, f0: 273.23, f1: 273.4, p: -68, m: 9, k: de ? 'Schmalbandträger, Phase seit 214 Tagen ohne Abweichung' : 'Narrowband carrier, no phase deviation in 214 days', shape: 'line' },
+    { a: '09:12:41', d: 0, f0: 332.7, f1: 341.5, p: -31, m: 8, k: de ? 'Dauerträger, Polarisation wechselt mit der Blickrichtung' : 'Continuous carrier, polarisation changes with viewing direction', shape: 'fm' },
+    { a: '09:11:57', d: 0.4, f0: 238, f1: 259, p: -78, k: de ? 'Kurzer Impuls, Eintreffen 40 ms vor dem Trigger' : 'Short pulse, arrived 40 ms before the trigger', shape: 'pulse' },
+    { a: '09:10:15', d: 115, f0: 309.2, f1: 318, p: -57, m: 6, k: de ? 'Pegelanstieg, korreliert mit der Sternzeit' : 'Level rise, correlated with sidereal time', shape: 'rise' },
+    { a: '09:09:03', d: 0.7, f0: 327.1, f1: 328.6, p: -81, k: de ? 'Modulierter Träger, Symbolfolge enthält Primzahlen' : 'Modulated carrier, symbol sequence contains primes', shape: 'burst' }
   ];
   var evSel = 0, evList = $('[data-events]'), evDet = $('[data-evdetail]'), evCanvas = null;
   function evDur(e) { return e.d === 0 ? T.cont : fx(e.d, e.d < 1 ? 1 : 0) + ' s'; }
@@ -242,7 +242,7 @@
     EV.forEach(function (e, i) {
       var b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', i === evSel ? 'true' : 'false');
       b.appendChild(el('span', 't', e.a));
-      b.appendChild(el('span', 'f', fx((e.f0 + e.f1) / 2, 2) + ' kU'));
+      b.appendChild(el('span', 'f', fx((e.f0 + e.f1) / 2, 2) + ' kHz'));
       b.appendChild(el('span', 's', fx(e.p, 0) + ' ρ'));
       b.appendChild(el('span', 'k', e.k));
       b.addEventListener('click', function () {
@@ -260,7 +260,7 @@
     evCanvas = el('canvas', 'rf-c rf-c-ev'); evCanvas.setAttribute('role', 'img'); evCanvas.setAttribute('aria-label', T.example + ': ' + e.k);
     evDet.appendChild(evCanvas);
     var dl = el('dl', 'rf-kv');
-    kv(dl, [[T.time, e.a], [T.dur, evDur(e)], [T.range, fx(e.f0, 3) + ' – ' + fx(e.f1, 3) + ' kU'], [T.peak, fx(e.p, 0) + ' ρ'], [T.snr, fx(e.p - FLOOR, 0) + ''], [T.cls, e.k]]);
+    kv(dl, [[T.time, e.a], [T.dur, evDur(e)], [T.range, fx(e.f0, 3) + ' – ' + fx(e.f1, 3) + ' kHz'], [T.peak, fx(e.p, 0) + ' ρ'], [T.snr, fx(e.p - FLOOR, 0) + ''], [T.cls, e.k]]);
     evDet.appendChild(dl);
     if (e.m !== undefined) {
       var b = el('button', null, T.show); b.type = 'button';
@@ -412,7 +412,7 @@
   function drawD() {
     loadRelief();
     var vis = ST.filter(function (s) { return s.on; }), fix = fixOf(vis);
-    var rows = [[T.freqL, '273.313 kU'], [T.time, '09:13:30, 8 s']];
+    var rows = [[T.freqL, '273.313 kHz'], [T.time, '09:13:30, 8 s']];
     ST.forEach(function (s) { rows.push([T.brg + s.n, s.on ? fx(bearing(s), 1) + '°' : T.hidden]); });
     rows.push([T.fix, fix ? T.fixed : T.nofix]);
     kv($('[data-read-d]'), rows);
@@ -468,13 +468,13 @@
 
   /* ---------- Szenario E: Systemstatus ---------- */
   var STATUS = de ? [
-    ['Empfänger', [['Beispielstation A, Kanal I', 'Urknall, direkt', 'Aktiv', 'ok'], ['Beispielstation A, Kanal II', 'Nachhall', 'Aktiv', 'ok'], ['Beispielstation B', 'Band K, 211 bis 347 kU', 'Aktiv', 'ok'], ['Beispielstation C', 'lauscht dem Schmalbandträger', 'Bereit', 'wait']]],
-    ['Verbindungen', [['A zum Leitstand', 'Nullton stabil', 'Verbunden', 'ok'], ['B zum Leitstand', 'Nullton stabil', 'Verbunden', 'ok'], ['C zum Leitstand', 'Nullton leicht beleidigt', 'Verbunden', 'ok']]],
-    ['Verarbeitung, Auslastung', [['Phasenfaltung', 'Station B', 34], ['Schattenkorrelation', 'Station A', 71], ['Deutung', 'Leitstand', 12], ['Geheimhaltung', 'Leitstand', 98]]]
+    ['Empfänger', [['Beispielstation A, Kanal I', 'PSR B1919+21, direkt', 'Aktiv', 'ok'], ['Beispielstation A, Kanal II', 'Nachhall', 'Aktiv', 'ok'], ['Beispielstation B', 'Langwelle, 211 bis 347 kHz', 'Aktiv', 'ok'], ['Beispielstation C', 'Langzeitintegration auf 273.313 kHz', 'Bereit', 'wait']]],
+    ['Verbindungen', [['A zum Leitstand', 'Nullton stabil', 'Verbunden', 'ok'], ['B zum Leitstand', 'Nullton stabil', 'Verbunden', 'ok'], ['C zum Leitstand', 'Nullton nachgeführt', 'Verbunden', 'ok']]],
+    ['Verarbeitung, Auslastung', [['Phasenfaltung', 'Station B', 34], ['Schattenkorrelation', 'Station A', 71], ['Deutung', 'Leitstand', 12], ['Präzessionskorrektur', 'Leitstand', 27]]]
   ] : [
-    ['Receivers', [['Example station A, channel I', 'Big Bang, direct', 'Active', 'ok'], ['Example station A, channel II', 'Reverb', 'Active', 'ok'], ['Example station B', 'Band K, 211 to 347 kU', 'Active', 'ok'], ['Example station C', 'listening to the narrowband carrier', 'Ready', 'wait']]],
-    ['Links', [['A to control room', 'Null tone stable', 'Connected', 'ok'], ['B to control room', 'Null tone stable', 'Connected', 'ok'], ['C to control room', 'Null tone slightly offended', 'Connected', 'ok']]],
-    ['Processing, load', [['Phase folding', 'Station B', 34], ['Shadow correlation', 'Station A', 71], ['Interpretation', 'Control room', 12], ['Secrecy', 'Control room', 98]]]
+    ['Receivers', [['Example station A, channel I', 'PSR B1919+21, direct', 'Active', 'ok'], ['Example station A, channel II', 'Reverb', 'Active', 'ok'], ['Example station B', 'Longwave, 211 to 347 kHz', 'Active', 'ok'], ['Example station C', 'long integration on 273.313 kHz', 'Ready', 'wait']]],
+    ['Links', [['A to control room', 'Null tone stable', 'Connected', 'ok'], ['B to control room', 'Null tone stable', 'Connected', 'ok'], ['C to control room', 'Null tone tracking', 'Connected', 'ok']]],
+    ['Processing, load', [['Phase folding', 'Station B', 34], ['Shadow correlation', 'Station A', 71], ['Interpretation', 'Control room', 12], ['Precession correction', 'Control room', 27]]]
   ];
   (function () {
     var box = $('[data-status]'), NS = 'http://www.w3.org/2000/svg';
