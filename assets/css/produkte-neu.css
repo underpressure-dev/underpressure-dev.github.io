@@ -1,0 +1,34 @@
+.pk-id { font: 0.75rem var(--mono); letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+.pk-flow { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.pk-step { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.pk-step h3 { margin: 6px 0 10px; font-size: 1.25rem; }
+.pk-step dl { display: grid; gap: 14px; margin: 16px 0 0; }
+.pk-step dt { font: 0.72rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.pk-step dd { margin: 4px 0 0; }
+.pk-tabs { display: none; }
+.pk-ready .pk-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.pk-tabs button { min-height: 58px; padding: 10px 12px; text-align: left; font: inherit; font-size: 0.92rem; color: inherit; background: var(--surface); border: 0; border-top: 3px solid transparent; cursor: pointer; }
+.pk-tabs button span { display: block; font: 0.68rem var(--mono); letter-spacing: 0.1em; color: var(--muted); }
+.pk-tabs button[aria-selected="true"] { border-top-color: var(--accent); }
+.pk-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.pk-ready .pk-flow { border: 1px solid var(--line); border-top: 0; }
+.pk-ready .pk-step { padding: 26px clamp(18px, 3vw, 34px); border: 0; }
+.pk-ready .pk-step[hidden] { display: none; }
+.pk-grid { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.pk-grid > * { background: var(--surface); padding: 24px; }
+.pk-grid h3 { margin: 6px 0 10px; font-size: 1.15rem; }
+.pk-grid p, .pk-grid ul { margin-bottom: 0; }
+.pk-grid h4 { margin: 20px 0 6px; font: 0.72rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.pk-grid ul { padding-left: 1.1em; }
+.pk-stages { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.pk-stages li { display: grid; gap: 6px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.pk-stages h3 { margin: 0; font-size: 1.1rem; }
+.pk-stages p { margin: 0; }
+.pk-note { margin-top: 22px; max-width: 70ch; color: var(--muted); }
+@media (min-width: 800px) {
+  .pk-ready .pk-tabs { grid-template-columns: repeat(6, 1fr); }
+  .pk-step dl { grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .pk-grid.two { grid-template-columns: repeat(2, 1fr); }
+  .pk-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .pk-stages li { grid-template-columns: 70px 1.1fr 1.4fr 1.2fr; gap: 24px; }
+}
