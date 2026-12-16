@@ -50,4 +50,6 @@
 <url><loc>https://underpressure.ch/en/imprint.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://underpressure.ch/en/imprint.html"/><xhtml:link rel="alternate" hreflang="de" href="https://underpressure.ch/impressum.html"/></url>
 <url><loc>https://underpressure.ch/datenschutz.html</loc><xhtml:link rel="alternate" hreflang="de" href="https://underpressure.ch/datenschutz.html"/><xhtml:link rel="alternate" hreflang="en" href="https://underpressure.ch/en/privacy.html"/></url>
 <url><loc>https://underpressure.ch/en/privacy.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://underpressure.ch/en/privacy.html"/><xhtml:link rel="alternate" hreflang="de" href="https://underpressure.ch/datenschutz.html"/></url>
+<url><loc>https://underpressure.ch/scopelock.html</loc></url>
+<url><loc>https://underpressure.ch/en/scopelock.html</loc></url>
 </urlset>

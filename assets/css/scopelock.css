@@ -1,0 +1,3 @@
+.sl-fig{margin:28px 0 0}
+.sl-fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.sl-fig figcaption{margin-top:10px;font-size:.9rem;color:var(--muted)}
