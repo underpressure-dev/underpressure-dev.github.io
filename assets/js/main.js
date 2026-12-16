@@ -34,7 +34,7 @@
   var counters = document.querySelectorAll('[data-count]');
   function runCounter(el) {
     var end = +el.getAttribute('data-count'), suffix = el.getAttribute('data-suffix') || '';
-    if (reduce) { el.textContent = end + suffix; return; }
+    el.textContent = end + suffix; return;
     var t0 = null, dur = 1200;
     function step(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suffix; if (p < 1) window.requestAnimationFrame(step); }
     window.requestAnimationFrame(step);
