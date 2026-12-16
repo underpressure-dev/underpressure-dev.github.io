@@ -11,7 +11,7 @@
     show: 'Im Spektrum anzeigen', cont: 'dauerhaft', example: 'Synthetischer Ausschnitt',
     speed: 'Geschwindigkeit', course: 'Kurs', extra: 'Mehrweglänge', delay: 'Laufzeitdifferenz', dopp: 'Dopplerablage', post: 'Spitze nach Integration',
     overNoise: 'dB über Rauschen', corrX: 'Mehrweglänge (km)', corrY: 'dB über Rauschen', rdX: 'Mehrweglänge (km)', rdY: 'Doppler (Hz)',
-    offs: 'Ablage von 98.4 MHz (kHz)', tx: 'Beispielsender', rx: 'Empfänger', obj: 'Objekt ',
+    offs: 'Ablage von 227.360 MHz (kHz)', tx: 'Beispielsender', rx: 'Empfänger', obj: 'Objekt ',
     st: 'Beispielstation ', brg: 'Peilung ', fix: 'Schnittpunkt', nofix: 'Kein Schnittpunkt: mindestens zwei Stationen nötig', event: 'Ereignis', hidden: 'ausgeblendet',
     spread: 'Sektoren: angenommener Winkelfehler ±3°', fixed: 'aus den sichtbaren Peilungen berechnet', simulated: 'simuliert', freqL: 'Frequenz'
   } : {
@@ -21,7 +21,7 @@
     show: 'Show in spectrum', cont: 'continuous', example: 'Synthetic excerpt',
     speed: 'Speed', course: 'Course', extra: 'Extra path length', delay: 'Delay', dopp: 'Doppler offset', post: 'Peak after integration',
     overNoise: 'dB above noise', corrX: 'Extra path length (km)', corrY: 'dB above noise', rdX: 'Extra path length (km)', rdY: 'Doppler (Hz)',
-    offs: 'Offset from 98.4 MHz (kHz)', tx: 'Example transmitter', rx: 'Receiver', obj: 'Object ',
+    offs: 'Offset from 227.360 MHz (kHz)', tx: 'Example transmitter', rx: 'Receiver', obj: 'Object ',
     st: 'Example station ', brg: 'Bearing ', fix: 'Intersection', nofix: 'No intersection: at least two stations needed', event: 'Event', hidden: 'hidden',
     spread: 'Sectors: assumed angular error ±3°', fixed: 'computed from the visible bearings', simulated: 'simulated', freqL: 'Frequency'
   };
@@ -77,11 +77,11 @@
   }
 
   /* ---------- Szenario A: UKW-Band ---------- */
-  var F0 = 87.5, F1 = 108, N = 1024, FLOOR = -95;
+  var F0 = 209, F1 = 230, N = 1024, FLOOR = -95;
   var SIG = [
-    { f: 89.3, p: -38 }, { f: 91.7, p: -52 }, { f: 94.2, p: -29 }, { f: 96.1, p: -46 }, { f: 98.4, p: -31 },
-    { f: 101.0, p: -43 }, { f: 103.6, p: -34 }, { f: 105.9, p: -57 }, { f: 107.2, p: -49 },
-    { f: 100.25, p: -68, nb: true }
+    { f: 209.936, p: -38 }, { f: 211.648, p: -52 }, { f: 213.36, p: -29 }, { f: 215.072, p: -46 }, { f: 216.928, p: -34 },
+    { f: 220.352, p: -43 }, { f: 222.064, p: -57 }, { f: 223.936, p: -36 }, { f: 227.36, p: -31 },
+    { f: 218.64, p: -68, nb: true }
   ];
   function nbOn(t) { var s = ((t % 30) + 30) % 30; return s < 8; }
   function levelOf(s, t) { return s.p + 1.6 * Math.sin(t * 0.7 + s.f) + 0.9 * Math.sin(t * 2.3 + s.f * 3); }
@@ -90,7 +90,7 @@
     for (i = 0; i < N; i++) row[i] = FLOOR + 2.3 * gauss();
     SIG.forEach(function (s) {
       if (s.nb && !nbOn(t)) return;
-      var lv = levelOf(s, t), hw = s.nb ? 0.013 : 0.095, c = (s.f - F0) / df, span = Math.ceil(hw * 1.8 / df);
+      var lv = levelOf(s, t), hw = s.nb ? 0.013 : 0.768, c = (s.f - F0) / df, span = Math.ceil(hw * 1.8 / df);
       for (i = Math.max(0, Math.floor(c - span)); i <= Math.min(N - 1, Math.ceil(c + span)); i++) {
         var d = Math.abs((i + .5) * df + F0 - s.f) / hw, v = lv - 6 * Math.pow(d, 4) + 1.5 * gauss();
         if (s.nb && Math.abs(i + .5 - c) <= 1) v = lv + .6 * gauss();
@@ -133,7 +133,7 @@
   }
 
   var cSpec = $('[data-c="spec"]'), cWf = $('[data-c="wf"]'), cTime = $('[data-c="time"]');
-  var FT = [88, 92, 96, 100, 104, 108], FTS = [90, 95, 100, 105];
+  var FT = [210, 214, 218, 222, 226, 230], FTS = [210, 220, 230];
   function idxOf(f) { return Math.max(0, Math.min(N - 1, Math.floor((f - F0) / (F1 - F0) * N))); }
   function levelAt(v, f) { var i = idxOf(f), m = v[i]; if (i > 0) m = Math.max(m, v[i - 1]); if (i < N - 1) m = Math.max(m, v[i + 1]); return m; }
   function drawA() {
@@ -198,19 +198,19 @@
 
   /* ---------- Szenario B: Ereignisse ---------- */
   var EV = [
-    { a: '09:13:30', d: 8, f0: 100.237, f1: 100.263, p: -68, m: 9, k: de ? 'Schmalbandträger, zeitweise aktiv, nicht zugeordnet' : 'Narrowband carrier, intermittent, unassigned', shape: 'line' },
-    { a: '09:13:00', d: 8, f0: 100.237, f1: 100.263, p: -68, m: 9, k: de ? 'Schmalbandträger, Wiederholung nach 30 s' : 'Narrowband carrier, repeats after 30 s', shape: 'line' },
-    { a: '09:12:41', d: 0, f0: 98.305, f1: 98.495, p: -31, m: 4, k: de ? 'UKW-Rundfunk, dauerhaft' : 'FM broadcast, continuous', shape: 'fm' },
-    { a: '09:11:57', d: 0.4, f0: 92.6, f1: 95.8, p: -78, k: de ? 'Kurzer breitbandiger Impuls, mögliche Störung' : 'Short broadband pulse, possible interference', shape: 'pulse' },
-    { a: '09:10:15', d: 115, f0: 105.805, f1: 105.995, p: -57, m: 7, k: de ? 'Pegelanstieg um 9 dB, mögliche Ausbreitungsänderung' : 'Level rise of 9 dB, possible change in propagation', shape: 'rise' },
-    { a: '09:09:03', d: 0.7, f0: 88.505, f1: 88.695, p: -81, k: de ? 'Kurzzeitiges Signal auf sonst freiem Kanal, unklar (Störung oder Meteorreflexion)' : 'Short signal on an otherwise empty channel, unclear (interference or meteor reflection)', shape: 'burst' }
+    { a: '09:13:30', d: 8, f0: 218.627, f1: 218.653, p: -68, m: 9, k: de ? 'Schmalbandträger, zeitweise aktiv, nicht zugeordnet' : 'Narrowband carrier, intermittent, unassigned', shape: 'line' },
+    { a: '09:13:00', d: 8, f0: 218.627, f1: 218.653, p: -68, m: 9, k: de ? 'Schmalbandträger, Wiederholung nach 30 s' : 'Narrowband carrier, repeats after 30 s', shape: 'line' },
+    { a: '09:12:41', d: 0, f0: 226.592, f1: 228.128, p: -31, m: 4, k: de ? 'DAB+-Ensemble, dauerhaft' : 'DAB+ ensemble, continuous', shape: 'fm' },
+    { a: '09:11:57', d: 0.4, f0: 212.1, f1: 215.3, p: -78, k: de ? 'Kurzer breitbandiger Impuls, mögliche Störung' : 'Short broadband pulse, possible interference', shape: 'pulse' },
+    { a: '09:10:15', d: 115, f0: 221.296, f1: 222.832, p: -57, m: 7, k: de ? 'Pegelanstieg um 9 dB, mögliche Ausbreitungsänderung' : 'Level rise of 9 dB, possible change in propagation', shape: 'rise' },
+    { a: '09:09:03', d: 0.7, f0: 225.548, f1: 225.748, p: -81, k: de ? 'Kurzzeitiges Signal auf sonst freiem Kanal, unklar (Störung oder Nebenaussendung)' : 'Short signal on an otherwise empty channel, unclear (interference or spurious emission)', shape: 'burst' }
   ];
   var evSel = 0, evList = $('[data-events]'), evDet = $('[data-evdetail]'), evCanvas = null;
   function evDur(e) { return e.d === 0 ? T.cont : fx(e.d, e.d < 1 ? 1 : 0) + ' s'; }
   function evDraw() {
     if (!evCanvas) return;
     var c = ctx2d(evCanvas); if (!c) return;
-    var e = EV[evSel], wide = e.shape === 'pulse' ? 8 : (e.shape === 'line' ? .2 : 1);
+    var e = EV[evSel], wide = e.shape === 'pulse' ? 8 : (e.shape === 'line' ? .2 : Math.max(1, (e.f1 - e.f0) * 2));
     var mid = (e.f0 + e.f1) / 2, x0 = mid - wide / 2, x1 = mid + wide / 2;
     var dec = wide > 2 ? 0 : (wide < .5 ? 2 : 1);
     var tk = [x0 + wide * .1, mid, x1 - wide * .1];
@@ -271,7 +271,7 @@
   }
 
   /* ---------- Szenario C: passives Radar ---------- */
-  var LIGHT = 299792458, FC = 98.4e6, LAMBDA = LIGHT / FC;
+  var LIGHT = 299792458, FC = 227.36e6, LAMBDA = LIGHT / FC;
   var TX = { x: -18, y: 12 }, RX = { x: 0, y: 0 };
   var OBJ = [
     { x: 6, y: 18, v: 230, c: 250, snr: 22 },
@@ -290,11 +290,11 @@
   function seeded(seed) { return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; }
   function drawChannel(cv, top, seed) {
     var c = ctx2d(cv); if (!c) return;
-    var a = axes(c, { x0: -200, x1: 200, y0: -110, y1: -10, xt: [-100, 0, 100], yt: [-100, -60, -20], ylabel: 'dBFS', xlabel: T.offs });
+    var a = axes(c, { x0: -1200, x1: 1200, y0: -110, y1: -10, xt: [-800, 0, 800], yt: [-100, -60, -20], ylabel: 'dBFS', xlabel: T.offs });
     var rnd = seeded(seed), sh = seeded(5), g = c.g, i, n = 260;
     g.strokeStyle = C.trace; g.beginPath();
     for (i = 0; i <= n; i++) {
-      var f = -200 + 400 * i / n, common = (sh() - .5) * 7, l = top - 7 * Math.pow(Math.abs(f) / 95, 4) - 4 * Math.pow(f / 95, 2) + common + (rnd() - .5) * 2;
+      var f = -1200 + 2400 * i / n, common = (sh() - .5) * 7, l = top - 7 * Math.pow(Math.abs(f) / 790, 14) - 1.5 * Math.pow(f / 790, 2) + common + (rnd() - .5) * 2;
       l = Math.max(l, FLOOR + (rnd() - .5) * 6);
       if (i) g.lineTo(a.X(f), a.Y(l)); else g.moveTo(a.X(f), a.Y(l));
     }
@@ -303,12 +303,12 @@
   function drawCorr(s, o) {
     var c = ctx2d($('[data-c="corr"]')); if (!c) return;
     var a = axes(c, { x0: 0, x1: 60, y0: -5, y1: 30, xt: [0, 10, 20, 30, 40, 50, 60], xtS: [0, 20, 40, 60], yt: [0, 10, 20], ylabel: T.corrY, xlabel: T.corrX });
-    var g = c.g, rnd = seeded(31 + objSel * 7 + tSel), i, n = 480, nz = [], k;
-    for (k = 0; k < 42; k++) nz.push(Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * 2.2 - 2);
+    var g = c.g, rnd = seeded(31 + objSel * 7 + tSel), i, n = 1800, nz = [], k;
+    for (k = 0; k < 303; k++) nz.push(Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * 2.2 - 2);
     g.strokeStyle = C.trace; g.beginPath();
     for (i = 0; i <= n; i++) {
-      var x = 60 * i / n, u = x / 1.5, j = Math.floor(u), fr = u - j, sm = fr * fr * (3 - 2 * fr);
-      var noise = nz[j] * (1 - sm) + nz[j + 1] * sm, d = (x - s.dR) / 1.5;
+      var x = 60 * i / n, u = x / 0.2, j = Math.floor(u), fr = u - j, sm = fr * fr * (3 - 2 * fr);
+      var noise = nz[j] * (1 - sm) + nz[j + 1] * sm, d = (x - s.dR) / 0.2;
       var mainl = Math.exp(-d * d * 1.6) * Math.pow(10, o.snr / 10);
       var l = 10 * Math.log10(Math.pow(10, noise / 10) + mainl);
       if (i) g.lineTo(a.X(x), a.Y(Math.max(-5, l))); else g.moveTo(a.X(x), a.Y(Math.max(-5, l)));
@@ -322,7 +322,7 @@
   }
   function drawRD() {
     var c = ctx2d($('[data-c="rd"]')); if (!c) return;
-    var a = axes(c, { x0: 0, x1: 60, y0: -200, y1: 200, xt: [0, 20, 40, 60], yt: [-150, -100, -50, 0, 50, 100, 150], ylabel: T.rdY, xlabel: T.rdX });
+    var a = axes(c, { x0: 0, x1: 60, y0: -450, y1: 450, xt: [0, 20, 40, 60], yt: [-400, -200, 0, 200, 400], ylabel: T.rdY, xlabel: T.rdX });
     var g = c.g, rnd = seeded(77), nx = 40, ny = 80, i, j;
     for (i = 0; i < nx; i++) for (j = 0; j < ny; j++) {
       var v = rnd() * rnd(), col = lut[Math.round(20 + v * 75)];
@@ -415,7 +415,7 @@
   function drawD() {
     loadRelief();
     var vis = ST.filter(function (s) { return s.on; }), fix = fixOf(vis);
-    var rows = [[T.freqL, '100.250 MHz'], [T.time, '09:13:30, 8 s']];
+    var rows = [[T.freqL, '218.640 MHz'], [T.time, '09:13:30, 8 s']];
     ST.forEach(function (s) { rows.push([T.brg + s.n, s.on ? fx(bearing(s), 1) + '°' : T.hidden]); });
     rows.push([T.fix, fix ? T.fixed : T.nofix]);
     kv($('[data-read-d]'), rows);
@@ -471,11 +471,11 @@
 
   /* ---------- Szenario E: Systemstatus ---------- */
   var STATUS = de ? [
-    ['Empfänger', [['Beispielstation A, Referenzkanal', '98.4 MHz, 200 kS/s', 'Aktiv', 'ok'], ['Beispielstation A, Überwachungskanal', '98.4 MHz, 200 kS/s', 'Aktiv', 'ok'], ['Beispielstation B, Breitband', '87.5 bis 108 MHz, 25 MS/s', 'Aktiv', 'ok'], ['Beispielstation C, Breitband', 'keine Aufgabe zugeteilt', 'Bereit', 'wait']]],
+    ['Empfänger', [['Beispielstation A, Referenzkanal', '227.360 MHz, 2.048 MS/s', 'Aktiv', 'ok'], ['Beispielstation A, Überwachungskanal', '227.360 MHz, 2.048 MS/s', 'Aktiv', 'ok'], ['Beispielstation B, Breitband', '209 bis 230 MHz, 25 MS/s', 'Aktiv', 'ok'], ['Beispielstation C, Breitband', 'keine Aufgabe zugeteilt', 'Bereit', 'wait']]],
     ['Verbindungen', [['A zum Leitstand', 'Antwortzeit 38 ms', 'Verbunden', 'ok'], ['B zum Leitstand', 'Antwortzeit 54 ms', 'Verbunden', 'ok'], ['C zum Leitstand', 'Antwortzeit 47 ms', 'Verbunden', 'ok']]],
     ['Verarbeitung, Auslastung', [['FFT und Wasserfall', 'Station B', 34], ['Korrelation', 'Station A', 71], ['Ereignisverarbeitung', 'Leitstand', 12], ['Darstellung', 'Leitstand', 18]]]
   ] : [
-    ['Receivers', [['Example station A, reference channel', '98.4 MHz, 200 kS/s', 'Active', 'ok'], ['Example station A, surveillance channel', '98.4 MHz, 200 kS/s', 'Active', 'ok'], ['Example station B, wideband', '87.5 to 108 MHz, 25 MS/s', 'Active', 'ok'], ['Example station C, wideband', 'no task assigned', 'Ready', 'wait']]],
+    ['Receivers', [['Example station A, reference channel', '227.360 MHz, 2.048 MS/s', 'Active', 'ok'], ['Example station A, surveillance channel', '227.360 MHz, 2.048 MS/s', 'Active', 'ok'], ['Example station B, wideband', '209 to 230 MHz, 25 MS/s', 'Active', 'ok'], ['Example station C, wideband', 'no task assigned', 'Ready', 'wait']]],
     ['Links', [['A to control room', 'Response time 38 ms', 'Connected', 'ok'], ['B to control room', 'Response time 54 ms', 'Connected', 'ok'], ['C to control room', 'Response time 47 ms', 'Connected', 'ok']]],
     ['Processing, load', [['FFT and waterfall', 'Station B', 34], ['Correlation', 'Station A', 71], ['Event processing', 'Control room', 12], ['Display', 'Control room', 18]]]
   ];
