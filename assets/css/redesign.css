@@ -220,3 +220,13 @@
 @media (min-width: 900px) { .rd .up-field h3 + p { min-height: 3.6em !important; } }
 .rd .site-footer .foot-h, .rd .eyebrow, .rd .rd-label, .rd .k { font-size: max(.78rem, 12.5px); }
 .rd .up-work:nth-child(2) img { object-fit: cover; object-position: left top; background: #0c0f13; }
+/* Hero: Text links, ganzes Foto rechts, auf jeder Breite gleich */
+.rd section.up-hero { display: grid; gap: 0; max-width: 1520px; margin-inline: auto; }
+.rd .up-photo { height: auto; aspect-ratio: 4 / 3; border-radius: 2px; }
+.rd .up-photo img { object-position: 30% 40%; }
+.rd .up-intro { grid-template-columns: minmax(0, 1fr) !important; gap: 22px !important; align-content: center; width: 100%; max-width: none; margin: 0; padding: 28px 20px 46px; }
+@media (min-width: 1000px) {
+  .rd section.up-hero { grid-template-columns: 5fr 7fr; align-items: center; gap: clamp(36px, 4vw, 64px); padding: clamp(28px, 4vw, 56px) clamp(24px, 3.4vw, 48px) clamp(20px, 3vw, 40px); }
+  .rd .up-intro { order: -1; padding: 0; }
+  .rd .up-intro h1 { font-size: clamp(2.4rem, 3.9vw, 3.9rem); }
+}
