@@ -140,3 +140,4 @@
 }
 .pp-ja { font: 0.72rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
 .pp-k .page-head { background: #0b1210; }
+.pp-shot.pp-dark img { background: #0f1215; }
