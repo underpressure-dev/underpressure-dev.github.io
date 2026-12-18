@@ -1,0 +1,142 @@
+/* Produktseiten ARGUS, KAIROS und Übersicht: sachliche Bausteine, eine Quelle für alle drei Seiten */
+
+.pp { --pp-gap: clamp(28px, 4vw, 56px); }
+.pp section { padding-block: clamp(44px, 6vw, 84px); }
+.pp .pp-h { max-width: 62ch; margin: 0 0 clamp(22px, 3vw, 36px); }
+.pp .pp-h h2 { margin: 0; font-size: clamp(1.5rem, 2.7vw, 2.15rem); line-height: 1.15; }
+.pp .pp-h p { margin: 14px 0 0; color: var(--muted); }
+.pp h3 { font-size: 1.2rem; line-height: 1.25; margin: 0 0 10px; }
+.pp p { max-width: 68ch; }
+
+/* Kopfbereich: Text und echte Produktansicht */
+.pp-head .wrap { display: grid; gap: clamp(28px, 4vw, 52px); align-items: center; }
+.pp-head h1 { max-width: none; font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
+.pp-head .pp-sub { margin: 10px 0 0; font: 0.8rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #a6adb5; }
+.pp-head .lead { max-width: 52ch; }
+.pp-head .pp-shot img { border-color: #2c343e; }
+.pp-head .pp-shot figcaption { color: #a6adb5; }
+@media (min-width: 1000px) { .pp-head .wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+
+/* Bildschirmfoto */
+.pp-shot { margin: 0; min-width: 0; }
+.pp-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+.pp-shot figcaption { margin-top: 8px; font: 0.72rem var(--mono); letter-spacing: 0.05em; color: var(--muted); }
+
+/* Produktbereiche der Übersicht */
+.pp-prod { display: grid; gap: var(--pp-gap); align-items: center; }
+.pp-prod .pp-tag { margin: 0 0 8px; font: 0.76rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.pp-prod h2 { margin: 0; font-size: clamp(1.9rem, 3.6vw, 2.8rem); letter-spacing: 0.02em; }
+.pp-prod .pp-claim { margin: 8px 0 0; font-size: 1.15rem; color: var(--muted); }
+.pp-prod .pp-ul { margin: 24px 0 26px; }
+@media (min-width: 1000px) {
+  .pp-prod { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .pp-prod.rev .pp-shot { order: -1; }
+  .pp-prod.rev { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+.pp-ul { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.pp-ul li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.pp-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Funktionsbereiche mit Produktansicht */
+.pp-row { display: grid; gap: var(--pp-gap); align-items: start; padding-block: clamp(30px, 4vw, 52px); border-top: 1px solid var(--line); }
+.pp-row:first-of-type { border-top: 0; }
+.pp-row .pp-body > :last-child { margin-bottom: 0; }
+.pp-row .pp-id { margin: 0 0 8px; font: 0.72rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+@media (min-width: 960px) {
+  .pp-row.l { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .pp-row.r { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .pp-row.pair .pp-twin { grid-template-columns: 1fr 1fr; }
+  .pp-row.wide .pp-cols { grid-template-columns: 1fr 1fr; }
+}
+.pp-twin { display: grid; gap: 18px; }
+.pp-row.pair, .pp-row.wide { grid-template-columns: minmax(0, 1fr); }
+.pp-cols { display: grid; gap: 14px 40px; margin-top: 22px; }
+.pp-cols p { margin: 0; }
+
+/* Definitionsliste: Begriff und Erklärung, ohne Kästen */
+.pp-dl { margin: 18px 0 0; border-top: 1px solid var(--line); }
+.pp-dl > div { display: grid; gap: 2px 20px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.pp-dl dt { font-weight: 600; }
+.pp-dl dd { margin: 0; color: var(--muted); }
+@media (min-width: 700px) { .pp-dl > div { grid-template-columns: minmax(150px, 1fr) 2.2fr; } }
+
+/* Ablaufgrafik */
+.pp-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border: 1px solid var(--line); background: var(--surface); }
+.pp-flow li { position: relative; padding: 16px 18px 18px; border-top: 4px solid var(--line); }
+.pp-flow li + li { border-left: 0; }
+.pp-flow .pp-who { margin: 0 0 6px; font: 0.7rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.pp-flow h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.pp-flow p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+.pp-flow .k { border-top-color: var(--accent); }
+.pp-flow .a { border-top-color: var(--fg); }
+.pp-flow li:not(:last-child)::after { content: "\2192"; position: absolute; right: 14px; top: 12px; color: var(--muted); font-size: 1.1rem; }
+@media (min-width: 1000px) {
+  .pp-flow { grid-template-columns: repeat(6, 1fr); }
+  .pp-flow li + li { border-left: 1px solid var(--line); }
+}
+@media (max-width: 999px) { .pp-flow li:not(:last-child)::after { content: "\2193"; } .pp-flow li + li { border-top-color: inherit; } }
+.pp-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 12px 0 0; font: 0.74rem var(--mono); letter-spacing: 0.05em; color: var(--muted); }
+.pp-legend i { display: inline-block; width: 22px; height: 4px; margin-right: 8px; vertical-align: middle; }
+.pp-legend .k i { background: var(--accent); }
+.pp-legend .a i { background: var(--fg); }
+.pp-legend .n i { background: var(--line); }
+.pp-indep { display: grid; gap: 22px; margin-top: 28px; }
+.pp-indep > div { padding-left: 16px; border-left: 2px solid var(--line); }
+.pp-indep h3 { margin-bottom: 6px; }
+.pp-indep p { margin: 0; }
+@media (min-width: 800px) { .pp-indep { grid-template-columns: 1fr 1fr; } }
+
+/* Tabellen */
+.pp-table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--surface); }
+.pp-table { width: 100%; border-collapse: collapse; font-size: 0.96rem; }
+.pp-table caption { text-align: left; padding: 12px 16px; font: 0.74rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
+.pp-table th, .pp-table td { text-align: left; vertical-align: top; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+.pp-table tr:last-child > * { border-bottom: 0; }
+.pp-table thead th { font: 0.72rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); background: var(--bg-2); }
+.pp-table tbody th { font-weight: 600; }
+.pp-table.cmp { min-width: 640px; }
+.pp-table.cmp th:first-child { width: 22%; }
+@media (max-width: 719px) {
+  .pp-table.stack { min-width: 0; }
+  .pp-table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .pp-table.stack tr, .pp-table.stack th, .pp-table.stack td { display: block; }
+  .pp-table.stack tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .pp-table.stack tr:last-child { border-bottom: 0; }
+  .pp-table.stack th, .pp-table.stack td { border: 0; padding: 3px 16px; }
+  .pp-table.stack td[data-l]::before { content: attr(data-l); display: block; font: 0.68rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+}
+.pp-st { display: inline-block; padding: 1px 8px; font: 0.7rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.pp-st.is-ok { border-color: var(--accent); color: var(--accent); }
+.pp-st.is-open { border-style: dashed; }
+.pp-note { margin: 14px 0 0; font-size: 0.92rem; color: var(--muted); max-width: 76ch; }
+.pp-key { display: grid; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 0.92rem; }
+.pp-key li { display: grid; gap: 4px 14px; }
+.pp-key .pp-st { justify-self: start; }
+@media (min-width: 700px) { .pp-key li { grid-template-columns: 170px 1fr; align-items: baseline; } }
+
+/* Anzeige von Automatik und Freigabe */
+.pp-yes::before { content: "Ja"; }
+
+/* Prosa-Spalte neben Diagramm */
+.pp-arch { display: grid; gap: var(--pp-gap); }
+.pp-arch figure { margin: 0; padding: 16px; border: 1px solid var(--line); background: var(--surface); min-width: 0; }
+.pp-arch .diagram { max-width: 100%; }
+
+@media print { .pp-head .pp-shot { display: none; } .pp-row { break-inside: avoid; } }
+
+.pp .pp-first { border-top: 0; padding-top: 0; }
+.pp .pp-mt { margin-top: clamp(28px, 4vw, 44px); }
+.pp .pp-mt0 { margin-top: 10px; }
+.pp-stack { display: grid; gap: 18px; }
+
+/* KAIROS: Gruppe mit fester Textspalte und gestapelten Ansichten */
+.pp-grp { display: grid; gap: var(--pp-gap); padding-block: clamp(30px, 4vw, 52px); border-top: 1px solid var(--line); }
+.pp-grp:first-of-type { border-top: 0; padding-top: 0; }
+.pp-grp .pp-id { margin: 0 0 8px; font: 0.72rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.pp-grp .pp-sum { color: var(--muted); margin: 0 0 4px; }
+@media (min-width: 960px) {
+  .pp-grp { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .pp-grp > :first-child { position: sticky; top: 92px; align-self: start; }
+}
+.pp-ja { font: 0.72rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.pp-k .page-head { background: #0b1210; }
