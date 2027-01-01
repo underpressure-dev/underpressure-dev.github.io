@@ -1,130 +1,36 @@
-<!doctype html>
-<html lang="de-CH" class="um">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; form-action mailto: 'self'; base-uri 'none'; connect-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Embedded systems and sensor integration | Under Pressure</title>
+<meta name="description" content="Independent Swiss engineering in Lucerne: firmware, sensing systems and integration software, from feasibility studies to documented prototypes.">
 
-<title>Under Pressure: Betriebssoftware, Signalverarbeitung und Embedded-Systeme</title>
-<meta name="description" content="Schweizer Entwicklungsunternehmen für Betriebssoftware, Signalverarbeitung und Embedded-Systeme. Auf Infrastruktur Ihrer Wahl betreibbar, nachweisbar geprüft, vollständig übergeben.">
-<meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://underpressure.ch/">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/umbau.css?v=15">
+<link rel="alternate" hreflang="en" href="https://underpressure.ch/">
+<link rel="alternate" hreflang="de" href="https://underpressure.ch/de/">
+<link rel="alternate" hreflang="x-default" href="https://underpressure.ch/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Under Pressure">
+<meta property="og:title" content="Embedded systems and sensor integration | Under Pressure">
+<meta property="og:description" content="Independent Swiss engineering in Lucerne: firmware, sensing systems and integration software, from feasibility studies to documented prototypes.">
+<meta property="og:url" content="https://underpressure.ch/">
+<meta property="og:image" content="https://underpressure.ch/assets/images/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="theme-color" content="#101214">
+<link rel="icon" href="/assets/images/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/ds.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Under Pressure", "url": "https://underpressure.ch/", "logo": "https://underpressure.ch/assets/images/logo-mark.svg", "founder": {"@type": "Person", "name": "Michael Küng", "jobTitle": "Founder & Engineering Lead"}, "foundingDate": "2025", "address": {"@type": "PostalAddress", "addressLocality": "Lucerne", "addressCountry": "CH"}, "email": "info@underpressure.ch", "identifier": "CHE-444.662.585"}</script>
 </head>
 <body>
-<a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="um-head"><div class="um-wrap um-bar">
-<a class="um-brand" href="/" aria-label="Under Pressure"><span class="um-mark" aria-hidden="true"></span>UNDER PRESSURE</a>
-<nav class="um-nav" aria-label="Hauptnavigation"><ul><li><a href="/#division-1">Operational Systems</a></li><li><a href="/pentesting.html">Assurance</a></li><li><a href="/field-validation.html">Field Validation</a></li><li><a href="/#dossiers">Dossiers</a></li><li><a href="/unternehmen.html">Unternehmen</a></li><li><a href="/kontakt.html">Kontakt</a></li><li><a class="um-lang" href="/en/" hreflang="en" lang="en">EN</a></li></ul></nav>
-<details class="um-mnav"><summary>Menü</summary><nav aria-label="Hauptnavigation"><ul><li><a href="/#division-1">Operational Systems</a></li><li><a href="/pentesting.html">Assurance</a></li><li><a href="/field-validation.html">Field Validation</a></li><li><a href="/#dossiers">Dossiers</a></li><li><a href="/unternehmen.html">Unternehmen</a></li><li><a href="/kontakt.html">Kontakt</a></li><li><a href="/en/" hreflang="en">English version</a></li></ul></nav></details>
-</div></header>
-<main id="main">
-<section class="um-hero2" aria-labelledby="h1"><img class="um-hero2-img" src="/assets/img/hero_alps.webp" width="3840" height="2160" alt="Dreidimensionale Darstellung der Berner Alpen bei Nacht mit eingezeichneten Lufträumen in Rot, Gelb und Grün" fetchpriority="high">
-<div class="um-wrap um-hero2-in"><div class="um-hero2-top"><p class="um-mono um-kick">Betriebssoftware · Signalverarbeitung · Embedded</p>
-<h1 id="h1">SYSTEME, DIE UNTER LAST HALTEN.</h1></div>
-<div class="um-hero2-bot"><p class="um-lead">Betriebssoftware, Signalverarbeitung und Embedded-Systeme.<span class="um-hide-m"> Auf Infrastruktur Ihrer Wahl betreibbar, nachweisbar geprüft, vollständig übergeben.</span></p>
-<div class="um-btns"><a class="um-btn red" href="/kontakt.html">Architecture Review anfragen</a><a class="um-btn um-hide-m" href="#krypt">Die Zahlen ansehen</a></div>
-<p class="um-herocap">Visualisierung aus echtem Geländemodell und echten Luftraumdaten. Gelände: swisstopo, Lufträume: SHV/FSVL.</p></div></div></section>
-
-<section class="um-full dark" id="krypt" aria-labelledby="h-kr"><div class="um-wrap"><p class="um-mono um-tag">FV-01 KRYPT</p><h2 id="h-kr">Unter dem Rauschen. Trotzdem gefunden.</h2></div>
-<img class="um-edge" src="/assets/img/krypt_m80.webp" width="1600" height="900" alt="KRYPT: ein Signal 80 Dezibel unter dem Rauschen, mit dem Schlüssel als einzelne Spitze gefunden" loading="lazy">
-<div class="um-wrap"><p class="um-bigcap">Ansicht des KRYPT-Berichts.<sup class="um-ref">1</sup></p>
-<div class="um-bn"><p class="um-bnum long">100&nbsp;000&nbsp;000&times;<sup class="um-ref">1</sup></p><p class="um-blabel">schwächer als das Rauschen. Gefunden in 10 von 10 Läufen, 0 Fehlalarme in 20 Gegenproben.</p></div>
-<p class="um-links"><a class="um-btn light" href="/field-validation.html#fv-01">Dossier KRYPT lesen</a> <a class="um-btn light" href="/rf-spektrum.html">RF-Spektrum ansehen</a></p>
-<div class="um-fns" aria-label="Anmerkungen"><p class="um-fn"><sup>1</sup> Ergebnis aus der Simulation, ohne Funkgerät. Ideales Rauschen, gemeinsamer Takt.</p></div></div></section>
-
-<section class="um-full dark um-space" id="weltraum" aria-labelledby="h-pr"><div class="um-wrap um-space-head"><p class="um-mono um-tag">WELTRAUM</p><h2 id="h-pr">Wir hören, was im All vorbeifliegt. Und senden dabei nichts.</h2>
-<p class="um-lead2">Methode zurückgehalten.</p></div>
-<img class="um-edge um-nocrop" src="/assets/img/space_watch.webp" width="2560" height="1440" alt="Schematische Darstellung: Empfang von Signalen aus dem Weltraum" loading="lazy">
-<img class="um-edge um-nocrop" src="/assets/img/space_echo.webp" width="1800" height="1012" alt="Darstellung der empfangenen Echos" loading="lazy">
-<div class="um-wrap"><p class="um-bigcap">Schematische Darstellung.<sup class="um-ref">4</sup></p>
-<div class="um-bn"><p class="um-bnum">0 W<sup class="um-ref">4</sup></p><p class="um-blabel">Eigene Sendeleistung beim Empfang.</p></div><div class="um-fns" aria-label="Anmerkungen"><p class="um-fn"><sup>4</sup> Schematische Darstellung. Orte und Verbindungen sind nicht echt. Noch keine eigene Aufzeichnung.</p></div></div></section>
-
-<section class="um-full dark" id="lage" aria-labelledby="h-lg"><div class="um-wrap"><p class="um-mono um-tag">LAGEBILD</p><h2 id="h-lg">Die Lage im Überblick.</h2></div>
-<img class="um-edge um-nocrop" src="/assets/img/os_map.webp" width="1920" height="1080" alt="Gesamter Bildschirm des Systems mit dem Lagebild, Beispieldaten" loading="lazy">
-<div class="um-wrap"><p class="um-bigcap">Ansicht des Systems.<sup class="um-ref">5</sup></p><div class="um-fns" aria-label="Anmerkungen"><p class="um-fn"><sup>5</sup> Ansicht mit Beispieldaten, Flugzeuge erfunden. Gelände: swisstopo. Lufträume: SHV/FSVL. Basiskarte: Esri.</p></div></div></section>
-
-<section class="um-full" id="sensorik" aria-labelledby="h-sn"><div class="um-wrap"><p class="um-mono um-tag">SENSORIK</p><h2 id="h-sn">Was um die Station passiert.</h2>
-<p class="um-lead2">Temperatur, Strahlung, Magnetfeld, Himmel, Licht, Schall. Eine Station misst, was um sie herum passiert, und rechnet daraus weiter.<sup class="um-ref">7</sup></p>
-<div class="um-sgrid">
-<figure class="um-sfig"><a href="/assets/img/sensor_magnetic.webp" aria-label="Bild in voller Grösse öffnen: Diagramm Magnetfeld, Beispieldaten"><img src="/assets/img/sensor_magnetic.webp" width="2200" height="800" alt="Diagramm Magnetfeld, Beispieldaten" loading="lazy"></a></figure><figure class="um-sfig"><a href="/assets/img/sensor_radiation.webp" aria-label="Bild in voller Grösse öffnen: Diagramm Strahlung, Beispieldaten"><img src="/assets/img/sensor_radiation.webp" width="2200" height="800" alt="Diagramm Strahlung, Beispieldaten" loading="lazy"></a></figure><figure class="um-sfig"><a href="/assets/img/sensor_sky.webp" aria-label="Bild in voller Grösse öffnen: Diagramm Himmel, Beispieldaten"><img src="/assets/img/sensor_sky.webp" width="2200" height="800" alt="Diagramm Himmel, Beispieldaten" loading="lazy"></a></figure><figure class="um-sfig um-hide-m"><a href="/assets/img/sensor_climate.webp" aria-label="Bild in voller Grösse öffnen: Diagramm Klima, Beispieldaten"><img src="/assets/img/sensor_climate.webp" width="2200" height="800" alt="Diagramm Klima, Beispieldaten" loading="lazy"></a></figure><figure class="um-sfig um-hide-m"><a href="/assets/img/sensor_derived.webp" aria-label="Bild in voller Grösse öffnen: Tabelle abgeleitete Werte, Beispieldaten"><img src="/assets/img/sensor_derived.webp" width="2200" height="800" alt="Tabelle abgeleitete Werte, Beispieldaten" loading="lazy"></a></figure>
-</div>
-<div class="um-fns" aria-label="Anmerkungen"><p class="um-fn"><sup>7</sup> Ansichten mit Beispieldaten.</p></div></div></section>
-
-<section class="um-sec" id="zahlen" aria-labelledby="h-zh"><div class="um-wrap"><p class="um-mono um-tag">ZAHLEN</p><h2 id="h-zh">Jede Zahl mit ihrer Quelle.</h2>
-<div class="um-bns">
-<div class="um-bn"><p class="um-bnum">535<sup class="um-ref">2</sup></p><p class="um-blabel">Stromausfälle mitten im Update.</p></div>
-<div class="um-bn"><p class="um-bnum">0<sup class="um-ref">2</sup></p><p class="um-blabel">defekte Geräte.</p></div>
-<div class="um-bn"><p class="um-bnum long">45&nbsp;/&nbsp;45<sup class="um-ref">3</sup></p><p class="um-blabel">Alarme über Funk angekommen.</p></div>
-<div class="um-bn"><p class="um-bnum long">237&nbsp;000</p><p class="um-blabel">Zeilen eigener Code, Tests inklusive.</p><p class="um-bst">Gezählt am 1. Januar 2027.</p></div>
-<div class="um-bn"><p class="um-bnum long">38&nbsp;km<sup class="um-ref">6</sup></p><p class="um-blabel">höchster Flug mit AURA.</p></div>
-</div>
-<div class="um-fns" aria-label="Anmerkungen"><p class="um-fn"><sup>2</sup> Firmware-Simulation.</p><p class="um-fn"><sup>3</sup> Gemessen auf dem Prüfstand, kurze Distanz.</p><p class="um-fn"><sup>6</sup> Höchster Flug einer AURA-Nutzlast.</p></div></div></section><section class="um-sec" id="division-1" aria-labelledby="h-d1"><div class="um-wrap">
-<p class="um-mono um-tag">DIVISION I</p><h2 id="h-d1">Operational Systems and Assurance</h2>
-<p class="um-lead2">Hier zählen Determinismus, Revisionssicherheit und Datenhoheit. Ihr ERP bleibt führend, unsere Systeme arbeiten darum herum.</p>
-<article class="um-prod" id="argus"><div><p class="um-mono um-id">STATUS: DEMONSTRATOR, INTEGRATION PRO PROJEKT</p><h3>ARGUS</h3><p class="um-claim">Ihr ERP führt. ARGUS führt aus.</p><dl class="um-dl"><div><dt>Schreiben</dt><dd>Kontrolliert, nur über offizielle Schnittstellen.</dd></div><div><dt>Freigabe</dt><dd>Durch Menschen, nicht durch das System.</dd></div><div><dt>Schutz</dt><dd>Notfallschalter und vollständiges Protokoll.</dd></div></dl><p class="um-links"><a class="um-btn" href="/argus.html">ARGUS im Detail</a> <a class="um-btn" href="/demos/argus.html">Demo mit Beispieldaten</a></p></div><figure class="um-shot"><img src="/assets/img/shot-argus.webp" width="1400" height="853" alt="Bildschirmfoto ARGUS mit Beispieldaten" loading="lazy"></figure></article>
-<article class="um-prod" id="kairos"><div><p class="um-mono um-id">STATUS: DEMONSTRATOR, INTEGRATION PRO PROJEKT</p><h3>KAIROS</h3><p class="um-claim">Anfragen strukturiert erfassen, rechnen, nachfassen.</p><dl class="um-dl"><div><dt>Eingang</dt><dd>Anfragen werden erfasst statt gesucht.</dd></div><div><dt>Berechnung</dt><dd>Nach den eigenen Ansätzen des Betriebs.</dd></div><div><dt>Übergabe</dt><dd>Ein angenommener Auftrag geht an ARGUS.</dd></div></dl><p class="um-links"><a class="um-btn" href="/kairos.html">KAIROS im Detail</a> <a class="um-btn" href="/demos/kairos.html">Demo mit Beispieldaten</a></p></div><figure class="um-shot"><img src="/assets/img/shot-kairos.webp" width="1400" height="853" alt="Bildschirmfoto KAIROS mit Beispieldaten" loading="lazy"></figure></article>
-<div class="um-row"><article class="um-mini"><p class="um-mono um-id">SCOPELOCK · STATUS: DEMONSTRATOR</p><h3>Mehrarbeit ohne Nachweis ist verschenkter Umsatz.</h3><p>Meldung, Abgleich mit der Fundstelle im Auftrag, Freigabe, Genehmigung durch den Kunden, Nachweis bei der Rechnung.</p><p class="um-links"><a class="um-btn" href="/scopelock.html">SCOPELOCK</a></p></article>
-<article class="um-mini"><p class="um-mono um-id">DOKUMENTENLENKUNG · DEMO MIT BEISPIELDATEN</p><h3>Freigabe, Versionen, Auditbericht.</h3><p>Freigabe-Workflow, Versionsführung und Online-Handbuch pro Mandant.</p><p class="um-links"><a class="um-btn" href="/demos/dokumentenlenkung.html">Demo ansehen</a></p></article>
-<article class="um-mini"><p class="um-mono um-id">ASSURANCE</p><h3>Sicherheitsprüfung von aussen.</h3><p>Angriffsfläche erfassen, Befunde belegen, Massnahmen priorisieren. Im Rahmen eines schriftlichen Auftrags.</p><p class="um-links"><a class="um-btn" href="/pentesting.html">Assurance</a></p></article></div>
-</div></section><section class="um-sec alt" id="first-principles" aria-labelledby="h-fp"><div class="um-wrap"><p class="um-mono um-tag">FIRST PRINCIPLES</p><h2 id="h-fp">Fünf Regeln, nach denen wir bauen.</h2><ol class="um-fp"><li><span class="um-mono">01</span><h3>Constraints</h3><p>Jedes System beginnt mit dem, was nicht verhandelbar ist: Strom, Bandbreite, Netz, Vorschrift.</p></li><li><span class="um-mono">02</span><h3>Failure Modes</h3><p>Wir entwerfen vom Ausfall her. Die gefährliche Störung ist meist nicht die Stille, sondern der Wert, der alt ist und aktuell aussieht.</p></li><li><span class="um-mono">03</span><h3>Datenhoheit</h3><p>Daten liegen dort, wo Sie es entscheiden. Export ist kein Sonderwunsch.</p></li><li><span class="um-mono">04</span><h3>Verifikation</h3><p>Jede Zahl sagt, woher sie stammt: Messung, Simulation oder Rechnung. Eine Simulation wird nie als Messung ausgegeben.</p></li><li><span class="um-mono">05</span><h3>Übergabe</h3><p>Quellcode, Architekturdokumentation und Prüfstatus gehen an Sie. Kein Lock-in.</p></li></ol></div></section><section class="um-sec dark" id="division-2" aria-labelledby="h-d2"><div class="um-wrap">
-<p class="um-mono um-tag">DIVISION II</p><h2 id="h-d2">Field Validation</h2>
-<p class="um-lead2">Testträger für Edge-Resilienz, Funkstille und Druckbehälter-Physik. Hier prüfen wir, was operative Systeme später aushalten müssen. Woher jede Zahl stammt, steht in der Anmerkung dazu.</p>
-<ul class="um-fv">
-<li><p class="um-mono um-id">FV-01</p><h3>KRYPT</h3><p>Detektion unter dem Rauschen. Ein Funksignal 80 dB unter dem Rauschen, mit dem Schlüssel gefunden.</p><p class="um-sm">Ergebnis aus der Simulation.</p></li>
-<li><p class="um-mono um-id">FV-02 · FV-03</p><h3>AETHER + NEXUS</h3><p>Lokaler Leitstand und Auswerte-Engine, im Kernbetrieb ohne Cloud-Dienst. Jeder Wert trägt Alter und Herkunft.</p><p class="um-sm">Prüfstand und Simulation.</p></li>
-<li><p class="um-mono um-id">FV-04</p><h3>K-705</h3><p>Autopilot-Firmware für U-Boote. Failure Mode: Die Funkverbindung bricht unter Wasser ab. 17 Schutzfunktionen sind ohne Funk definiert.</p><p class="um-sm">Stand: Quellcode.</p></li>
-<li><p class="um-mono um-id">FV-05</p><h3>AURA</h3><p>Höhenballon-Nutzlast. Die Nutzlast kommt nie zurück, die Daten existieren nur, wenn der Funk sie überträgt. Höchster Flug: 38 km.<sup class="um-ref">6</sup></p><p class="um-sm">In Entwicklung.</p></li>
-</ul>
-
-<p class="um-links"><a class="um-btn light" href="/field-validation.html">Field Validation ansehen</a></p>
-</div></section><section class="um-sec" id="dossiers" aria-labelledby="h-dos"><div class="um-wrap">
-<p class="um-mono um-tag">DOSSIERS</p><h2 id="h-dos">Drei Berichte, ein Aufbau.</h2>
-<p class="um-lead2">Constraint, Failure Mode, Architecture, Verification, Handover. Keine Galerie, sondern Befund und Beleg.</p>
-<article class="um-dos" id="fv-01"><div><p class="um-mono um-id">FV-01 · KRYPT</p><dl class="um-dl">
-<div><dt>Constraint</dt><dd>Ein Funksignal verrät seinen Sender. Wer es sieht, kann ihn orten.</dd></div>
-<div><dt>Failure Mode</dt><dd>Verschlüsselung schützt den Inhalt. Die Aussendung selbst bleibt im Spektrum sichtbar.</dd></div>
-<div><dt>Verification</dt><dd>30 Blindläufe zu je 8 Stunden. 10 von 10 Signalen gefunden, 0 Fehlalarme in 20 Gegenproben.<sup class="um-ref">1</sup> Die Messung mit Hardware ist der nächste Schritt.</dd></div></dl>
-<p class="um-links"><a href="/field-validation.html#fv-01">Dossier lesen &rarr;</a></p></div>
-<figure class="um-shot"><img src="/assets/img/krypt_m80.webp" width="1600" height="900" alt="KRYPT: Signal 80 dB unter dem Rauschen, mit dem Schlüssel in 10 von 10 Läufen gefunden, " loading="lazy"><figcaption>Ansicht des KRYPT-Berichts. Wellenform zurückgehalten.<sup class="um-ref">1</sup></figcaption></figure></article>
-<article class="um-dos" id="fv-02"><div><p class="um-mono um-id">FV-02 · AETHER</p><dl class="um-dl">
-<div><dt>Constraint</dt><dd>Sensoren an abgelegenen Orten, schmale Funkverbindung, kein verlässliches Internet.</dd></div>
-<div><dt>Failure Mode</dt><dd>Die Verbindung fällt aus, und die Anzeige zeigt alte Werte, als wären sie neu.</dd></div>
-<div><dt>Verification</dt><dd>45 von 45 Alarmen und 10 von 10 Befehlen übertragen, 28 von 30 Wertabfragen beantwortet. <sup class="um-ref">3</sup> 535 Stromausfälle im Update, 0 defekte Geräte.<sup class="um-ref">2</sup></dd></div></dl>
-<p class="um-links"><a href="/field-validation.html#fv-02">Dossier lesen &rarr;</a></p></div>
-<figure class="um-shot"><img src="/assets/img/aether_emcon.webp" width="1101" height="114" alt="AETHER: drei Sendestufen FREE, REDUCED und SILENT, in SILENT sind Bilder, Live-Daten und Wartung gesperrt" loading="lazy"><figcaption>Drei Sendestufen. Produktansicht.</figcaption></figure></article>
-<article class="um-dos" id="fv-03"><div><p class="um-mono um-id">FV-03 · NEXUS</p><dl class="um-dl">
-<div><dt>Constraint</dt><dd>Viele Sensoren, wenig Bandbreite, ein Mensch, der entscheiden muss.</dd></div>
-<div><dt>Failure Mode</dt><dd>Eine Black Box meldet eine Anomalie und kann sie nicht begründen.</dd></div>
-<div><dt>Verification</dt><dd>17 Prüfungen mit festen Formeln und Grenzen, jede Meldung nennt Regel und Messwerte. Beispieldaten im Bild.<sup class="um-ref">7</sup></dd></div></dl>
-<p class="um-links"><a href="/field-validation.html#fv-03">Dossier lesen &rarr;</a></p></div>
-<figure class="um-shot um-hide-m"><img class="um-nocrop" src="/assets/img/sensor_derived.webp" width="1600" height="700" alt="NEXUS: abgeleitete Werte mit Begründung, Beispieldaten" loading="lazy"><figcaption>Abgeleitete Werte.<sup class="um-ref">7</sup></figcaption></figure></article>
-<div class="um-fns" aria-label="Anmerkungen"><p class="um-fn"><sup>1</sup> Ergebnis aus der Simulation, ohne Funkgerät. Ideales Rauschen, gemeinsamer Takt.</p><p class="um-fn"><sup>2</sup> Firmware-Simulation.</p><p class="um-fn"><sup>3</sup> Gemessen auf dem Prüfstand, kurze Distanz.</p><p class="um-fn"><sup>7</sup> Ansichten mit Beispieldaten.</p></div>
-</div></section><section class="um-sec alt" id="sandbox" aria-labelledby="h-sb"><div class="um-wrap">
-<p class="um-mono um-tag">CONTROLLED SANDBOX</p><h2 id="h-sb">Probieren, ohne dass etwas Ihr Haus verlässt.</h2>
-<dl class="um-dl wide"><div><dt>Umfang</dt><dd>13 Demos mit ERP-, Sicherheits-, CAD- und Portalfunktionen.</dd></div>
-<div><dt>Daten</dt><dd>Ausschliesslich erfundene Beispieldaten.</dd></div>
-<div><dt>Ausführung</dt><dd>Läuft im Browser. Die Seite überträgt keine Eingaben.</dd></div></dl>
-<p class="um-links"><a class="um-btn" href="/demos/">Demos öffnen</a></p></div></section><section class="um-sec" id="uebergabe" aria-labelledby="h-ub"><div class="um-wrap">
-<p class="um-mono um-tag">ÜBERGABE</p><h2 id="h-ub">Was Sie am Ende besitzen.</h2>
-<ul class="um-own">
-<li><h3>Quellcode</h3><p>Bei Ihnen, nicht bei uns hinterlegt.</p></li>
-<li><h3>Architekturdokumentation</h3><p>Bausteine, Schnittstellen, Entscheide mit Begründung.</p></li>
-<li><h3>Prüfstatus</h3><p>Je Anforderung der Stand der Prüfung.</p></li>
-<li><h3>Daten</h3><p>Exportierbar, am Ort Ihrer Wahl.</p></li>
-<li><h3>Betrieb</h3><p>Auf Infrastruktur Ihrer Wahl. Kein Lock-in.</p></li></ul>
-</div></section><section class="um-sec dark" id="kontakt" aria-labelledby="h-k"><div class="um-wrap um-cta">
-<div><p class="um-mono um-tag">KONTAKT</p><h2 id="h-k">Architecture Review anfragen.</h2>
-<p class="um-lead2">Beschreiben Sie die Aufgabe in wenigen Sätzen. Sie erhalten eine fachliche Einschätzung und, wo sinnvoll, eine Offerte mit klarem Umfang.</p></div>
-<div><a class="um-btn red" href="/kontakt.html">Architecture Review anfragen</a><p class="um-mono um-uid">UID CHE-444.662.585 · Luzern</p></div></div></section>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container header-row"><a class="brand" href="/" aria-label="Under Pressure, home"><img src="/assets/images/logo-mark.svg" width="22" height="22" alt=""><span>UNDER PRESSURE</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav" class="site-nav" aria-label="Main navigation"><ul><li><a href="/capabilities/">Capabilities</a></li><li><a href="/systems/">Systems</a></li><li><a href="/verification/">Verification</a></li><li><a href="/company/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav><a class="lang-switch" href="/de/" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a></div></header>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="container hero-grid"><div class="hero-text"><p class="kicker">Independent Swiss engineering</p><h1>Embedded Systems<br>&amp; Sensor Integration.</h1><p class="hero-sub">Engineering for defence, aerospace and industrial applications.</p><p class="hero-copy">We develop firmware, sensing systems and integration software, from initial feasibility studies to documented prototypes.</p><p class="btn-row"><a class="btn btn-primary" href="/contact/">Discuss a project</a><a class="btn btn-secondary" href="/systems/">Explore our systems</a></p></div><figure class="hero-fig"><img src="/assets/images/payload-960.webp" srcset="/assets/images/payload-480.webp 480w, /assets/images/payload-960.webp 960w, /assets/images/payload-1000.webp 1000w" sizes="(min-width: 900px) 38vw, 90vw" width="1000" height="1333" alt="AURA payload on a cutting mat: circuit board with camera, LoRa radio module and battery, mounted on a wooden rod with antenna." decoding="async" fetchpriority="high"><figcaption><span class="tag tag-m">Real hardware</span> AURA payload on the workbench.</figcaption></figure></div></section><section class="section " id="capabilities"><div class="container"><header class="sec-head"><h2>Engineering capabilities</h2></header><div class="cap-grid"><article class="cap"><h3><a href="/capabilities/embedded-systems/">Embedded Systems</a></h3><p>Firmware development, electronic interfaces and embedded control for application-specific hardware.</p><ul class=""><li>Firmware for microcontrollers (RP2040 so far)</li><li>Control loops and protective functions</li><li>Interfaces to sensors and radio modules</li><li>Configuration tools on the PC</li></ul><p><a class="textlink" href="/capabilities/embedded-systems/">Details</a></p></article><article class="cap"><h3><a href="/capabilities/sensing-signal-processing/">Sensing & Signal Processing</a></h3><p>Sensor integration, telemetry and local processing of measurement data.</p><ul class=""><li>Sensor integration (magnetic field, radiation, climate, GPS)</li><li>Telemetry by radio (LoRa, shortwave)</li><li>Quality and timeliness assessment per value</li><li>Local processing without permanent cloud dependency</li></ul><p><a class="textlink" href="/capabilities/sensing-signal-processing/">Details</a></p></article><article class="cap"><h3><a href="/capabilities/systems-engineering-verification/">Systems Engineering & Verification</a></h3><p>System architecture, simulation, integration testing and technical documentation.</p><ul class=""><li>Architecture and interface documentation</li><li>Simulation of firmware and signal chains</li><li>Integration and bench testing</li><li>Test status reported per requirement</li></ul><p><a class="textlink" href="/capabilities/systems-engineering-verification/">Details</a></p></article></div></div></section><section class="section " id="projects"><div class="container"><header class="sec-head"><h2>Selected development projects</h2></header><div class="table-wrap" role="region" aria-label="Selected development projects" tabindex="0"><table class="tech "><caption class="sr-only">Selected development projects</caption><thead><tr><th scope="col">System</th><th scope="col">Application</th><th scope="col">Verification status</th><th scope="col">Details</th></tr></thead><tbody><tr><td data-label="System"><strong>AETHER</strong></td><td data-label="Application">Distributed sensing and monitoring</td><td data-label="Verification status"><span class="status status-ok">Bench tested / simulation</span></td><td data-label="Details"><a class="textlink" href="/systems/aether/">Dossier<span class="sr-only"> AETHER</span></a></td></tr><tr><td data-label="System"><strong>AURA</strong></td><td data-label="Application">High-altitude instrumentation</td><td data-label="Verification status"><span class="status status-ok">Flight-tested payload</span></td><td data-label="Details"><a class="textlink" href="/systems/aura/">Dossier<span class="sr-only"> AURA</span></a></td></tr><tr><td data-label="System"><strong>K-705</strong></td><td data-label="Application">Embedded vehicle control</td><td data-label="Verification status"><span class="status status-info">Simulation tested</span></td><td data-label="Details"><a class="textlink" href="/systems/k-705/">Dossier<span class="sr-only"> K-705</span></a></td></tr><tr><td data-label="System"><strong>NEXUS</strong></td><td data-label="Application">Sensor data processing</td><td data-label="Verification status"><span class="status status-info">Software demonstrator</span></td><td data-label="Details"><a class="textlink" href="/systems/nexus/">Dossier<span class="sr-only"> NEXUS</span></a></td></tr><tr><td data-label="System"><strong>KRYPT</strong></td><td data-label="Application">Experimental signal processing</td><td data-label="Verification status"><span class="status status-muted">Simulation study</span></td><td data-label="Details"><a class="textlink" href="/systems/krypt/">Dossier<span class="sr-only"> KRYPT</span></a></td></tr></tbody></table></div><p class="note">The status column names the evidence type used in each dossier. A prototype is not a qualified product.</p></div></section><section class="section alt"><div class="container"><header class="sec-head"><h2>From specification to documented handover.</h2></header><div class="two"><div><p>Work is organised in defined engineering packages with one fixed technical contact. Results are documented so that you can continue without us.</p><p class="btn-row"><a class="btn btn-primary" href="/contact/">Discuss your engineering requirements</a><a class="textlink" href="/company/">Company information</a></p></div><div><ul class="check"><li>Defined engineering work packages</li><li>Feasibility studies</li><li>Prototype development</li><li>Interface documentation</li><li>Verification reports</li><li>Project-specific source code handover</li></ul></div></div></div></section>
 </main>
-<footer class="um-foot"><div class="um-wrap">
-<div class="um-foot-grid"><div><p class="um-mono">UNDER PRESSURE</p><p>Schweizer Entwicklungsunternehmen für Betriebssoftware, Signalverarbeitung und Embedded-Systeme. Sitz in Luzern.</p></div>
-<div><p class="um-mono">Kontakt</p><ul><li><a href="tel:+41779217136">+41 77 921 71 36</a></li><li><a href="mailto:info@underpressure.ch">info@underpressure.ch</a></li><li>UID CHE-444.662.585</li></ul></div>
-<div><p class="um-mono">Rechtliches</p><ul><li><a href="/impressum.html">Impressum</a></li><li><a href="/datenschutz.html">Datenschutz</a></li><li><a href="/intern/">Kunden-Login</a></li></ul></div></div>
-<p class="um-copy">&copy; 2027 Under Pressure</p>
-</div></footer>
+<footer class="site-footer"><div class="container"><div class="foot-grid"><div class="foot-col"><h2>Under Pressure</h2><p>Independent Swiss engineering.<br>Lucerne, Switzerland.<br><span class="mono">CHE-444.662.585</span></p></div><div class="foot-col"><h2>Engineering</h2><ul><li><a href="/capabilities/">Capabilities</a></li><li><a href="/systems/">Systems</a></li><li><a href="/verification/">Verification</a></li><li><a href="/systems/#projects">Development projects</a></li></ul></div><div class="foot-col"><h2>Company</h2><ul><li><a href="/company/">Company information</a></li><li><a href="/downloads/under-pressure-capability-statement-en.pdf">Capability statement (PDF)</a></li><li><a href="/business-software/">Business software</a></li><li><a href="/intern/">Customer login</a></li></ul></div><div class="foot-col"><h2>Contact</h2><ul><li><a href="mailto:info@underpressure.ch">info@underpressure.ch</a></li><li><a href="tel:+41779217136">+41 77 921 71 36</a></li><li><a href="/contact/">Project enquiry</a></li></ul></div></div><div class="foot-base"><ul class="foot-legal"><li><a href="/imprint/">Legal notice</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li></ul><p>&copy; 2025 to 2027 Under Pressure, Michael Küng</p></div></div></footer>
+<script src="/assets/js/navigation.js?v=1" defer></script>
 </body>
 </html>
