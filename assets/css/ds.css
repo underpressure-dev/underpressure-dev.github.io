@@ -88,7 +88,7 @@ p { margin: 0 0 var(--s2); max-width: 72ch; }
 .prose p, .prose li { max-width: 72ch; } .prose ul { padding-left: 1.2em; } .prose li { margin-bottom: 8px; }
 .prose h2 { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); margin-top: var(--s5); } .prose h3 { font-size: 1.125rem; }
 h1, h2, h3, .h3, .lead, p, li, dd, dt, td, th, figcaption { overflow-wrap: break-word; hyphens: auto; }
-h1, h2 { hyphens: manual; overflow-wrap: anywhere; }
+h1, h2 { hyphens: auto; overflow-wrap: break-word; }
 
 .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-top: var(--s3); }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; font: inherit; font-weight: 600; font-size: 1rem; text-decoration: none; border: 1px solid transparent; cursor: pointer; text-align: center; }
