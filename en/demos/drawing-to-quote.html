@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://underpressure-tools.alta-engineering.workers.dev; manifest-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Drawing to quote (live demo) | Under Pressure</title>
-<meta name="description" content="Upload a technical drawing. The AI reads material, dimensions, tolerances and processes, asks the questions a calculator would, and gives a ballpark figure.">
+<meta name="description" content="Upload a technical drawing. The tool reads material, dimensions, tolerances and processes from the drawing, asks the questions a calculator would, and gives a ballpark figure.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0e12">
 <link rel="canonical" href="https://underpressure.ch/en/demos/drawing-to-quote.html">
@@ -15,7 +15,7 @@
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Drawing to quote (live demo) | Under Pressure">
-<meta property="og:description" content="Upload a technical drawing. The AI reads material, dimensions, tolerances and processes, asks the questions a calculator would, and gives a ballpark figure.">
+<meta property="og:description" content="Upload a technical drawing. The tool reads material, dimensions, tolerances and processes from the drawing, asks the questions a calculator would, and gives a ballpark figure.">
 <meta property="og:url" content="https://underpressure.ch/en/demos/drawing-to-quote.html">
 <meta property="og:image" content="https://underpressure.ch/assets/img/og.jpg">
 <meta property="og:locale" content="en_US">
@@ -38,7 +38,7 @@
 </div>
 </header>
 <main id="main">
-<div class="page-head demo-head"><div class="wrap"><p class="eyebrow">Live demo &middot; <a href="/en/demos/">All demos</a></p><h1>Drawing to quote</h1><p class="lead">Upload a technical drawing. The AI reads material, dimensions, tolerances and processes, asks the questions a calculator would, and gives a ballpark figure.</p></div></div>
+<div class="page-head demo-head"><div class="wrap"><p class="eyebrow">Live demo &middot; <a href="/en/demos/">All demos</a></p><h1>Drawing to quote</h1><p class="lead">Upload a technical drawing. The tool reads material, dimensions, tolerances and processes from the drawing, asks the questions a calculator would, and gives a ballpark figure.</p></div></div>
 <div class="demo-wrap">
 <div class="wrap demo-bar">
 <div class="tabs" role="tablist" aria-label="Demo or manual">
@@ -65,7 +65,7 @@
 <div class="dw-result" id="dwResult" hidden></div>
 </div>
 </div></div></div>
-<div role="tabpanel" id="panel-man" aria-labelledby="tab-man" class="panel" hidden><div class="wrap"><div class="prose manual"><h2>Manual: Drawing to quote</h2><h3>Purpose</h3><p>The tool reads a technical drawing and does the groundwork of a quote: material, dimensions, tolerances, processes, open questions and a rough ballpark. This is how the customer machine KAIROS works in practice.</p><h3>Usage</h3><p>Drag a drawing into the field or choose a file (PNG, JPG, WebP or PDF). The file is sent to the server only for analysis and is not stored there.</p><ul class="ticks"><li>Material, dimensions and detected processes</li><li>Tolerances, surface finish and features such as threads or fits</li><li>Questions a calculator would ask</li><li>Assumptions and a rough ballpark per piece</li></ul><h3>Important</h3><p>The ballpark is an example, not a quote. It is based on what the AI reads from the drawing and on simple assumptions. A binding quote follows, as always, after review by a person.</p><h3>Technology</h3><p>The drawing is read by a language model from Anthropic (Claude). The call runs through a small Under Pressure server, not in the browser. No files and no results are stored.</p></div></div></div>
+<div role="tabpanel" id="panel-man" aria-labelledby="tab-man" class="panel" hidden><div class="wrap"><div class="prose manual"><h2>Manual: Drawing to quote</h2><h3>Purpose</h3><p>The tool reads a technical drawing and does the groundwork of a quote: material, dimensions, tolerances, processes, open questions and a rough ballpark. This is how the customer machine KAIROS works in practice.</p><h3>Usage</h3><p>Drag a drawing into the field or choose a file (PNG, JPG, WebP or PDF). The file is sent to the server only for analysis and is not stored there.</p><ul class="ticks"><li>Material, dimensions and detected processes</li><li>Tolerances, surface finish and features such as threads or fits</li><li>Questions a calculator would ask</li><li>Assumptions and a rough ballpark per piece</li></ul><h3>Important</h3><p>The ballpark is an example, not a quote. It is based on what the tool reads from the drawing and on simple assumptions. A binding quote follows, as always, after review by a person.</p><h3>Technology</h3><p>The drawing is passed through a small Under Pressure server to an external service provider in the USA and evaluated there, not in the browser. No files and no results are stored. Details are in the <a href="/privacy/">privacy policy</a>.</p></div></div></div>
 </div>
 </main>
 <section class="cta-band" aria-labelledby="h-cta">

@@ -71,7 +71,7 @@
       pr.appendChild(el('span', null, L('Richtwert pro Stück', 'ballpark per piece')));
       box.appendChild(pr);
     }
-    box.appendChild(el('div', 'dw-banner', L('Richtwert, keine Offerte. Beruht auf der KI-Lesung und einfachen Annahmen.', 'Ballpark, not a quote. Based on the AI reading and simple assumptions.')));
+    box.appendChild(el('div', 'dw-banner', L('Richtwert, keine Offerte. Beruht auf der Auswertung der Zeichnung und einfachen Annahmen.', 'Ballpark, not a quote. Based on the reading of the drawing and simple assumptions.')));
 
     var dl = el('dl', 'dw-dl');
     row(dl, L('Material', 'Material'), r.material);

@@ -173,7 +173,7 @@
   function aiLabel(text) { return h('p', { class: 'k-ai' }, h('span', { class: 'k-ai-i', 'aria-hidden': 'true', html: SPARK }), text); }
   var SPARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>';
 
-  // Schreibmaschine für KI-Texte: übersteht ein neues Zeichnen der Ansicht
+  // Schreibmaschine für vorbereitete Texte: übersteht ein neues Zeichnen der Ansicht
   function typed(key, text, cls) {
     var on = ui.typing && ui.typing.key === key;
     if (on && ui.typing.think) return h('div', { class: (cls || 'k-text') + ' k-think', 'aria-live': 'polite' }, h('span', { class: 'k-dots', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')), t('KAIROS denkt …', 'KAIROS is thinking …'));
@@ -349,7 +349,7 @@
       [t('Bilder als WebP, mit Alternativtext', 'Images as WebP, with alt text'), '48/48', true], [t('Barrierefreiheit nach WCAG 2.1 AA', 'Accessibility to WCAG 2.1 AA'), 'AA', true], [t('Google-Unternehmensprofil vollständig', 'Google Business Profile complete'), '100 %', true],
       [t('Seitentitel eindeutig', 'Page titles unique'), D.fixed ? t('alle eindeutig', 'all unique') : t('2 zu ähnlich', '2 too similar'), D.fixed]];
     return h('div', null,
-      h('p', { class: 'a-sub', text: t('KAIROS sorgt dafür, dass Sie gefunden werden: bei Google, auf Karten und in den Antworten von KI-Assistenten. Technisch sauber, mit echten Inhalten und einer Seite für jede Leistung und Region.', 'KAIROS makes sure you are found: on Google, on maps and in the answers of AI assistants. Technically clean, with real content and a page for every service and region.') }),
+      h('p', { class: 'a-sub', text: t('KAIROS sorgt dafür, dass Sie gefunden werden: bei Google, auf Karten und in den Antworten der Suche. Technisch sauber, mit echten Inhalten und einer Seite für jede Leistung und Region.', 'KAIROS makes sure you are found: on Google, on maps and in search answers. Technically clean, with real content and a page for every service and region.') }),
       h('div', { class: 'a-row' }, card(t('Sichtbarkeit', 'Visibility'), '68', t('vor dem Start: 12', 'before start: 12')), card(t('Begriffe in den Top 10', 'Terms in top 10'), '23', t('vor dem Start: 2', 'before start: 2')),
         card(t('Besuche pro Monat', 'Visits per month'), '1\'940', t('vor dem Start: 310', 'before start: 310')), card(t('Anfragen über Google', 'Enquiries via Google'), '22', t('letzte 90 Tage', 'last 90 days'), 'amber')),
       h('div', { class: 'a-grid2' },
@@ -379,11 +379,11 @@
           h('ul', { class: 'k-checks' }, checks.map(function (c) { return h('li', { class: c[2] ? 'ok' : 'warn' }, h('i', { 'aria-hidden': 'true' }), h('span', { text: c[0] }), h('b', { text: c[1] })); })),
           D.fixed ? null : ui.fixOn ? h('div', null, typed('fix', FIXTEXT, 'k-text'), busy('fix') ? null : h('div', { class: 'k-acts' }, h('button', { type: 'button', class: 'a-btn p', onclick: function () { D.fixed = true; ui.fixOn = false; log('seo', t('Seitentitel angepasst: alle Titel eindeutig', 'Page titles adjusted: all titles unique')); save(); render(); }, text: t('Übernehmen', 'Apply') })))
             : h('div', { class: 'k-acts' }, h('button', { type: 'button', class: 'a-btn', disabled: !!ui.typing, onclick: function () { ui.fixOn = true; startType('fix', FIXTEXT); }, text: t('Beheben', 'Fix') }))),
-        h('div', { class: 'a-panel' }, h('h3', { text: t('Gefunden in KI-Antworten', 'Found in AI answers') }),
-          h('div', { class: 'k-q' }, h('span', { class: 'a-kicker', text: t('Frage an einen KI-Assistenten', 'Question to an AI assistant') }), h('p', { text: t('«Wer lasert Edelstahl in der Zentralschweiz und liefert innert einer Woche?»', '«Who laser-cuts stainless steel in central Switzerland and delivers within a week?»') })),
-          h('p', { text: t('Immer mehr Einkäufer fragen zuerst eine KI. Damit Ihre Firma in der Antwort vorkommt, bereitet KAIROS Ihre Inhalte dafür auf:', 'More and more buyers ask an AI first. To make sure your company appears in the answer, KAIROS prepares your content for it:') }),
+        h('div', { class: 'a-panel' }, h('h3', { text: t('Gefunden in Suchantworten', 'Found in search answers') }),
+          h('div', { class: 'k-q' }, h('span', { class: 'a-kicker', text: t('Frage an eine Suchmaschine', 'Question to a search engine') }), h('p', { text: t('«Wer lasert Edelstahl in der Zentralschweiz und liefert innert einer Woche?»', '«Who laser-cuts stainless steel in central Switzerland and delivers within a week?»') })),
+          h('p', { text: t('Immer mehr Einkäufer lesen zuerst die Antwort, die ihnen die Suche direkt anzeigt. Damit Ihre Firma in der Antwort vorkommt, bereitet KAIROS Ihre Inhalte dafür auf:', 'More and more buyers first read the answer that search shows them directly. To make sure your company appears in the answer, KAIROS prepares your content for it:') }),
           h('ul', { class: 'k-checks' }, [t('Klare Fakten: Materialien, Dicken, Mengen, Lieferzeit', 'Clear facts: materials, thicknesses, quantities, delivery time'), t('Antworten auf echte Kundenfragen', 'Answers to real customer questions'), t('Gleiche Angaben in allen Verzeichnissen', 'Consistent details in all directories'), t('Referenzen mit konkreten Zahlen', 'References with concrete figures')].map(function (x) { return h('li', { class: 'ok' }, h('i', { 'aria-hidden': 'true' }), h('span', { text: x })); })),
-          h('p', { class: 'k-note', text: t('KAIROS prüft jeden Monat, ob und wie Ihre Firma in KI-Antworten genannt wird.', 'Every month KAIROS checks whether and how your company is named in AI answers.') }))));
+          h('p', { class: 'k-note', text: t('KAIROS prüft jeden Monat, ob und wie Ihre Firma in Suchantworten genannt wird.', 'Every month KAIROS checks whether and how your company is named in search answers.') }))));
   }
 
   // ---------------------------------------------------------------- Website der Musterfirma mit Sofortpreis

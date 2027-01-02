@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://underpressure-tools.alta-engineering.workers.dev; manifest-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Zeichnung zu Offerte (Live-Demo) | Under Pressure</title>
-<meta name="description" content="Laden Sie eine technische Zeichnung hoch. Die KI liest Material, Masse, Toleranzen und Verfahren, stellt die Rückfragen eines Kalkulators und gibt einen Richtwert.">
+<meta name="description" content="Laden Sie eine technische Zeichnung hoch. Das Werkzeug liest Material, Masse, Toleranzen und Verfahren aus der Zeichnung, stellt die Rückfragen eines Kalkulators und gibt einen Richtwert.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0e12">
 <link rel="canonical" href="https://underpressure.ch/demos/zeichnung-offerte.html">
@@ -15,7 +15,7 @@
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zeichnung zu Offerte (Live-Demo) | Under Pressure">
-<meta property="og:description" content="Laden Sie eine technische Zeichnung hoch. Die KI liest Material, Masse, Toleranzen und Verfahren, stellt die Rückfragen eines Kalkulators und gibt einen Richtwert.">
+<meta property="og:description" content="Laden Sie eine technische Zeichnung hoch. Das Werkzeug liest Material, Masse, Toleranzen und Verfahren aus der Zeichnung, stellt die Rückfragen eines Kalkulators und gibt einen Richtwert.">
 <meta property="og:url" content="https://underpressure.ch/demos/zeichnung-offerte.html">
 <meta property="og:image" content="https://underpressure.ch/assets/img/og.jpg">
 <meta property="og:locale" content="de_CH">
@@ -38,7 +38,7 @@
 </div>
 </header>
 <main id="main">
-<div class="page-head demo-head"><div class="wrap"><p class="eyebrow">Live-Demo &middot; <a href="/demos/">Alle Demos</a></p><h1>Zeichnung zu Offerte</h1><p class="lead">Laden Sie eine technische Zeichnung hoch. Die KI liest Material, Masse, Toleranzen und Verfahren, stellt die Rückfragen eines Kalkulators und gibt einen Richtwert.</p></div></div>
+<div class="page-head demo-head"><div class="wrap"><p class="eyebrow">Live-Demo &middot; <a href="/demos/">Alle Demos</a></p><h1>Zeichnung zu Offerte</h1><p class="lead">Laden Sie eine technische Zeichnung hoch. Das Werkzeug liest Material, Masse, Toleranzen und Verfahren aus der Zeichnung, stellt die Rückfragen eines Kalkulators und gibt einen Richtwert.</p></div></div>
 <div class="demo-wrap">
 <div class="wrap demo-bar">
 <div class="tabs" role="tablist" aria-label="Demo oder Handbuch">
@@ -65,7 +65,7 @@
 <div class="dw-result" id="dwResult" hidden></div>
 </div>
 </div></div></div>
-<div role="tabpanel" id="panel-man" aria-labelledby="tab-man" class="panel" hidden><div class="wrap"><div class="prose manual"><h2>Handbuch: Zeichnung zu Offerte</h2><h3>Zweck</h3><p>Das Werkzeug liest eine technische Zeichnung und macht die Vorarbeit einer Offerte: Material, Masse, Toleranzen, Verfahren, offene Fragen und einen groben Richtwert. So arbeitet die Kundenmaschine KAIROS im Betrieb.</p><h3>Bedienung</h3><p>Ziehen Sie eine Zeichnung in das Feld oder wählen Sie eine Datei (PNG, JPG, WebP oder PDF). Die Datei wird nur zur Auswertung an den Server gesendet und dort nicht gespeichert.</p><ul class="ticks"><li>Material, Abmessungen und erkannte Verfahren</li><li>Toleranzen, Oberfläche und Besonderheiten wie Gewinde oder Passungen</li><li>Rückfragen, die ein Kalkulator stellen würde</li><li>Annahmen und ein grober Richtwert pro Stück</li></ul><h3>Wichtig</h3><p>Der Richtwert ist ein Beispiel und keine Offerte. Er beruht auf dem, was die KI aus der Zeichnung liest, und auf einfachen Annahmen. Eine verbindliche Offerte folgt wie immer nach Prüfung durch einen Menschen.</p><h3>Technik</h3><p>Die Zeichnung wird von einem Sprachmodell von Anthropic (Claude) gelesen. Der Aufruf läuft über einen kleinen Server von Under Pressure, nicht im Browser. Es werden keine Dateien und keine Ergebnisse gespeichert.</p></div></div></div>
+<div role="tabpanel" id="panel-man" aria-labelledby="tab-man" class="panel" hidden><div class="wrap"><div class="prose manual"><h2>Handbuch: Zeichnung zu Offerte</h2><h3>Zweck</h3><p>Das Werkzeug liest eine technische Zeichnung und macht die Vorarbeit einer Offerte: Material, Masse, Toleranzen, Verfahren, offene Fragen und einen groben Richtwert. So arbeitet die Kundenmaschine KAIROS im Betrieb.</p><h3>Bedienung</h3><p>Ziehen Sie eine Zeichnung in das Feld oder wählen Sie eine Datei (PNG, JPG, WebP oder PDF). Die Datei wird nur zur Auswertung an den Server gesendet und dort nicht gespeichert.</p><ul class="ticks"><li>Material, Abmessungen und erkannte Verfahren</li><li>Toleranzen, Oberfläche und Besonderheiten wie Gewinde oder Passungen</li><li>Rückfragen, die ein Kalkulator stellen würde</li><li>Annahmen und ein grober Richtwert pro Stück</li></ul><h3>Wichtig</h3><p>Der Richtwert ist ein Beispiel und keine Offerte. Er beruht auf dem, was das Werkzeug aus der Zeichnung liest, und auf einfachen Annahmen. Eine verbindliche Offerte folgt wie immer nach Prüfung durch einen Menschen.</p><h3>Technik</h3><p>Die Zeichnung wird über einen kleinen Server von Under Pressure an einen externen Dienstleister in den USA übergeben und dort ausgewertet, nicht im Browser. Es werden keine Dateien und keine Ergebnisse gespeichert. Einzelheiten stehen in der <a href="/de/privacy/">Datenschutzerklärung</a>.</p></div></div></div>
 </div>
 </main>
 <section class="cta-band" aria-labelledby="h-cta">
