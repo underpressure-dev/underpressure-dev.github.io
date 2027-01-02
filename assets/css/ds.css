@@ -265,6 +265,46 @@ a.plain { text-decoration: none; } a.plain:hover { text-decoration: underline; }
 .before-grid h3 { font-size: var(--t-h4, 1.15rem); margin: 0 0 var(--s2); }
 .before-grid p { margin: 0; max-width: 42ch; }
 
+/* Marken der Projekte: weiss auf Transparenz, daher immer auf fester dunkler Fläche */
+.head-grid { display: grid; gap: var(--s5); align-items: end; }
+@media (min-width: 900px) { .head-grid { grid-template-columns: minmax(0, 1fr) minmax(240px, 340px); gap: var(--s8); } }
+.brandplate { background: #101214; border: 1px solid var(--border-strong); padding: var(--s4); display: grid; place-items: center; min-height: 200px; }
+.brandplate img { display: block; max-width: 100%; max-height: 220px; width: auto; height: auto; }
+.brandchip { display: inline-grid; place-items: center; background: #101214; border: 1px solid var(--border-strong); height: 72px; padding: 8px 14px; margin: 0 0 var(--s2); }
+.brandchip img { display: block; height: 56px; width: auto; max-width: 140px; object-fit: contain; }
+
+/* Diagramme: Farben aus den Tokens, flach, für Hell und Dunkel. Auf schmalen Bildschirmen steht die gleichwertige Liste. */
+.dg { margin: var(--s6) 0; }
+.dg figcaption { margin-top: var(--s2); font-size: 0.875rem; color: var(--text-secondary); max-width: 70ch; }
+.dg-svg { display: none; width: 100%; height: auto; }
+.dg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.dg-list > li { border-left: 2px solid var(--accent-text); padding-left: var(--s2); }
+.dg-list > li > strong { display: block; }
+.dg-list ul { margin: var(--s1) 0 0; padding-left: 1.1em; }
+@media (min-width: 720px) { .dg-svg { display: block; } .dg-list { display: none; } }
+@media print { .dg-svg { display: block; } .dg-list { display: none; } }
+.dg-box { fill: var(--surface-raised); stroke: var(--border-strong); stroke-width: 1; }
+.dg-boxb { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
+.dg-boxa { fill: var(--accent); }
+.dg-band { fill: var(--surface); }
+.dg-dash { stroke-dasharray: 5 4; }
+.dg-mark { fill: var(--accent); }
+.dg-dot { fill: var(--accent); }
+.dg-line { stroke: var(--border-strong); stroke-width: 1.5; fill: none; }
+.dg-head { fill: var(--border-strong); }
+.dg-t { fill: var(--text-primary); font: 600 18px var(--sans); }
+.dg-t2 { fill: var(--text-primary); font: 600 15.5px var(--sans); }
+.dg-ta { fill: #fff; font: 600 17px var(--sans); letter-spacing: 0.02em; }
+.dg-s { fill: var(--text-secondary); font: 400 15px var(--sans); }
+.dg-s2 { fill: var(--text-secondary); font: 400 15px var(--sans); }
+.dg-n { fill: var(--accent-text); font: 500 14px var(--mono); letter-spacing: 0.08em; }
+.dg-mono { fill: var(--text-primary); font: 500 34px var(--mono); }
+.dg-monoa { fill: #fff; font: 500 34px var(--mono); }
+.dg-mono2 { fill: var(--text-secondary); font: 400 34px var(--mono); }
+.dg-grid { stroke: var(--border); stroke-width: 1; }
+.dg-bar { fill: var(--text-secondary); }
+.dg-bara { fill: var(--accent); }
+
 .no-wrap { white-space: nowrap; } .mt0 { margin-top: 0; }
 
 @media print {

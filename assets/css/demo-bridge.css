@@ -1,0 +1,19 @@
+/* Demo-Seiten: Rahmen im Stil der Website, die Anwendungen selbst behalten ihr eigenes Erscheinungsbild (demo.css).
+   Die alten Seitenvariablen werden auf die Farben der Website abgebildet. Flach, ohne Schatten. */
+.demo-section { padding-block: 0 var(--s10); background: var(--background); color: var(--text-primary);
+  --bg: var(--background); --bg-2: var(--surface); --fg: var(--text-primary); --text: var(--text-primary); --alt: var(--surface-raised);
+  --chip: var(--surface-raised); --line: var(--border); --line-2: var(--border-strong); --radius: 4px; --accent: var(--accent-text); }
+.demo-section .demo-wrap { background: transparent; padding-block: 0; }
+.demo-bar { padding-top: var(--s3); }
+.demo-note { color: var(--text-secondary); }
+.demo-section .tabs button { color: var(--text-secondary); border-bottom: 2px solid transparent; padding: 10px 14px; min-height: 44px; }
+.demo-section .tabs button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--accent); }
+.demo-section .linkish { color: var(--accent-text); }
+.demo-section .appframe { box-shadow: none; border-radius: 0; border: 1px solid var(--border-strong); }
+.demo-section .manual { color: var(--text-primary); max-width: 72ch; }
+.demo-section .manual h2 { margin-top: 0; }
+.demo-section .manual a { color: var(--accent-text); }
+.demo-section .noscript { color: var(--text-secondary); }
+.demo-section .panel { padding-top: var(--s3); }
+@media (max-width: 720px) { .demo-section .container.wide { padding-inline: 0; } .demo-section .appframe { border-inline: 0; } }
+.demo-section .cadv .vtools { flex-wrap: wrap; max-width: calc(100% - 16px); }

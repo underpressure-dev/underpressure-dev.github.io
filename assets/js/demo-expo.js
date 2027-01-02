@@ -93,7 +93,7 @@
       pre.appendChild(rec(L('Typ', 'Type'), d.verify.type));
       pre.appendChild(rec(L('Wert', 'Value'), d.verify.value, true));
       vb.appendChild(pre);
-      var btn = el('button', 'a-btn p', L('Eintrag gesetzt – Details zeigen', 'Record set – show details')); btn.type = 'button';
+      var btn = el('button', 'a-btn p', L('Eintrag gesetzt: Details zeigen', 'Record set: show details')); btn.type = 'button';
       btn.addEventListener('click', function () { run(d.domain, true); });
       if (last && last.triedVerify) vb.appendChild(el('p', 'ex-hint warn', L('Der Eintrag wurde noch nicht gefunden. DNS-Änderungen brauchen manchmal einige Minuten.', 'The record was not found yet. DNS changes sometimes take a few minutes.')));
       vb.appendChild(btn);

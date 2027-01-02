@@ -1,5 +1,5 @@
-<!doctype html>
-<html lang="en" class="rd">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,71 +7,44 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Client portal (live demo) | Under Pressure</title>
 <meta name="description" content="One folder per client, uploads from both sides and sharing links with expiry and password.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0b0e12">
+
 <link rel="canonical" href="https://underpressure.ch/en/demos/client-portal.html">
-<link rel="alternate" hreflang="en" href="https://underpressure.ch/en/demos/client-portal.html">
-<link rel="alternate" hreflang="de" href="https://underpressure.ch/demos/kundenportal.html">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://underpressure.ch/en/demos/client-portal.html"><link rel="alternate" hreflang="de" href="https://underpressure.ch/demos/kundenportal.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Under Pressure">
 <meta property="og:title" content="Client portal (live demo) | Under Pressure">
 <meta property="og:description" content="One folder per client, uploads from both sides and sharing links with expiry and password.">
 <meta property="og:url" content="https://underpressure.ch/en/demos/client-portal.html">
-<meta property="og:image" content="https://underpressure.ch/assets/img/og.jpg">
-<meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/css/style.css?v=c4907562">
-<link rel="stylesheet" href="/assets/css/demo.css?v=c8d8fde1">
-<script src="/assets/js/main.js?v=78a8e4cc" defer></script>
-<script src="/assets/js/demo-common.js?v=a6336182" defer></script>
-<script src="/assets/js/demo-portal.js?v=d1f10837" defer></script>
-<link rel="stylesheet" href="/assets/css/redesign.css?v=7">
+<meta property="og:image" content="https://underpressure.ch/assets/images/og.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="theme-color" content="#101214">
+<link rel="icon" href="/assets/images/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/ds.css?v=70af11f2">
+<link rel="stylesheet" href="/assets/css/demo.css?v=b2015222">
+<link rel="stylesheet" href="/assets/css/demo-bridge.css?v=01420682">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Under Pressure", "url": "https://underpressure.ch/", "logo": "https://underpressure.ch/assets/images/logo-mark.svg", "founder": {"@type": "Person", "name": "Michael Küng", "jobTitle": "Founder & Engineering Lead"}, "foundingDate": "2025", "address": {"@type": "PostalAddress", "addressLocality": "Lucerne", "addressCountry": "CH"}, "email": "info@underpressure.ch", "identifier": "CHE-444.662.585"}</script>
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-<div class="wrap">
-<a class="brand" href="/en/" aria-label="Under Pressure, Home">Under Pressure</a>
-<nav class="nav-desktop" aria-label="Main navigation"><ul><li><a href="/en/products.html">Products</a></li><li><a href="/en/aether.html">AETHER OS</a></li><li><a href="/en/software.html">Software</a></li><li><a href="/en/pentesting.html">Security</a></li><li><details class="sub"><summary>Technology</summary><ul><li><a href="/en/aerospace.html">Aerospace</a></li><li><a href="/en/fpv.html">Drones</a></li><li><a href="/en/rf-spectrum.html">RF spectrum</a></li><li><a href="/en/k705.html">Submarines</a></li></ul></details></li><li><a href="/en/demos/" aria-current="page">Demos</a></li><li><a href="/en/about.html">Company</a></li><li><a class="rd-kontakt" href="/en/contact.html">Contact</a></li><li><a class="login" href="/intern/" title="Protected client area">Login</a></li><li><a class="lang" href="/demos/kundenportal.html" hreflang="de" lang="de" title="Deutsche Version">DE</a></li></ul></nav>
-<details class="nav-mobile"><summary>Menu</summary><nav aria-label="Main navigation"><ul><li><a href="/en/products.html">Products</a></li><li><a href="/en/aether.html">AETHER OS</a></li><li><a href="/en/software.html">Software</a></li><li><a href="/en/pentesting.html">Security</a></li><li><a href="/en/aerospace.html">Aerospace</a></li><li><a href="/en/fpv.html">Drones</a></li><li><a href="/en/rf-spectrum.html">RF spectrum</a></li><li><a href="/en/k705.html">Submarines</a></li><li><a href="/en/demos/" aria-current="page">Demos</a></li><li><a href="/en/about.html">Company</a></li><li><a href="/en/contact.html">Contact</a></li><li><a href="/intern/">Client login</a></li><li><a href="/demos/kundenportal.html" hreflang="de" lang="de">Deutsche Version</a></li></ul></nav></details>
-</div>
-</header>
-<main id="main">
-<div class="page-head demo-head"><div class="wrap"><p class="eyebrow">Live demo &middot; <a href="/en/demos/">All demos</a></p><h1>Client portal</h1><p class="lead">One folder per client, uploads from both sides and sharing links with expiry and password.</p></div></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container header-row"><a class="brand" href="/" aria-label="Under Pressure, home"><img src="/assets/images/logo-mark.svg" width="22" height="22" alt=""><span>UNDER PRESSURE</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav" class="site-nav" aria-label="Main navigation"><ul><li><a href="/capabilities/">Capabilities</a></li><li><a href="/systems/" aria-current="page">Systems</a></li><li><a href="/engineering-approach/">Engineering Approach</a></li><li><a href="/company/">Company</a></li><li><a href="/contact/">Contact</a></li></ul></nav><a class="lang-switch" href="/demos/kundenportal.html" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a></div></header>
+<main id="main" tabindex="-1">
+<section class="page-head theme-light"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/systems/">Systems</a></li><li><a href="/systems/#demos">Live demos</a></li><li aria-current="page">Client portal</li></ol></nav><p class="kicker">Live demonstration</p><h1>Client portal</h1><p class="lead">One folder per client, uploads from both sides and sharing links with expiry and password.</p><p class="btn-row"><a class="textlink" href="/systems/#demos">All live demos</a></p></div></section><section class="section demo-section">
 <div class="demo-wrap">
-<div class="wrap demo-bar">
+<div class="container demo-bar">
 <div class="tabs" role="tablist" aria-label="Demo or manual">
 <button role="tab" id="tab-demo" aria-controls="panel-demo" aria-selected="true" type="button">Demo</button>
 <button role="tab" id="tab-man" aria-controls="panel-man" aria-selected="false" type="button" tabindex="-1">Manual</button>
 </div>
 <p class="demo-note"><span>Made-up sample data. Everything stays in your browser.</span> <button type="button" class="linkish" id="demo-reset">Reset demo</button></p>
 </div>
-<div role="tabpanel" id="panel-demo" aria-labelledby="tab-demo" class="panel"><div class="wrap wide"><div id="app" class="appframe" data-lang="en"><p class="noscript">The demo requires JavaScript.</p></div></div></div>
-<div role="tabpanel" id="panel-man" aria-labelledby="tab-man" class="panel" hidden><div class="wrap"><div class="prose manual"><h2>Manual: Client portal</h2><h3>Purpose</h3><p>The client portal replaces email attachments: each client has a folder, both sides can exchange files, and individual files are shared via sharing links.</p><h3>Usage</h3><p>At the top right you switch between administration and a client.</p><ul class="ticks"><li>Administration: all clients, upload and download files, create and revoke sharing links.</li><li>Client: sees only their own folder.</li><li>Upload: choose a file or drag it into the drop zone.</li><li>Sharing link: choose validity, optionally set a password. The recipient needs no account.</li><li>Activity: every upload, download and share is logged.</li></ul><h3>Note on the demo</h3><p>In the demo, uploaded files stay in memory for this session only. After reloading the file is still listed, its content is not.</p><h3>Real solution</h3><p>Files live in object storage, sign-in runs through an upstream access service, the server checks sharing links. The manual describes backup and restore.</p></div></div></div>
+<div role="tabpanel" id="panel-demo" aria-labelledby="tab-demo" class="panel"><div class="container wide"><div id="app" class="appframe" data-lang="en"><p class="noscript">The demo requires JavaScript.</p></div></div></div>
+<div role="tabpanel" id="panel-man" aria-labelledby="tab-man" class="panel" hidden><div class="container"><div class="prose manual"><h2>Manual: Client portal</h2><h3>Purpose</h3><p>The client portal replaces email attachments: each client has a folder, both sides can exchange files, and individual files are shared via sharing links.</p><h3>Usage</h3><p>At the top right you switch between administration and a client.</p><ul class="ticks"><li>Administration: all clients, upload and download files, create and revoke sharing links.</li><li>Client: sees only their own folder.</li><li>Upload: choose a file or drag it into the drop zone.</li><li>Sharing link: choose validity, optionally set a password. The recipient needs no account.</li><li>Activity: every upload, download and share is logged.</li></ul><h3>Note on the demo</h3><p>In the demo, uploaded files stay in memory for this session only. After reloading the file is still listed, its content is not.</p><h3>Real solution</h3><p>Files live in object storage, sign-in runs through an upstream access service, the server checks sharing links. The manual describes backup and restore.</p></div></div></div>
 </div>
+</section><section class="section theme-light closing"><div class="container"><h2>Questions about this demonstration?</h2><p class="lead">Describe your task in a few sentences. We assess it technically before anything is agreed.</p><p class="btn-row"><a class="btn btn-primary" href="/contact/">Contact engineering</a><a class="btn btn-secondary" href="/downloads/under-pressure-capability-statement-en.pdf">Capability statement (PDF)</a></p></div></section>
 </main>
-<section class="cta-band" aria-labelledby="h-cta">
-<div class="wrap">
-<p class="eyebrow">Next step</p>
-<h2 id="h-cta">Should something like this run at your company?</h2>
-<p>Tell us in a few sentences what it is about. You get an honest assessment and a quote, with no follow-up costs.</p>
-<div class="cta"><a class="btn primary" href="/en/contact.html">Request a project</a><a class="btn" href="tel:+41779217136">+41 77 921 71 36</a></div>
-</div>
-</section>
-<footer class="site-footer">
-<div class="wrap foot-grid">
-<div>
-<p class="foot-brand">Under Pressure</p>
-<p>Swiss technology and engineering company: software, hardware, firmware and radio technology developed in-house. Based in Lucerne.</p>
-</div>
-<div><p class="foot-h">Pages</p><ul><li><a href="/en/">Home</a></li><li><a href="/en/products.html">Products</a></li><li><a href="/en/aether.html">AETHER OS</a></li><li><a href="/en/software.html">Software</a></li><li><a href="/en/pentesting.html">Pentesting</a></li><li><a href="/en/demos/">Demos</a></li><li><a href="/en/fpv.html">Drones</a></li><li><a href="/en/aerospace.html">Aerospace</a></li><li><a href="/en/rf-spectrum.html">RF Spectrum</a></li><li><a href="/en/k705.html">Submarines</a></li><li><a href="/en/about.html">Company</a></li><li><a href="/en/contact.html">Contact</a></li></ul></div>
-<div><p class="foot-h">Contact</p><ul><li><a href="tel:+41779217136">+41 77 921 71 36</a></li><li><a href="mailto:info@underpressure.ch">info@underpressure.ch</a></li><li>Lucerne, Switzerland</li><li><a href="/intern/">Client login</a></li></ul></div>
-</div>
-<div class="wrap foot-base">
-<span>&copy; 2026 Under Pressure</span>
-<span><a href="/en/imprint.html">Imprint</a> &middot; <a href="/en/privacy.html">Privacy</a></span>
-</div>
-</footer>
+<footer class="site-footer"><div class="container"><div class="foot-grid"><div class="foot-col"><h2>Under Pressure</h2><p>Independent Swiss engineering.<br>Lucerne, Switzerland.<br><span class="mono">CHE-444.662.585</span></p></div><div class="foot-col"><h2>Engineering</h2><ul><li><a href="/capabilities/">Capabilities</a></li><li><a href="/systems/">Systems</a></li><li><a href="/engineering-approach/">Engineering approach</a></li><li><a href="/documentation/">Documentation</a></li><li><a href="/standards/">Standards</a></li><li><a href="/research-development/">Research & development</a></li><li><a href="/industries/">Industries</a></li></ul></div><div class="foot-col"><h2>Company</h2><ul><li><a href="/company/">Company information</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/downloads/under-pressure-capability-statement-en.pdf">Capability statement (PDF)</a></li><li><a href="/business-software/">Business software</a></li><li><a href="/intern/">Customer login</a></li></ul></div><div class="foot-col"><h2>Contact</h2><ul><li><a href="mailto:info@underpressure.ch">info@underpressure.ch</a></li><li><a href="tel:+41779217136">+41 77 921 71 36</a></li><li><a href="/contact/">Project enquiry</a></li></ul></div></div><div class="foot-base"><ul class="foot-legal"><li><a href="/imprint/">Legal notice</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li></ul><p>&copy; 2025 to 2027 Under Pressure</p></div></div></footer>
+<script src="/assets/js/navigation.js?v=70af11f2" defer></script>
+<script src="/assets/js/demo-common.js?v=c2a9ff84" defer></script>
+<script src="/assets/js/demo-portal.js?v=268c53a9" defer></script>
 </body>
 </html>

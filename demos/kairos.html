@@ -1,5 +1,5 @@
-<!doctype html>
-<html lang="de-CH" class="rd">
+<!DOCTYPE html>
+<html lang="de-CH">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,71 +7,44 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>KAIROS (Live-Demo) | Under Pressure</title>
 <meta name="description" content="KAIROS findet Zielfirmen, macht Sie bei Google und in Suchantworten sichtbar, rechnet Preise in Sekunden und fasst nach.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0b0e12">
+
 <link rel="canonical" href="https://underpressure.ch/demos/kairos.html">
-<link rel="alternate" hreflang="de" href="https://underpressure.ch/demos/kairos.html">
-<link rel="alternate" hreflang="en" href="https://underpressure.ch/en/demos/kairos.html">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="de" href="https://underpressure.ch/demos/kairos.html"><link rel="alternate" hreflang="en" href="https://underpressure.ch/en/demos/kairos.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Under Pressure">
 <meta property="og:title" content="KAIROS (Live-Demo) | Under Pressure">
 <meta property="og:description" content="KAIROS findet Zielfirmen, macht Sie bei Google und in Suchantworten sichtbar, rechnet Preise in Sekunden und fasst nach.">
 <meta property="og:url" content="https://underpressure.ch/demos/kairos.html">
-<meta property="og:image" content="https://underpressure.ch/assets/img/og.jpg">
+<meta property="og:image" content="https://underpressure.ch/assets/images/og.jpg">
 <meta property="og:locale" content="de_CH">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/css/style.css?v=c4907562">
-<link rel="stylesheet" href="/assets/css/demo.css?v=c8d8fde1">
-<script src="/assets/js/main.js?v=78a8e4cc" defer></script>
-<script src="/assets/js/demo-common.js?v=a6336182" defer></script>
-<script src="/assets/js/demo-kairos.js?v=c4b1f264" defer></script>
-<link rel="stylesheet" href="/assets/css/redesign.css?v=7">
+<meta name="theme-color" content="#101214">
+<link rel="icon" href="/assets/images/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/ds.css?v=70af11f2">
+<link rel="stylesheet" href="/assets/css/demo.css?v=b2015222">
+<link rel="stylesheet" href="/assets/css/demo-bridge.css?v=01420682">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Under Pressure", "url": "https://underpressure.ch/", "logo": "https://underpressure.ch/assets/images/logo-mark.svg", "founder": {"@type": "Person", "name": "Michael Küng", "jobTitle": "Founder & Engineering Lead"}, "foundingDate": "2025", "address": {"@type": "PostalAddress", "addressLocality": "Lucerne", "addressCountry": "CH"}, "email": "info@underpressure.ch", "identifier": "CHE-444.662.585"}</script>
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div>
-<a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="site-header">
-<div class="wrap">
-<a class="brand" href="/" aria-label="Under Pressure, Startseite">Under Pressure</a>
-<nav class="nav-desktop" aria-label="Hauptnavigation"><ul><li><a href="/produkte.html">Produkte</a></li><li><a href="/aether.html">AETHER OS</a></li><li><a href="/software.html">Software</a></li><li><a href="/pentesting.html">Security</a></li><li><details class="sub"><summary>Technologie</summary><ul><li><a href="/aerospace.html">Aerospace</a></li><li><a href="/fpv.html">Drohnen</a></li><li><a href="/rf-spektrum.html">RF-Spektrum</a></li><li><a href="/k705.html">U-Boote</a></li></ul></details></li><li><a href="/demos/" aria-current="page">Demos</a></li><li><a href="/unternehmen.html">Unternehmen</a></li><li><a class="rd-kontakt" href="/kontakt.html">Kontakt</a></li><li><a class="login" href="/intern/" title="Geschützter Kundenbereich">Login</a></li><li><a class="lang" href="/en/demos/kairos.html" hreflang="en" lang="en" title="English version">EN</a></li></ul></nav>
-<details class="nav-mobile"><summary>Menü</summary><nav aria-label="Hauptnavigation"><ul><li><a href="/produkte.html">Produkte</a></li><li><a href="/aether.html">AETHER OS</a></li><li><a href="/software.html">Software</a></li><li><a href="/pentesting.html">Security</a></li><li><a href="/aerospace.html">Aerospace</a></li><li><a href="/fpv.html">Drohnen</a></li><li><a href="/rf-spektrum.html">RF-Spektrum</a></li><li><a href="/k705.html">U-Boote</a></li><li><a href="/demos/" aria-current="page">Demos</a></li><li><a href="/unternehmen.html">Unternehmen</a></li><li><a href="/kontakt.html">Kontakt</a></li><li><a href="/intern/">Kunden-Login</a></li><li><a href="/en/demos/kairos.html" hreflang="en" lang="en">English version</a></li></ul></nav></details>
-</div>
-</header>
-<main id="main">
-<div class="page-head demo-head"><div class="wrap"><p class="eyebrow">Live-Demo &middot; <a href="/demos/">Alle Demos</a> &middot; <a href="/kairos.html">Produktseite</a></p><h1>KAIROS</h1><p class="lead">KAIROS findet Zielfirmen, macht Sie bei Google und in Suchantworten sichtbar, rechnet Preise in Sekunden und fasst nach.</p></div></div>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="site-header"><div class="container header-row"><a class="brand" href="/de/" aria-label="Under Pressure, Startseite"><img src="/assets/images/logo-mark.svg" width="22" height="22" alt=""><span>UNDER PRESSURE</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menü</button><nav id="site-nav" class="site-nav" aria-label="Hauptnavigation"><ul><li><a href="/de/capabilities/">Kompetenzen</a></li><li><a href="/de/systems/" aria-current="page">Systeme</a></li><li><a href="/de/engineering-approach/">Arbeitsweise</a></li><li><a href="/de/company/">Unternehmen</a></li><li><a href="/de/contact/">Kontakt</a></li></ul></nav><a class="lang-switch" href="/en/demos/kairos.html" hreflang="en" lang="en" aria-label="English version">EN</a></div></header>
+<main id="main" tabindex="-1">
+<section class="page-head theme-light"><div class="container"><nav class="breadcrumb" aria-label="Brotkrumen"><ol><li><a href="/de/">Start</a></li><li><a href="/de/systems/">Systeme</a></li><li><a href="/de/systems/#demos">Live-Demos</a></li><li aria-current="page">KAIROS</li></ol></nav><p class="kicker">Live-Demonstration</p><h1>KAIROS</h1><p class="lead">KAIROS findet Zielfirmen, macht Sie bei Google und in Suchantworten sichtbar, rechnet Preise in Sekunden und fasst nach.</p><p class="btn-row"><a class="textlink" href="/de/systems/#demos">Alle Live-Demos</a></p></div></section><section class="section demo-section">
 <div class="demo-wrap">
-<div class="wrap demo-bar">
+<div class="container demo-bar">
 <div class="tabs" role="tablist" aria-label="Demo oder Handbuch">
 <button role="tab" id="tab-demo" aria-controls="panel-demo" aria-selected="true" type="button">Demo</button>
 <button role="tab" id="tab-man" aria-controls="panel-man" aria-selected="false" type="button" tabindex="-1">Handbuch</button>
 </div>
 <p class="demo-note"><span>Erfundene Beispieldaten. Alles bleibt in Ihrem Browser.</span> <button type="button" class="linkish" id="demo-reset">Demo zurücksetzen</button></p>
 </div>
-<div role="tabpanel" id="panel-demo" aria-labelledby="tab-demo" class="panel"><div class="wrap wide"><div id="app" class="appframe" data-lang="de"><p class="noscript">Die Demo benötigt JavaScript.</p></div></div></div>
-<div role="tabpanel" id="panel-man" aria-labelledby="tab-man" class="panel" hidden><div class="wrap"><div class="prose manual"><h2>Handbuch: KAIROS</h2><h3>Zweck</h3><p>KAIROS ist die Kundenmaschine: Es findet Zielfirmen, macht Ihren Betrieb sichtbar, beantwortet Anfragen und fasst nach. Die Demo zeigt die Musterfirma Beispiel Metall AG.</p><h3>Bedienung</h3><p>Oben wählen Sie den Bereich.</p><ul class="ticks"><li>Cockpit: was auf Ihre Freigabe wartet, was KAIROS heute erledigt hat und woher die Aufträge kommen.</li><li>Radar: Zielfirmen mit Bewertung und Signalen. «Radar jetzt starten» sucht neue Firmen. «Erstkontakt entwerfen» schreibt eine persönliche Nachricht, die Sie freigeben.</li><li>SEO: Sichtbarkeit, Suchbegriffe, Seiten-Generator, Technik-Check und Sichtbarkeit in Suchantworten.</li><li>Website: die Website der Musterfirma mit Sofortpreis. Eine gesendete Anfrage erscheint in KAIROS und in der ARGUS-Demo.</li><li>Anfragen: alle Anfragen mit Einschätzung, Antwortentwurf und Übergabe an ARGUS.</li><li>Nachfassen: offene Offerten mit Ablauf, schlafende Kunden und Bewertungen.</li><li>Ausschreibungen: Passung, Zusammenfassung und Checkliste für die Eingabe.</li><li>Kundenportal: so sehen Ihre Kunden Status, Dokumente und Nachbestellung.</li></ul><h3>Hinweis zur Demo</h3><p>Alle Firmen, Signale, Ausschreibungen und Zahlen sind erfunden. Die Texte sind in der Demo vorbereitet und werden nur abgespielt. Antworten auf Erstkontakte werden nach wenigen Sekunden simuliert.</p><h3>Echte Lösung</h3><p>KAIROS nutzt öffentlich zugängliche Quellen für Bewertung und Entwürfe. Alles, was an Kunden geht, gibt Ihr Team frei. Website und Sofortpreis laufen unter Ihrer Domain, die Daten bleiben unter Ihrer Kontrolle.</p></div></div></div>
+<div role="tabpanel" id="panel-demo" aria-labelledby="tab-demo" class="panel"><div class="container wide"><div id="app" class="appframe" data-lang="de"><p class="noscript">Die Demo benötigt JavaScript.</p></div></div></div>
+<div role="tabpanel" id="panel-man" aria-labelledby="tab-man" class="panel" hidden><div class="container"><div class="prose manual"><h2>Handbuch: KAIROS</h2><h3>Zweck</h3><p>KAIROS ist die Kundenmaschine: Es findet Zielfirmen, macht Ihren Betrieb sichtbar, beantwortet Anfragen und fasst nach. Die Demo zeigt die Musterfirma Beispiel Metall AG.</p><h3>Bedienung</h3><p>Oben wählen Sie den Bereich.</p><ul class="ticks"><li>Cockpit: was auf Ihre Freigabe wartet, was KAIROS heute erledigt hat und woher die Aufträge kommen.</li><li>Radar: Zielfirmen mit Bewertung und Signalen. «Radar jetzt starten» sucht neue Firmen. «Erstkontakt entwerfen» schreibt eine persönliche Nachricht, die Sie freigeben.</li><li>SEO: Sichtbarkeit, Suchbegriffe, Seiten-Generator, Technik-Check und Sichtbarkeit in Suchantworten.</li><li>Website: die Website der Musterfirma mit Sofortpreis. Eine gesendete Anfrage erscheint in KAIROS und in der ARGUS-Demo.</li><li>Anfragen: alle Anfragen mit Einschätzung, Antwortentwurf und Übergabe an ARGUS.</li><li>Nachfassen: offene Offerten mit Ablauf, schlafende Kunden und Bewertungen.</li><li>Ausschreibungen: Passung, Zusammenfassung und Checkliste für die Eingabe.</li><li>Kundenportal: so sehen Ihre Kunden Status, Dokumente und Nachbestellung.</li></ul><h3>Hinweis zur Demo</h3><p>Alle Firmen, Signale, Ausschreibungen und Zahlen sind erfunden. Die Texte sind in der Demo vorbereitet und werden nur abgespielt. Antworten auf Erstkontakte werden nach wenigen Sekunden simuliert.</p><h3>Echte Lösung</h3><p>KAIROS nutzt öffentlich zugängliche Quellen für Bewertung und Entwürfe. Alles, was an Kunden geht, gibt Ihr Team frei. Website und Sofortpreis laufen unter Ihrer Domain, die Daten bleiben unter Ihrer Kontrolle.</p></div></div></div>
 </div>
+</section><section class="section theme-light closing"><div class="container"><h2>Fragen zu dieser Demonstration?</h2><p class="lead">Beschreiben Sie Ihre Aufgabe in wenigen Sätzen. Wir beurteilen sie technisch, bevor etwas vereinbart wird.</p><p class="btn-row"><a class="btn btn-primary" href="/de/contact/">Engineering kontaktieren</a><a class="btn btn-secondary" href="/downloads/under-pressure-capability-statement-de.pdf">Capability Statement (PDF)</a></p></div></section>
 </main>
-<section class="cta-band" aria-labelledby="h-cta">
-<div class="wrap">
-<p class="eyebrow">Nächster Schritt</p>
-<h2 id="h-cta">Soll so etwas bei Ihnen laufen?</h2>
-<p>Beschreiben Sie uns in ein paar Sätzen, worum es geht. Sie erhalten eine ehrliche Einschätzung und eine Offerte, ohne Folgekosten.</p>
-<div class="cta"><a class="btn primary" href="/kontakt.html">Projekt anfragen</a><a class="btn" href="tel:+41779217136">+41 77 921 71 36</a></div>
-</div>
-</section>
-<footer class="site-footer">
-<div class="wrap foot-grid">
-<div>
-<p class="foot-brand">Under Pressure</p>
-<p>Schweizer Technologie- und Engineering-Unternehmen: Software, Hardware, Firmware und Funktechnik aus eigener Entwicklung. Sitz in Luzern.</p>
-</div>
-<div><p class="foot-h">Seiten</p><ul><li><a href="/">Start</a></li><li><a href="/produkte.html">Produkte</a></li><li><a href="/aether.html">AETHER OS</a></li><li><a href="/software.html">Software</a></li><li><a href="/pentesting.html">Pentesting</a></li><li><a href="/demos/">Demos</a></li><li><a href="/fpv.html">Drohnen</a></li><li><a href="/aerospace.html">Aerospace</a></li><li><a href="/rf-spektrum.html">RF-Spektrum</a></li><li><a href="/k705.html">U-Boote</a></li><li><a href="/unternehmen.html">Unternehmen</a></li><li><a href="/kontakt.html">Kontakt</a></li></ul></div>
-<div><p class="foot-h">Kontakt</p><ul><li><a href="tel:+41779217136">+41 77 921 71 36</a></li><li><a href="mailto:info@underpressure.ch">info@underpressure.ch</a></li><li>Luzern, Schweiz</li><li><a href="/intern/">Kunden-Login</a></li></ul></div>
-</div>
-<div class="wrap foot-base">
-<span>&copy; 2026 Under Pressure</span>
-<span><a href="/impressum.html">Impressum</a> &middot; <a href="/datenschutz.html">Datenschutz</a></span>
-</div>
-</footer>
+<footer class="site-footer"><div class="container"><div class="foot-grid"><div class="foot-col"><h2>Under Pressure</h2><p>Unabhängiges Schweizer Engineering.<br>Luzern, Schweiz.<br><span class="mono">CHE-444.662.585</span></p></div><div class="foot-col"><h2>Engineering</h2><ul><li><a href="/de/capabilities/">Kompetenzen</a></li><li><a href="/de/systems/">Systeme</a></li><li><a href="/de/engineering-approach/">Arbeitsweise</a></li><li><a href="/de/documentation/">Dokumentation</a></li><li><a href="/de/standards/">Normen</a></li><li><a href="/de/research-development/">Forschung und Entwicklung</a></li><li><a href="/de/industries/">Branchen</a></li></ul></div><div class="foot-col"><h2>Unternehmen</h2><ul><li><a href="/de/company/">Unternehmensinformationen</a></li><li><a href="/de/faq/">Häufige Fragen</a></li><li><a href="/downloads/under-pressure-capability-statement-de.pdf">Capability Statement (PDF)</a></li><li><a href="/de/business-software/">Business-Software</a></li><li><a href="/intern/">Kundenlogin</a></li></ul></div><div class="foot-col"><h2>Kontakt</h2><ul><li><a href="mailto:info@underpressure.ch">info@underpressure.ch</a></li><li><a href="tel:+41779217136">+41 77 921 71 36</a></li><li><a href="/de/contact/">Projektanfrage</a></li></ul></div></div><div class="foot-base"><ul class="foot-legal"><li><a href="/de/imprint/">Impressum</a></li><li><a href="/de/privacy/">Datenschutz</a></li><li><a href="/" hreflang="en" lang="en">English</a></li></ul><p>&copy; 2025 bis 2027 Under Pressure</p></div></div></footer>
+<script src="/assets/js/navigation.js?v=70af11f2" defer></script>
+<script src="/assets/js/demo-common.js?v=c2a9ff84" defer></script>
+<script src="/assets/js/demo-kairos.js?v=ea30c5f3" defer></script>
 </body>
 </html>
