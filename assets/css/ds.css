@@ -41,6 +41,8 @@ main:focus { outline: none; }
 .sec-num { font-family: var(--mono); font-size: 0.8125rem; color: var(--accent-text); letter-spacing: 0.04em; min-width: 2.5ch; }
 .two { display: grid; gap: var(--s5); }
 @media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; gap: var(--s8); } }
+/* Kinder von Rastern duerfen schrumpfen: ein langes Wort bricht dann um, statt die Seite zu verbreitern (Ueberschriften brechen mit Trennung, sonst als letzte Moeglichkeit im Wort) */
+:is(.two, .hero-grid, .cap-grid, .contact-grid, .intro, .feature, .disc, .proj, .gallery, .dossier-grid, .person-grid, .sec-grid, .pair, .flow, .hub ul, .before-grid, .foot-grid) > * { min-width: 0; }
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--background); border-bottom: 1px solid var(--border); }
 .header-row { display: flex; align-items: center; gap: var(--s3); min-height: var(--header-h); }
